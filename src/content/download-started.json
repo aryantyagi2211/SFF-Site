@@ -1,0 +1,16 @@
+{
+  "seo": {
+    "title": "Download started — Smart File Finder",
+    "description": "Your Smart File Finder download has started. Follow these 3 quick steps to install."
+  },
+  "windowTitle": "Download started",
+  "windowIcon": "downloading",
+  "toastTitle": "Your download has started",
+  "steps": [
+    { "title": "1. Download the installer", "body": "Check your Downloads folder for the setup file." },
+    { "title": "2. Open it", "body": "If Windows says \"unknown publisher\", click More info, then Run anyway." },
+    { "title": "3. Choose your options", "body": "\"Start with Windows\" is OFF by default. Click Install." }
+  ],
+  "retryText": "Download did not start? Try again",
+  "nextText": "See Quick start"
+}

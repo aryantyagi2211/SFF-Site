@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "FAQ and help — Smart File Finder",
+    "description": "Simple answers to common questions about Smart File Finder."
+  },
+  "windowTitle": "FAQ and help",
+  "windowIcon": "help",
+  "heading": "FAQ and help",
+  "intro": "Simple answers to common questions.",
+  "items": [
+    {
+      "id": "internet",
+      "icon": "wifi_off",
+      "question": "Does it need internet?",
+      "answer": "Only once, the first time you open it, to download the AI models. After that, it works offline."
+    },
+    {
+      "id": "upload",
+      "icon": "cloud_off",
+      "question": "Does it upload my files?",
+      "answer": "No. Everything runs on your PC and your files never leave it."
+    },
+    {
+      "id": "file-types",
+      "icon": "description",
+      "question": "Which files can it find?",
+      "answer": "PDF, Word, text, Markdown, CSV and pictures; videos and RTF are not read yet."
+    },
+    {
+      "id": "first-scan",
+      "icon": "schedule",
+      "question": "How long does the first scan take? / The first scan looks stuck",
+      "answer": "Pictures take a long time, check the status window. Text files take a few seconds each."
+    },
+    {
+      "id": "memory",
+      "icon": "memory",
+      "question": "Will it slow my PC? / It uses a lot of memory",
+      "answer": "Gentle mode pauses when your PC is busy. You can also close other heavy apps during the first scan."
+    },
+    {
+      "id": "model-download",
+      "icon": "download",
+      "question": "Why does it ask to download models?",
+      "answer": "The AI models run on your PC so your files stay private."
+    },
+    {
+      "id": "languages",
+      "icon": "translate",
+      "question": "Does it work in Hindi or other languages?",
+      "answer": "Voice is English only for now; typing works best in English."
+    },
+    {
+      "id": "folders",
+      "icon": "folder",
+      "question": "Can I choose my folders? / Can I scan another folder? / Does it read subfolders?",
+      "answer": "Yes, add it in the settings file; a settings window is planned. Subfolders are read automatically."
+    },
+    {
+      "id": "quit-tray",
+      "icon": "dock_to_bottom",
+      "question": "How do I quit? / The tray icon is missing",
+      "answer": "Right-click the tray icon and choose Quit. It may hide under the small up arrow at the bottom right."
+    },
+    {
+      "id": "unknown-publisher",
+      "icon": "security",
+      "question": "Why does Windows say \"unknown publisher\"? / My antivirus warns me",
+      "answer": "The app is new and not signed yet. Click More info, then Run anyway."
+    },
+    {
+      "id": "hotkey-voice",
+      "icon": "keyboard",
+      "question": "The hotkey does not work / The voice does not hear me",
+      "answer": "Check that the app is running in the tray, and check the microphone permission in Windows Settings."
+    },
+    {
+      "id": "wrong-file",
+      "icon": "search_off",
+      "question": "It cannot find my file / It found the wrong file",
+      "answer": "Wait for the scan, check the file type, use other words, or pick from the 3 cards."
+    },
+    {
+      "id": "uninstall-reset",
+      "icon": "delete",
+      "question": "How do I uninstall? / How do I delete or reset the index?",
+      "answer": "To reset: quit the app, delete the SmartFileFinder data folder, start again; it rebuilds. To uninstall: Windows Settings, Apps."
+    }
+  ]
+}

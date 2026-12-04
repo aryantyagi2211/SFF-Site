@@ -1,0 +1,50 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  accent?: 'blue' | 'purple' | 'green' | 'neutral';
+  icon?: string;
+  title?: string;
+  subtitle?: string;
+  headingTag?: 'h2' | 'h3';
+  class?: string;
+}
+
+const { accent = 'blue', icon, title, subtitle, headingTag = 'h3', class: className = '' } = Astro.props;
+const Heading = headingTag;
+
+const borderByAccent = {
+  blue: 'from-accent-blue/40 to-surface-container shadow-[0_14px_32px_-12px_rgba(37,99,235,0.2)]',
+  purple: 'from-accent-purple/40 to-surface-container shadow-[0_14px_32px_-12px_rgba(109,74,255,0.2)]',
+  green: 'from-accent-green/40 to-surface-container shadow-[0_14px_32px_-12px_rgba(22,163,74,0.2)]',
+  neutral: 'from-outline/60 to-surface-container shadow-[0_10px_28px_-8px_rgba(15,23,42,0.1)]',
+}[accent];
+
+const tileByAccent = {
+  blue: 'bg-blue-tint text-accent-blue',
+  purple: 'bg-purple-tint text-accent-purple',
+  green: 'bg-green-tint text-green-text',
+  neutral: 'bg-surface-container-high text-on-surface',
+}[accent];
+---
+
+<article
+  class:list={[
+    'h-full rounded-lg p-[1.5px] bg-gradient-to-b hover:-translate-y-1.5 transition-transform duration-state-change',
+    borderByAccent,
+    className,
+  ]}
+>
+  <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-start gap-4">
+    {icon && (
+      <div class:list={['w-12 h-12 rounded-md flex items-center justify-center shrink-0 shadow-sm', tileByAccent]}>
+        <Icon name={icon} class="text-title-lg" />
+      </div>
+    )}
+    <div class="min-w-0 flex-1">
+      {title && <Heading class="font-title text-title-sm text-on-surface mb-1">{title}</Heading>}
+      {subtitle && <p class="text-body-md text-on-surface-muted">{subtitle}</p>}
+      <slot />
+    </div>
+  </div>
+</article>

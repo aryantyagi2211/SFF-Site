@@ -1,0 +1,143 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Icon from '../Icon.astro';
+
+export type AppShotId =
+  | 'search-bar'
+  | 'three-cards'
+  | 'one-card'
+  | 'mic-overlay'
+  | 'tray-menu'
+  | 'indexing-window'
+  | 'setup-window';
+
+interface Props {
+  id: AppShotId;
+  alt?: string;
+  caption?: string;
+  class?: string;
+}
+
+const { id, alt = 'Smart File Finder app preview', caption, class: className = '' } = Astro.props;
+const shotPath = path.join(process.cwd(), 'public', 'shots', `${id}.webp`);
+const hasImage = fs.existsSync(shotPath);
+---
+
+{hasImage ? (
+  <figure class={className}>
+    <img
+      src={`/shots/${id}.webp`}
+      alt={alt}
+      width="800"
+      height="500"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-auto rounded-lg border border-outline shadow-md"
+    />
+    {caption && <figcaption class="text-label-sm text-on-surface-muted mt-2">{caption}</figcaption>}
+  </figure>
+) : (
+  <div class:list={['rounded-lg bg-app-surface border border-outline/40 p-4 text-app-on-surface shadow-md', className]}>
+    {id === 'search-bar' && (
+      <div class="rounded-full bg-app-card px-4 py-2.5 border border-app-blue/50 flex items-center justify-between shadow-lg">
+        <span class="text-label-sm text-app-on-surface truncate">speech to text page</span>
+        <Icon name="mic" class="text-app-purple text-body-md" />
+      </div>
+    )}
+
+    {id === 'one-card' && (
+      <div class="rounded-md bg-app-card p-3.5 border border-app-purple/50 shadow-md">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-app-on-surface truncate">Screenshot (482).png</span>
+          <span class="px-2 py-0.5 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm tabular-nums">78% match</span>
+        </div>
+        <div class="w-full h-1 rounded-full bg-app-card-high my-2">
+          <div class="h-full w-4/5 rounded-full bg-app-purple"></div>
+        </div>
+        <p class="text-label-sm text-app-muted">Speech to text settings page.</p>
+        <div class="flex items-center justify-between pt-2 text-label-sm">
+          <span class="text-app-muted">Pictures</span>
+          <span class="flex gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary">Open</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-app-card-high text-app-on-surface">Show</span>
+          </span>
+        </div>
+      </div>
+    )}
+
+    {id === 'three-cards' && (
+      <div class="flex flex-col gap-2">
+        <div class="rounded-md bg-app-card p-3 border border-app-purple/50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-app-on-surface truncate">Screenshot (482).png</span>
+            <span class="px-2 py-0.5 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm tabular-nums">78% match</span>
+          </div>
+          <p class="text-label-sm text-app-muted mt-1">Speech to text settings page.</p>
+        </div>
+        <div class="rounded-md bg-app-card p-3 border border-app-blue/50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-app-on-surface truncate">pricing_plan.pdf</span>
+            <span class="px-2 py-0.5 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm tabular-nums">49% match</span>
+          </div>
+          <p class="text-label-sm text-app-muted mt-1">Monthly plan prices and tiers.</p>
+        </div>
+        <div class="rounded-md bg-app-card p-3 border border-app-green/50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-app-on-surface truncate">rag_notes.md</span>
+            <span class="px-2 py-0.5 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm tabular-nums">44% match</span>
+          </div>
+          <p class="text-label-sm text-app-muted mt-1">Notes on corrective retrieval.</p>
+        </div>
+      </div>
+    )}
+
+    {id === 'mic-overlay' && (
+      <div class="flex flex-col items-center gap-2 py-3 text-center">
+        <span class="w-12 h-12 rounded-full bg-app-purple/20 border border-app-purple text-app-purple flex items-center justify-center shadow-[0_0_24px_rgba(124,92,255,0.45)]">
+          <Icon name="mic" class="text-title-lg" />
+        </span>
+        <span class="font-label text-label-sm text-app-on-surface">Listening… (hold left Alt)</span>
+        <span class="text-label-sm text-app-muted">“open my electricity bill from march”</span>
+      </div>
+    )}
+
+    {id === 'tray-menu' && (
+      <div class="rounded-md bg-app-card p-3 border border-outline/30 flex flex-col gap-1.5 max-w-xs mx-auto">
+        <div class="px-2 py-1 text-label-sm text-app-muted border-b border-outline/20">Smart File Finder</div>
+        <div class="px-2 py-1.5 rounded bg-app-card-high text-label-sm text-app-on-surface">Open search bar</div>
+        <div class="px-2 py-1 text-label-sm text-app-muted">Pause indexing</div>
+        <div class="px-2 py-1 text-label-sm text-app-muted">Gentle mode (ON)</div>
+        <div class="px-2 py-1 text-label-sm text-app-muted">Quit</div>
+      </div>
+    )}
+
+    {id === 'indexing-window' && (
+      <div class="rounded-md bg-app-card p-4 border border-app-blue/40 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-app-on-surface">Reading your folders…</span>
+          <span class="font-label text-label-sm text-app-blue tabular-nums">64%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-app-card-high overflow-hidden">
+          <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-app-blue to-app-purple"></div>
+        </div>
+        <p class="text-label-sm text-app-muted">Gentle mode active · Working in the background</p>
+      </div>
+    )}
+
+    {id === 'setup-window' && (
+      <div class="rounded-md bg-app-card p-4 border border-app-purple/40 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-app-on-surface">First-time AI model setup</span>
+          <span class="px-2 py-0.5 rounded-full bg-app-card-high text-app-green font-label text-label-sm">Mid mode</span>
+        </div>
+        <p class="text-label-sm text-app-muted">Downloads the offline AI models once (2 to 4.5 GB). Your files stay on your PC.</p>
+        <div class="flex justify-end">
+          <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Download</span>
+        </div>
+      </div>
+    )}
+
+    {caption && <p class="text-label-sm text-app-muted mt-2 text-center">{caption}</p>}
+  </div>
+)}

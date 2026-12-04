@@ -1,0 +1,247 @@
+{
+  "baseUrl": "http://127.0.0.1:56042",
+  "routes": [
+    {
+      "route": "/",
+      "id": "01-home",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/how-it-works",
+      "id": "02-how-it-works",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/features",
+      "id": "03-features",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/who-its-for",
+      "id": "04-who-its-for",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/why-different",
+      "id": "05-why-different",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/devices",
+      "id": "06-devices",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/download",
+      "id": "07-download",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/voice-guide",
+      "id": "08-voice-guide",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/privacy",
+      "id": "09-privacy",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/faq",
+      "id": "10-faq",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/roadmap",
+      "id": "11-roadmap",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/about",
+      "id": "12-about",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/download-started",
+      "id": "13-download-started",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/quick-start",
+      "id": "14-quick-start",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/results-and-tips",
+      "id": "15-results-and-tips",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/speed",
+      "id": "16-speed",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/under-the-hood",
+      "id": "17-under-the-hood",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/settings",
+      "id": "18-settings",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/test-results",
+      "id": "19-test-results",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/whats-new",
+      "id": "20-whats-new",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/licenses",
+      "id": "21-licenses",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    },
+    {
+      "route": "/404",
+      "id": "22-404",
+      "axeViolations": [],
+      "overflow": {
+        "390": false,
+        "768": false,
+        "1024": false,
+        "1440": false
+      }
+    }
+  ]
+}

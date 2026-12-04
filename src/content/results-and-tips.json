@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Results and search tips — Smart File Finder",
+    "description": "How to read the result percent and simple tips for better searches."
+  },
+  "windowTitle": "Results and search tips",
+  "windowIcon": "tips_and_updates",
+  "heading": "Results and search tips",
+  "part1Heading": "How to read the result",
+  "part1Intro": "The percent is a closeness score: how close the file's meaning is to your words. It is not a promise.",
+  "resultCards": [
+    { "badge": "ONE FILE", "icon": "check_circle", "color": "green", "body": "The score is high, about 55 percent or more, and clearly ahead of the next file." },
+    { "badge": "UP TO THREE FILES", "icon": "view_agenda", "color": "blue", "body": "The score is middle, or the files are very close, so you choose." },
+    { "badge": "NOTHING", "icon": "search_off", "color": "neutral", "body": "No good match, so it says so and does not show random files." }
+  ],
+  "part1Note": "These limits come from our tests and may change.",
+  "part1StrongNote": "It never opens a file when it is only guessing.",
+  "part2Heading": "Search tips",
+  "tips": [
+    "Describe what is inside the file.",
+    "Use 2 to 5 key words.",
+    "For pictures say what you can see (colors, words, logos, the app name).",
+    "You can add words like pdf, notes, screenshot.",
+    "Part of the file name works too.",
+    "If you find nothing, try other words (the app already tries twice by itself).",
+    "Wait until the first scan is done.",
+    "Check that the file type is supported."
+  ],
+  "tableHeaders": ["Good search", "Weak search"],
+  "tableRows": [
+    ["\"the screenshot of the speech to text page\"", "\"image\""],
+    ["\"pdf about monthly pricing\"", "\"file\""],
+    ["\"photo of electricity bill\"", "\"doc\""]
+  ]
+}

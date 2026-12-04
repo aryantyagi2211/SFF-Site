@@ -1,0 +1,52 @@
+{
+  "lastUpdated": "2026-12-04",
+  "totalSearches": 20,
+  "testFolderSize": 14,
+  "firstMatchCount": 18,
+  "topThreeCount": 19,
+  "homeStatNumerator": 9,
+  "homeStatDenominator": 10,
+  "falsePositiveNegativeQueries": 1,
+  "totalNegativeQueries": 4,
+  "metrics": [
+    {
+      "id": "first",
+      "label": "Right file came first",
+      "percent": 90,
+      "count": 18,
+      "total": 20,
+      "color": "green"
+    },
+    {
+      "id": "top3",
+      "label": "Right file in top 3",
+      "percent": 95,
+      "count": 19,
+      "total": 20,
+      "color": "blue"
+    }
+  ],
+  "speed": {
+    "lastUpdated": "2026-12-04",
+    "memoryUsage": [
+      {
+        "id": "idle",
+        "label": "Idle (waiting in tray)",
+        "displayValue": "~1 GB",
+        "gbEstimate": 1,
+        "maxGb": 4,
+        "percent": 25,
+        "color": "green"
+      },
+      {
+        "id": "pictures",
+        "label": "While reading pictures",
+        "displayValue": "~3 to 4 GB",
+        "gbEstimate": 3.5,
+        "maxGb": 4,
+        "percent": 80,
+        "color": "purple"
+      }
+    ]
+  }
+}

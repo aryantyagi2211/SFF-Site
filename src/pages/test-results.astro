@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SvgBarChart, { type ChartBar } from '../components/ui/SvgBarChart.astro';
+import content from '../content/test-results.json';
+import testResults from '../data/test-results.json';
+
+const bars: ChartBar[] = testResults.metrics.map((m) => ({
+  id: m.id,
+  label: m.label,
+  valueLabel: `${m.percent}% (${m.count} / ${m.total})`,
+  percent: m.percent,
+  color: m.color as 'green' | 'blue' | 'purple',
+}));
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/test-results"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">
+      We ran {testResults.totalSearches} searches on a small test folder (about {testResults.testFolderSize} files: PDFs, notes, Word files, spreadsheets and pictures).
+    </p>
+  </div>
+
+  <!-- Big Numbers -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+    <article class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-green/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(22,163,74,0.22)]">
+      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <p class="font-display text-display-lg-mobile lg:text-display-lg text-green-text tabular-nums mb-2">
+          {testResults.firstMatchCount} of {testResults.totalSearches}
+        </p>
+        <p class="text-body-lg text-on-surface">{content.firstCardText}</p>
+      </div>
+    </article>
+    <article class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(37,99,235,0.22)]">
+      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <p class="font-display text-display-lg-mobile lg:text-display-lg text-accent-blue tabular-nums mb-2">
+          {testResults.topThreeCount} of {testResults.totalSearches}
+        </p>
+        <p class="text-body-lg text-on-surface">{content.topThreeCardText}</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="mb-10">
+    <SvgBarChart
+      title={content.chartTitle}
+      subtitle={content.chartSubtitle}
+      lastUpdated={testResults.lastUpdated}
+      bars={bars}
+    />
+  </div>
+
+  <!-- Honest Notes + Help CTA -->
+  <section class="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(15,23,42,0.1)]">
+    <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 lg:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col gap-6">
+      <div class="flex flex-col gap-2 text-body-lg text-on-surface-muted">
+        <p>{content.notes[0]}</p>
+        <p>
+          One of the {testResults.totalNegativeQueries} 'nothing should be found' searches still showed a wrong file ({testResults.falsePositiveNegativeQueries} of {testResults.totalNegativeQueries}).
+        </p>
+        <p>{content.notes[1]}</p>
+      </div>
+      <div>
+        <a
+          href="/about"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary shadow-[0_10px_26px_-4px_rgba(37,99,235,0.4)] hover:brightness-110 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <span class="font-label text-label-lg">{content.ctaText}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

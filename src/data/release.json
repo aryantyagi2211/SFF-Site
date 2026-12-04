@@ -1,0 +1,8 @@
+{
+  "version": "[VERSION]",
+  "releaseDate": "2026-12-04",
+  "installerSize": "[INSTALLER_SIZE]",
+  "installerFileName": "SmartFileFinder-Setup.exe",
+  "sha256": "[SHA256]",
+  "downloadUrl": "[DOWNLOAD_URL]"
+}

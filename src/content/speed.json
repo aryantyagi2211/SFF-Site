@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "Speed and PC use — Smart File Finder",
+    "description": "Honest numbers on how fast Smart File Finder runs and how much memory it uses."
+  },
+  "windowTitle": "Speed and PC use",
+  "windowIcon": "speed",
+  "heading": "Speed and PC use",
+  "intro": "Honest numbers on how fast it runs and how much memory it uses.",
+  "cards": [
+    { "label": "SEARCH", "icon": "monitoring", "accent": "blue", "body": "Usually under a second, never longer than 5 seconds (if it takes longer, it stops and says so).", "bars": true },
+    { "label": "VOICE", "icon": "graphic_eq", "accent": "purple", "body": "You talk while you hold the key; turning speech into text takes a few seconds, depending on your PC.", "bars": true },
+    { "label": "FIRST SCAN", "icon": "schedule", "accent": "purple", "span": 2, "body": "Text files take a few seconds each; pictures take about 10 to 30 seconds each on our test PC. So 100 pictures can take 20 to 50 minutes, and 1,000 pictures can take hours. It works in the background. After that, only new or changed files are read." },
+    { "label": "MEMORY", "accent": "neutral", "body": "About 1 GB when idle; about 2 to 3 GB more while it reads pictures." },
+    { "label": "GRAPHICS MEMORY (Mid and High)", "accent": "neutral", "body": "About 3 GB while it reads pictures, so close games and other heavy graphics apps during the first scan." },
+    { "label": "DISK", "accent": "green", "body": "The app about 3.5 GB, AI models 2 to 4.5 GB, and a small index." },
+    { "label": "GENTLE MODE (default) vs FULL SPEED MODE", "accent": "green", "body": "Gentle mode works at low priority, pauses when your PC is busy, and uses fewer processor threads. Full speed mode is faster, but your PC may feel slower." }
+  ],
+  "chartTitle": "Memory use: idle vs reading pictures",
+  "chartSubtitle": "Task Manager"
+}

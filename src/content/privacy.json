@@ -1,0 +1,20 @@
+{
+  "seo": {
+    "title": "Privacy and safety — Smart File Finder",
+    "description": "Simple promises in plain words. Your files belong to you."
+  },
+  "windowTitle": "Privacy and safety",
+  "windowIcon": "shield",
+  "heading": "Privacy and safety",
+  "intro": "Simple promises in plain words. Your files belong to you.",
+  "promises": [
+    { "icon": "verified_user", "text": "Your files never leave your PC." },
+    { "icon": "person_off", "text": "No account needed." },
+    { "icon": "visibility_off", "text": "Nothing is uploaded or tracked." },
+    { "icon": "cloud_download", "text": "The only internet use is a one-time download of public AI model files. Like any download, the website can see that your PC downloaded it." },
+    { "icon": "mic_off", "text": "Your voice is never saved. It is used and thrown away right away." },
+    { "icon": "folder_delete", "text": "The index (the saved meaning of your files) stays in a folder on your PC. You can delete it any time." },
+    { "icon": "verified_user", "text": "It never opens a file on a guess." },
+    { "icon": "toggle_off", "text": "Start with Windows is off unless you turn it on." }
+  ]
+}

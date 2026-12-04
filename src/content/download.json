@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "title": "Download and install — Smart File Finder",
+    "description": "Download Smart File Finder for Windows 10 or 11 (64-bit). Free space needed: about 6 GB (Low) or 9 GB (Mid and High)."
+  },
+  "windowTitle": "Download and install",
+  "windowIcon": "download",
+  "heading": "Smart File Finder for Windows",
+  "platformLabel": "Windows 10 or 11, 64-bit",
+  "freeSpace": "Free space needed: about 6 GB (Low) or 9 GB (Mid and High).",
+  "buttonText": "Download for Windows",
+  "verifyTitle": "Verify your download",
+  "verifyHint": "Run this in PowerShell and check that the hash matches SHA-256 above:",
+  "wizardTitle": "Setup Wizard — Install guide in 6 steps",
+  "steps": [
+    { "label": "1. Download the installer", "body": "Click the big Download button above.", "color": "text-primary" },
+    { "label": "2. Open it", "body": "If Windows says \"unknown publisher\", click More info, then Run anyway (the app is new and not signed yet).", "color": "text-primary" },
+    { "label": "3. Choose your options", "body": "\"Start with Windows\" is OFF by default.", "color": "text-primary" },
+    { "label": "4. Open the app", "body": "The first time it shows a setup window that downloads the AI models (2 to 4.5 GB). Click Download to agree.", "color": "text-accent-purple" },
+    { "label": "5. Wait while it reads your folders", "body": "It works in the background, so you can keep using your PC.", "color": "text-green-text" },
+    { "label": "6. Press Ctrl+Shift+Space and search", "body": "Type what you remember, or hold Alt to speak.", "color": "text-green-text" }
+  ],
+  "infoCards": [
+    { "title": "Where is my data?", "body": "In a folder on your PC called SmartFileFinder, in your user app data." },
+    { "title": "How to update", "body": "Download the newest installer and run it. Your index and AI models are kept." },
+    { "title": "How to uninstall", "body": "Windows Settings, Apps; your index and models stay until you delete that folder." },
+    { "title": "Need help?", "linkText": "Go to FAQ", "href": "/faq" }
+  ]
+}

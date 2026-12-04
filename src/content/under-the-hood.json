@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Under the hood — Smart File Finder",
+    "description": "How Smart File Finder uses local embeddings, corrective RAG, and offline AI models."
+  },
+  "windowTitle": "Under the hood",
+  "windowIcon": "memory",
+  "badge": "For the curious",
+  "heading": "Under the hood",
+  "ragTitle": "What is RAG?",
+  "ragBody": "RAG means: first find the right pieces, then use them. Here, the pieces are your files.",
+  "diagramA": {
+    "title": "Diagram A: When it reads",
+    "flow": "File > split into small pieces > AI makes number codes (embeddings) > saved in a database on your PC.",
+    "note": "Pictures: AI describes the picture in words first. The file name is saved too."
+  },
+  "diagramB": {
+    "title": "Diagram B: When you search",
+    "flow": "Your words > number code > closest pieces > grouped by file > score > decide: one file, three files, or nothing > if weak, try again with other words (max 2 tries, 5 seconds) > explain why."
+  },
+  "pillars": [
+    { "title": "AGENTIC", "accent": "blue", "body": "It decides, retries and stops by itself, with hard limits." },
+    { "title": "CORRECTIVE", "accent": "purple", "body": "It checks its own answer before showing it." },
+    { "title": "EXPLAINABLE", "accent": "green", "body": "It shows the percent and the reason." }
+  ],
+  "modelsHeading": "Models",
+  "modelsBadge": "May change before launch",
+  "modelsHeaders": ["Job", "Low mode", "Mid and High modes"],
+  "modelsRows": [
+    ["Number codes (all modes)", "all-mpnet-base-v2", "all-mpnet-base-v2"],
+    ["Picture reading", "SmolVLM-500M", "Qwen3-VL-2B (4-bit)"],
+    ["Voice", "Whisper small.en", "Whisper large-v3-turbo"]
+  ],
+  "builtWithTitle": "Built with",
+  "builtWithBody": "Python, PyQt6, ChromaDB, SQLite, Hugging Face Transformers, faster-whisper."
+}

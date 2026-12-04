@@ -1,0 +1,72 @@
+{
+  "seo": {
+    "title": "How it works — Smart File Finder",
+    "description": "Smart File Finder reads your files on your PC, saves what they mean, and finds the right one when you ask."
+  },
+  "windowTitle": "How it works",
+  "windowIcon": "timeline",
+  "heading": "How it works",
+  "intro": "Smart File Finder reads your files on your PC, saves what they mean, and finds the right one when you ask.",
+  "flowNodes": [
+    "Your files",
+    "AI reads and describes",
+    "Saved on your PC",
+    "You ask",
+    "Best files"
+  ],
+  "steps": [
+    {
+      "step": "Step 1",
+      "icon": "folder_open",
+      "tileClass": "bg-blue-tint text-accent-blue",
+      "title": "It looks at your folders",
+      "body": "Desktop, Documents and Downloads, plus extra folders you choose."
+    },
+    {
+      "step": "Step 2",
+      "icon": "description",
+      "tileClass": "bg-blue-tint text-accent-blue",
+      "title": "It reads your files",
+      "body": "PDF, Word, text, notes (Markdown) and spreadsheets (CSV)."
+    },
+    {
+      "step": "Step 3",
+      "icon": "image_search",
+      "tileClass": "bg-purple-tint text-accent-purple",
+      "title": "It looks at your pictures",
+      "body": "A small AI writes a short description of each picture or screenshot."
+    },
+    {
+      "step": "Step 4",
+      "icon": "hub",
+      "tileClass": "bg-green-tint text-green-text",
+      "title": "It saves the meaning",
+      "body": "Each file gets number codes (called embeddings) that show what it is about. Similar ideas get similar numbers, like places that sit close together on a map."
+    },
+    {
+      "step": "Step 5",
+      "icon": "mic",
+      "tileClass": "bg-purple-tint text-accent-purple",
+      "title": "You ask",
+      "body": "Type, or hold the Alt key and speak."
+    },
+    {
+      "step": "Step 6",
+      "icon": "fact_check",
+      "tileClass": "bg-blue-tint text-accent-blue",
+      "title": "It checks itself",
+      "body": "If the first try is not good, it tries again with other words (up to 2 times, in about 5 seconds)."
+    },
+    {
+      "step": "Step 7",
+      "icon": "check_circle",
+      "tileClass": "bg-green-tint text-green-text",
+      "title": "It shows the result",
+      "body": "One file when it is sure, up to three files when it is not. Each result shows a match percentage and a short reason."
+    }
+  ],
+  "keepsUp": {
+    "title": "It keeps up",
+    "body": "New files are added by themselves, deleted files are removed, and it runs quietly in the background."
+  }
+}

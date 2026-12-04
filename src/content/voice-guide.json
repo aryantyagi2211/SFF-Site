@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "title": "Voice and commands guide — Smart File Finder",
+    "description": "A simple cheat sheet for typing and talking to Smart File Finder."
+  },
+  "windowTitle": "Voice and commands guide",
+  "windowIcon": "mic",
+  "heading": "Voice and commands guide",
+  "intro": "A simple cheat sheet for typing and talking to Smart File Finder.",
+  "typeSection": {
+    "heading": "TYPE",
+    "commands": [
+      { "cmd": "/find your words", "desc": "just search" },
+      { "cmd": "/open your words", "desc": "open the best file" },
+      { "cmd": "/show your words", "desc": "show it in its folder" }
+    ]
+  },
+  "speakSection": {
+    "heading": "SPEAK",
+    "listeningText": "Listening... say what you want"
+  },
+  "youSayTable": {
+    "title": "You say / What happens",
+    "rows": [
+      ["\"open corrective rag\"", "Opens the file (if sure)"],
+      ["\"show my resume\"", "Shows it in its folder"],
+      ["\"find the pricing notes\"", "Just searches and shows cards"]
+    ]
+  },
+  "shortcutsTable": {
+    "title": "Keyboard shortcuts",
+    "rows": [
+      { "key": "Ctrl+Shift+Space", "desc": "Open the search bar", "purple": false },
+      { "key": "Enter", "desc": "Search", "purple": false },
+      { "key": "1, 2, 3", "desc": "Pick that card", "purple": false },
+      { "key": "Esc", "desc": "Close", "purple": false },
+      { "key": "Hold left Alt", "desc": "Talk", "purple": true }
+    ]
+  },
+  "tipsTitle": "Helpful tips",
+  "tips": [
+    "Speak close to the microphone.",
+    "Voice works in English for now.",
+    "The first time you use voice it downloads a voice model (about 0.5 to 1.6 GB).",
+    "If the app is not sure, it shows up to 3 cards instead of opening a file."
+  ]
+}

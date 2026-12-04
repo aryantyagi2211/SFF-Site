@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppShot from '../components/ui/AppShot.astro';
+import content from '../content/quick-start.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/quick-start"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+    {content.steps.map((item) => (
+      <article class="rounded-lg bg-surface-container/85 border border-surface-container p-5 shadow-sm">
+        <p class="font-label text-label-sm text-primary mb-1">{item.step}</p>
+        <h2 class="font-title text-title-md text-on-surface">{item.title}</h2>
+        {item.body && <p class="text-body-md text-on-surface-muted mt-1">{item.body}</p>}
+      </article>
+    ))}
+  </div>
+
+  <section>
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.dailyUseHeading}</h2>
+    <p class="text-body-lg text-on-surface-muted mb-6">{content.dailyUseBody}</p>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <AppShot id="tray-menu" alt="Smart File Finder tray menu" caption="Tray menu" />
+      <AppShot id="indexing-window" alt="Smart File Finder indexing status" caption="Indexing status" />
+      <AppShot id="setup-window" alt="Smart File Finder first-run setup" caption="First-run setup" />
+    </div>
+  </section>
+</BaseLayout>

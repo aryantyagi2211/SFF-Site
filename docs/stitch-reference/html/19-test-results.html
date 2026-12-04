@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our test results — Smart File Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4a7aa02d92fdc6f8===../../design-systems/light/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F4F7FF',
+        'surface-end': '#ECEFFC',
+        'surface-container-low': '#F8FAFF',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EEF2FF',
+        'surface-container-highest': '#E2E8F8',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'accent-blue': '#2563EB',
+        'accent-purple': '#6D4AFF',
+        'accent-green': '#16A34A',
+        'green-text': '#006E2D',
+        'blue-tint': '#DBE1FF',
+        'purple-tint': '#E5DEFF',
+        'green-tint': '#DCFCE7',
+        'warning': '#B45309',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'app-surface': '#0F1117',
+        'app-card': '#171A24',
+        'app-card-high': '#1E2230',
+        'app-on-surface': '#F1F3FA',
+        'app-muted': '#A8AAB8',
+        'app-blue': '#3B82F6',
+        'app-purple': '#7C5CFF',
+        'app-green': '#22C55E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['21px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes windowOpen { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .window-enter { animation: windowOpen 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .window-enter { animation: none; }
+      * { transition-property: opacity, background-color, border-color !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface via-surface-container-low to-surface-end text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen flex flex-col overflow-x-hidden pb-28">
+
+    <!-- Original Abstract Pastel Wallpaper Blobs -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-tint/70 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-purple-tint/70 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-green-tint/60 blur-3xl"></div>
+    </div>
+
+    <!-- Slim Top Logo Header (Logo + App Name only) -->
+    <header class="w-full max-w-7xl mx-auto px-5 lg:px-8 pt-5 pb-3 flex items-center justify-between">
+      <a href="../01-home/Home.html" class="inline-flex items-center gap-3 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-full pr-3">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-accent-blue to-accent-purple text-on-primary flex items-center justify-center shadow-[0_8px_20px_-4px_rgba(37,99,235,0.45)]">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </span>
+        <span class="font-title text-title-md text-on-surface whitespace-nowrap">Smart File Finder</span>
+      </a>
+    </header>
+
+    <!-- Main Floating Glass Window -->
+    <div class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-2">
+      <div class="window-enter rounded-lg bg-surface-container/75 backdrop-blur-xl border border-surface-container shadow-[0_24px_60px_-16px_rgba(15,23,42,0.14)] overflow-hidden">
+        <!-- Windows 11 Style Title Bar -->
+        <div class="h-12 px-4 sm:px-6 bg-surface-container/60 border-b border-outline-subtle flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-sm bg-gradient-to-br from-accent-blue to-accent-purple text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bar_chart</span>
+            </span>
+            <span class="font-label text-label-lg text-on-surface truncate">Our test results</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+            <span class="w-7 h-7 rounded-sm hover:bg-surface-container-high flex items-center justify-center text-on-surface-muted"><span class="material-symbols-outlined text-body-md">minimize</span></span>
+            <span class="w-7 h-7 rounded-sm hover:bg-surface-container-high flex items-center justify-center text-on-surface-muted"><span class="material-symbols-outlined text-body-md">crop_square</span></span>
+            <span class="w-7 h-7 rounded-sm hover:bg-surface-container-high flex items-center justify-center text-on-surface-muted"><span class="material-symbols-outlined text-body-md">close</span></span>
+          </div>
+        </div>
+
+        <!-- Window Content -->
+        <main class="p-5 sm:p-8 lg:p-10">
+          
+      <div class="mb-10">
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">How well does it work?</h1>
+        <p class="text-body-lg text-on-surface-muted max-w-prose">We ran 20 searches on a small test folder (about 14 files: PDFs, notes, Word files, spreadsheets and pictures).</p>
+      </div>
+
+      <!-- Big Numbers -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <article class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-green/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(22,163,74,0.22)]">
+          <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+            <p class="font-display text-display-lg-mobile lg:text-display-lg text-green-text tabular-nums mb-2">18 of 20</p>
+            <p class="text-body-lg text-on-surface">The right file came first.</p>
+          </div>
+        </article>
+        <article class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(37,99,235,0.22)]">
+          <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+            <p class="font-display text-display-lg-mobile lg:text-display-lg text-accent-blue tabular-nums mb-2">19 of 20</p>
+            <p class="text-body-lg text-on-surface">The right file was in the top 3.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Task-Manager-style Chart Window -->
+      <section class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/50 via-outline-subtle/40 to-transparent shadow-[0_14px_36px_-10px_rgba(15,23,42,0.12)] mb-10 overflow-hidden">
+        <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+          <div class="h-10 px-6 bg-surface-container-low/80 border-b border-outline-subtle flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface">Test breakdown</h2>
+            <span class="font-label text-label-sm text-on-surface-muted">Performance</span>
+          </div>
+          <div class="p-6 lg:p-8 flex flex-col gap-5">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between text-body-md"><span class="text-on-surface">Right file came first</span><span class="text-green-text font-semibold tabular-nums">90% (18 / 20)</span></div>
+              <div class="w-full h-4 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-[90%] rounded-full bg-accent-green"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between text-body-md"><span class="text-on-surface">Right file in top 3</span><span class="text-accent-blue font-semibold tabular-nums">95% (19 / 20)</span></div>
+              <div class="w-full h-4 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full w-[95%] rounded-full bg-accent-blue"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest Notes + Help CTA -->
+      <section class="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(15,23,42,0.1)]">
+        <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 lg:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col gap-6">
+          <div class="flex flex-col gap-2 text-body-lg text-on-surface-muted">
+            <p>It is a small test. Your files are different.</p>
+            <p>One of the 4 &#39;nothing should be found&#39; searches still showed a wrong file.</p>
+            <p>Voice accuracy tests are still running.</p>
+          </div>
+          <div>
+            <a href="../12-about-and-contact/AboutAndContact.html" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary shadow-[0_10px_26px_-4px_rgba(37,99,235,0.4)] hover:brightness-110 transition-transform hover:-translate-y-0.5">
+              <span class="font-label text-label-lg">Want to help? Tell us when it misses.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    
+        </main>
+
+        <!-- Window Footer -->
+        <footer class="border-t border-outline-subtle bg-surface-container-low/70 px-5 sm:px-8 lg:px-10 py-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
+              <span class="font-title text-title-md text-on-surface">Smart File Finder</span>
+              <p class="text-body-md text-on-surface-muted">Your files never leave your PC.</p>
+              <p class="text-label-sm text-on-surface-muted">Made by Aryan Tyagi · Version [VERSION]</p>
+            </div>
+            <div class="flex flex-col gap-1.5 text-body-md text-on-surface-muted">
+              <a href="../01-home/Home.html" class="hover:text-on-surface">Home</a>
+              <a href="../02-how-it-works/HowItWorks.html" class="hover:text-on-surface">How it works</a>
+              <a href="../03-features/Features.html" class="hover:text-on-surface">Features</a>
+              <a href="../04-who-it-is-for/WhoItIsForAndWhatItSolves.html" class="hover:text-on-surface">Who it is for</a>
+              <a href="../05-why-it-is-different/WhyItIsDifferent.html" class="hover:text-on-surface">Why it is different</a>
+            </div>
+            <div class="flex flex-col gap-1.5 text-body-md text-on-surface-muted">
+              <a href="../06-devices-and-requirements/DevicesAndRequirements.html" class="hover:text-on-surface">Devices</a>
+              <a href="../07-download-and-install/DownloadAndInstall.html" class="hover:text-on-surface">Download</a>
+              <a href="../08-voice-and-commands-guide/VoiceAndCommandsGuide.html" class="hover:text-on-surface">Voice guide</a>
+              <a href="../09-privacy-and-safety/PrivacyAndSafety.html" class="hover:text-on-surface">Privacy</a>
+              <a href="../10-faq-and-help/FaqAndHelp.html" class="hover:text-on-surface">FAQ</a>
+            </div>
+            <div class="flex flex-col gap-1.5 text-body-md text-on-surface-muted">
+              <a href="../11-roadmap-and-known-limits/RoadmapAndKnownLimits.html" class="hover:text-on-surface">Roadmap &amp; limits</a>
+              <a href="../12-about-and-contact/AboutAndContact.html" class="hover:text-on-surface">About &amp; contact</a>
+              <a href="../14-quick-start/QuickStart.html" class="hover:text-on-surface">Quick start</a>
+              <a href="../17-under-the-hood/UnderTheHood.html" class="hover:text-on-surface">Under the hood</a>
+              <a href="../21-licenses-and-credits/LicensesAndCredits.html" class="hover:text-on-surface">Licenses</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      
+    </div>
+
+    <!-- Desktop Floating Pill Windows Taskbar -->
+    <nav aria-label="Taskbar navigation" class="hidden lg:flex fixed bottom-4 left-1/2 -translate-x-1/2 z-50 items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container/85 backdrop-blur-xl border border-surface-container shadow-[0_18px_40px_-10px_rgba(15,23,42,0.2)]">
+      <a href="../01-home/Home.html" title="Home" aria-label="Home" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../02-how-it-works/HowItWorks.html" title="How it works" aria-label="How it works" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">timeline</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../03-features/Features.html" title="Features" aria-label="Features" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">apps</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../06-devices-and-requirements/DevicesAndRequirements.html" title="Devices" aria-label="Devices" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">devices</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../08-voice-and-commands-guide/VoiceAndCommandsGuide.html" title="Voice guide" aria-label="Voice guide" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../09-privacy-and-safety/PrivacyAndSafety.html" title="Privacy" aria-label="Privacy" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a><a href="../10-faq-and-help/FaqAndHelp.html" title="FAQ" aria-label="FAQ" class="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-DEFAULT flex flex-col items-center justify-center transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-on-surface-muted hover:text-on-surface hover:bg-surface-container/70"><span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span><span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span></a>
+      <div class="h-6 w-px bg-outline mx-1"></div>
+      <button type="button" onclick="document.getElementById(&#39;start-popup&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="More pages" class="min-w-[44px] min-h-[44px] px-3 py-1.5 rounded-full text-on-surface hover:bg-surface-container-high inline-flex items-center gap-1.5 font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+        <span>More</span>
+      </button>
+      <a href="../07-download-and-install/DownloadAndInstall.html" class="min-h-[44px] px-5 py-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg inline-flex items-center gap-1.5 shadow-[0_8px_20px_-4px_rgba(37,99,235,0.45)] hover:brightness-110 transition-transform hover:-translate-y-0.5">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+        <span>Download</span>
+      </a>
+      <div class="h-6 w-px bg-outline mx-1"></div>
+      <!-- Decorative System Tray (icons only, no text) -->
+      <div class="flex items-center gap-2 px-2 text-on-surface-muted" aria-hidden="true">
+        <span class="material-symbols-outlined text-body-md">wifi_off</span>
+        <span class="material-symbols-outlined text-body-md">volume_up</span>
+        <span class="material-symbols-outlined text-body-md">battery_full</span>
+      </div>
+    </nav>
+
+    <!-- Desktop Start-Menu-Style More Popup -->
+    <div id="start-popup" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[34rem] rounded-lg bg-surface-container/90 backdrop-blur-xl border border-surface-container shadow-[0_24px_60px_-12px_rgba(15,23,42,0.22)] p-5">
+      <p class="font-label text-label-lg text-on-surface mb-3">More pages</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../14-quick-start/QuickStart.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">rocket_launch</span></span><span class="font-label text-label-sm text-on-surface">Quick start</span></a><a href="../15-results-and-search-tips/ResultsAndSearchTips.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-purple bg-purple-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">tips_and_updates</span></span><span class="font-label text-label-sm text-on-surface">Results &amp; tips</span></a><a href="../16-speed-and-pc-use/SpeedAndPcUse.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-green-text bg-green-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">speed</span></span><span class="font-label text-label-sm text-on-surface">Speed &amp; PC use</span></a><a href="../17-under-the-hood/UnderTheHood.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">memory</span></span><span class="font-label text-label-sm text-on-surface">Under the hood</span></a><a href="../18-settings-and-options/SettingsAndOptions.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-purple bg-purple-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span></span><span class="font-label text-label-sm text-on-surface">Settings</span></a><a href="../19-our-test-results/OurTestResults.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-green-text bg-green-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span></span><span class="font-label text-label-sm text-on-surface">Our test results</span></a><a href="../20-whats-new-and-updates/WhatsNewAndUpdates.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">new_releases</span></span><span class="font-label text-label-sm text-on-surface">What&#39;s new</span></a><a href="../21-licenses-and-credits/LicensesAndCredits.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-on-surface bg-surface-container-high flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">gavel</span></span><span class="font-label text-label-sm text-on-surface">Licenses</span></a>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Bar (5 icon buttons + Download) -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-surface-container/90 backdrop-blur-xl border-t border-outline-subtle px-2 py-2 flex items-center justify-between gap-1">
+      <a href="../01-home/Home.html" aria-label="Home" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-DEFAULT text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined" aria-hidden="true">home</span></a>
+      <a href="../02-how-it-works/HowItWorks.html" aria-label="How it works" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-DEFAULT text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined" aria-hidden="true">timeline</span></a>
+      <a href="../03-features/Features.html" aria-label="Features" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-DEFAULT text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined" aria-hidden="true">apps</span></a>
+      <a href="../10-faq-and-help/FaqAndHelp.html" aria-label="FAQ" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-DEFAULT text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined" aria-hidden="true">help</span></a>
+      <button type="button" onclick="document.getElementById(&#39;mobile-sheet&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="More" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-DEFAULT text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span></button>
+      <a href="../07-download-and-install/DownloadAndInstall.html" class="min-h-[44px] px-4 py-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-sm inline-flex items-center gap-1 shrink-0">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+        <span>Download</span>
+      </a>
+    </nav>
+
+    <!-- Mobile Bottom Sheet -->
+    <div id="mobile-sheet" class="hidden lg:hidden fixed inset-x-0 bottom-16 z-50 rounded-t-xl bg-surface-container/95 backdrop-blur-xl border-t border-outline p-4 shadow-[0_-16px_40px_rgba(15,23,42,0.18)]">
+      <div class="grid grid-cols-2 gap-2">
+        <a href="../14-quick-start/QuickStart.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">rocket_launch</span></span><span class="font-label text-label-sm text-on-surface">Quick start</span></a><a href="../15-results-and-search-tips/ResultsAndSearchTips.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-purple bg-purple-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">tips_and_updates</span></span><span class="font-label text-label-sm text-on-surface">Results &amp; tips</span></a><a href="../16-speed-and-pc-use/SpeedAndPcUse.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-green-text bg-green-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">speed</span></span><span class="font-label text-label-sm text-on-surface">Speed &amp; PC use</span></a><a href="../17-under-the-hood/UnderTheHood.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">memory</span></span><span class="font-label text-label-sm text-on-surface">Under the hood</span></a><a href="../18-settings-and-options/SettingsAndOptions.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-purple bg-purple-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span></span><span class="font-label text-label-sm text-on-surface">Settings</span></a><a href="../19-our-test-results/OurTestResults.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-green-text bg-green-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span></span><span class="font-label text-label-sm text-on-surface">Our test results</span></a><a href="../20-whats-new-and-updates/WhatsNewAndUpdates.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-accent-blue bg-blue-tint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">new_releases</span></span><span class="font-label text-label-sm text-on-surface">What&#39;s new</span></a><a href="../21-licenses-and-credits/LicensesAndCredits.html" class="min-h-[44px] p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container-high border border-outline-subtle flex items-center gap-3 transition-colors"><span class="w-9 h-9 rounded-sm text-on-surface bg-surface-container-high flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">gavel</span></span><span class="font-label text-label-sm text-on-surface">Licenses</span></a>
+      </div>
+    </div>
+
+  </div>
+
+</body></html>

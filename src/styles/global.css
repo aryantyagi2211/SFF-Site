@@ -1,0 +1,165 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #F4F7FF;
+  --color-surface-end: #ECEFFC;
+  --color-surface-container-low: #F8FAFF;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #EEF2FF;
+  --color-surface-container-highest: #E2E8F8;
+  --color-on-surface: #0F172A;
+  --color-on-surface-muted: #475569;
+  --color-outline: #CBD5E1;
+  --color-outline-subtle: #E2E8F0;
+  --color-primary: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-accent-blue: #2563EB;
+  --color-accent-purple: #6D4AFF;
+  --color-accent-green: #16A34A;
+  --color-green-text: #006E2D;
+  --color-blue-tint: #DBE1FF;
+  --color-purple-tint: #E5DEFF;
+  --color-green-tint: #DCFCE7;
+  --color-warning: #B45309;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-app-surface: #0F1117;
+  --color-app-card: #171A24;
+  --color-app-card-high: #1E2230;
+  --color-app-on-surface: #F1F3FA;
+  --color-app-muted: #A8AAB8;
+  --color-app-blue: #3B82F6;
+  --color-app-purple: #7C5CFF;
+  --color-app-green: #22C55E;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 38px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 21px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 25px;
+  --text-title-md--font-weight: 600;
+
+  --text-title-sm: 17px;
+  --text-title-sm--line-height: 24px;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 13px;
+  --text-label-sm--line-height: 18px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 14px;
+  --text-mono-sm--line-height: 20px;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  color-scheme: light;
+  --sff-surface: #F4F7FF;
+  --sff-surface-end: #ECEFFC;
+  --sff-surface-container: #FFFFFF;
+  --sff-on-surface: #0F172A;
+  --sff-on-surface-muted: #475569;
+  --sff-primary: #2563EB;
+  --sff-accent-purple: #6D4AFF;
+  --sff-accent-green: #16A34A;
+  --sff-green-text: #006E2D;
+}
+
+.rounded-DEFAULT {
+  border-radius: 12px;
+}
+
+@keyframes windowOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.window-enter {
+  animation: windowOpen 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-enter {
+    animation: none;
+  }
+  * {
+    transition-property: opacity, background-color, border-color !important;
+    transform: none !important;
+  }
+}

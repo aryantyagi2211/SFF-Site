@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "title": "Roadmap and known limits — Smart File Finder",
+    "description": "An honest look at what Smart File Finder cannot do yet, and what is planned next."
+  },
+  "windowTitle": "Roadmap and known limits",
+  "windowIcon": "event_note",
+  "heading": "Roadmap and known limits",
+  "intro": "An honest look at what Smart File Finder cannot do yet, and what is planned next.",
+  "limitsHeading": "Known limits",
+  "limits": [
+    "Windows only.",
+    "Voice is English only.",
+    "Videos and RTF files are not read.",
+    "Encrypted PDFs cannot be read.",
+    "AMD and Intel graphics are not used yet.",
+    "Reading pictures can be slow on weak PCs.",
+    "Very long lists of unrelated facts are harder to search."
+  ],
+  "nextHeading": "Coming next",
+  "nextItems": [
+    "More voice languages.",
+    "A settings window.",
+    "Snapdragon support.",
+    "Merging duplicate files.",
+    "Video support."
+  ]
+}

@@ -1,0 +1,50 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'icon';
+  icon?: string;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  ariaLabel?: string;
+  class?: string;
+  id?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  icon,
+  disabled = false,
+  type = 'button',
+  ariaLabel,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const base =
+  'min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full font-label text-label-lg transition-transform duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+
+const variants = {
+  primary: disabled
+    ? 'px-6 py-3.5 bg-surface-container-highest text-on-surface-muted opacity-60 cursor-not-allowed border border-outline-subtle'
+    : 'px-6 py-3.5 bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary shadow-[0_12px_28px_-6px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 active:scale-[0.98]',
+  secondary: disabled
+    ? 'px-6 py-3.5 bg-surface-container-high text-on-surface-muted opacity-60 cursor-not-allowed border border-outline-subtle'
+    : 'px-6 py-3.5 bg-surface-container border border-outline text-on-surface hover:bg-surface-container-low active:scale-[0.98]',
+  icon: 'w-11 h-11 bg-surface-container-high text-on-surface border border-outline-subtle hover:bg-surface-container-highest active:scale-[0.98]',
+}[variant];
+---
+
+{href && !disabled ? (
+  <a id={id} href={href} aria-label={ariaLabel} class:list={[base, variants, className]}>
+    {icon && <Icon name={icon} class="text-title-md" />}
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type} disabled={disabled} aria-label={ariaLabel} class:list={[base, variants, className]}>
+    {icon && <Icon name={icon} class="text-title-md" />}
+    <slot />
+  </button>
+)}

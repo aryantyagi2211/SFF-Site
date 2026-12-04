@@ -1,0 +1,21 @@
+---
+import { getIconSvg } from '../lib/icons';
+
+interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+  ariaHidden?: boolean;
+}
+
+const { name, class: className = '', ariaHidden = true } = Astro.props;
+const { body, viewBox } = getIconSvg(name);
+---
+
+<svg
+  viewBox={viewBox}
+  fill="currentColor"
+  aria-hidden={ariaHidden ? 'true' : undefined}
+  class:list={['inline-block w-[1em] h-[1em] shrink-0 align-middle', className]}
+  set:html={body}
+/>

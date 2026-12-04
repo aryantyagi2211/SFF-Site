@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Who it is for — Smart File Finder",
+    "description": "Built for anyone who knows what is inside a file, but cannot remember where it is saved."
+  },
+  "windowTitle": "Who it is for",
+  "windowIcon": "group",
+  "heading": "Who it is for and what it solves",
+  "intro": "Built for anyone who knows what is inside a file, but cannot remember where it is saved.",
+  "peopleHeading": "People who use it",
+  "people": [
+    { "title": "Students", "icon": "school", "tileClass": "bg-blue-tint text-accent-blue", "body": "Find lecture notes, PDFs, and slide screenshots fast." },
+    { "title": "Freelancers", "icon": "work", "tileClass": "bg-purple-tint text-accent-purple", "body": "Jump straight to client files, briefs, and contracts." },
+    { "title": "Office workers", "icon": "receipt_long", "tileClass": "bg-green-tint text-green-text", "body": "Pull up reports, bills, and invoices in seconds." },
+    { "title": "Developers", "icon": "code", "tileClass": "bg-purple-tint text-accent-purple", "body": "Search docs, notes, and error screenshots without digging." },
+    { "title": "Researchers", "icon": "biotech", "tileClass": "bg-blue-tint text-accent-blue", "body": "Find papers by topic, even when you forgot the title." }
+  ],
+  "problemsHeading": "Problems we solve",
+  "problems": [
+    "You forget file names.",
+    "Screenshots have useless names.",
+    "Windows search mostly looks at names and words, not meaning.",
+    "Cloud search tools usually need you to upload your files.",
+    "Too many folders to click through."
+  ],
+  "tryAskingHeading": "Try asking",
+  "tryAsking": [
+    "\"the photo of the electricity bill\"",
+    "\"the PDF about pricing\"",
+    "\"the screenshot with the speech to text page\"",
+    "\"my notes about corrective retrieval\""
+  ]
+}

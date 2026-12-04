@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import content from '../content/under-the-hood.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/under-the-hood"
+>
+  <div class="mb-10">
+    <span class="inline-block px-3 py-1 rounded-full bg-purple-tint text-on-surface border border-accent-purple/40 font-label text-label-sm mb-4">
+      {content.badge}
+    </span>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">{content.heading}</h1>
+  </div>
+
+  <section class="mb-10">
+    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(37,99,235,0.2)]">
+      <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 lg:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <h2 class="font-title text-title-lg text-on-surface mb-2">{content.ragTitle}</h2>
+        <p class="text-body-lg text-on-surface-muted">{content.ragBody}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(37,99,235,0.2)]">
+      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden flex flex-col">
+        <div class="h-9 px-4 bg-surface-container-low/80 border-b border-outline-subtle flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-blue"></span>
+          <h2 class="font-title text-title-md text-accent-blue">{content.diagramA.title}</h2>
+        </div>
+        <div class="p-6 flex flex-col gap-3">
+          <p class="text-body-lg text-on-surface">{content.diagramA.flow}</p>
+          <div class="h-1 w-full rounded-full bg-gradient-to-r from-accent-blue to-accent-purple opacity-50" aria-hidden="true"></div>
+          <p class="text-body-md text-on-surface-muted">{content.diagramA.note}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-purple/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(109,74,255,0.2)]">
+      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden flex flex-col">
+        <div class="h-9 px-4 bg-surface-container-low/80 border-b border-outline-subtle flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-accent-purple"></span>
+          <h2 class="font-title text-title-md text-accent-purple">{content.diagramB.title}</h2>
+        </div>
+        <div class="p-6 flex flex-col gap-3">
+          <p class="text-body-lg text-on-surface">{content.diagramB.flow}</p>
+          <div class="h-1 w-full rounded-full bg-gradient-to-r from-accent-purple to-accent-green opacity-50" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    {content.pillars.map((p) => {
+      const borderClass =
+        p.accent === 'blue'
+          ? 'from-accent-blue/50 shadow-[0_10px_28px_-8px_rgba(37,99,235,0.18)]'
+          : p.accent === 'purple'
+          ? 'from-accent-purple/50 shadow-[0_10px_28px_-8px_rgba(109,74,255,0.18)]'
+          : 'from-accent-green/50 shadow-[0_10px_28px_-8px_rgba(22,163,74,0.18)]';
+      return (
+        <article class:list={['rounded-lg p-[1.5px] bg-gradient-to-b via-outline-subtle/40 to-transparent', borderClass]}>
+          <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+            <h3 class:list={['font-title text-title-md mb-2', p.accent === 'green' ? 'text-green-text' : 'text-on-surface']}>
+              {p.title}
+            </h3>
+            <p class="text-body-md text-on-surface-muted">{p.body}</p>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="mb-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <h2 class="font-headline text-headline-md text-on-surface">{content.modelsHeading}</h2>
+      <span class="px-3 py-1 rounded-full bg-surface-container-low border border-warning/50 text-label-sm text-warning">
+        {content.modelsBadge}
+      </span>
+    </div>
+    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(15,23,42,0.1)] overflow-hidden">
+      <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low/90 border-b border-outline-subtle">
+            <tr>
+              {content.modelsHeaders.map((h) => (
+                <th scope="col" class="px-6 py-4 font-label text-label-lg text-on-surface">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-subtle text-body-md">
+            {content.modelsRows.map((row) => (
+              <tr>
+                <td class="px-6 py-4 text-on-surface">{row[0]}</td>
+                <td class="px-6 py-4 font-mono text-mono-sm text-on-surface-muted">{row[1]}</td>
+                <td class="px-6 py-4 font-mono text-mono-sm text-on-surface-muted">{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(15,23,42,0.1)]">
+    <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+      <h2 class="font-title text-title-md text-on-surface mb-3">{content.builtWithTitle}</h2>
+      <p class="text-body-lg text-on-surface-muted">{content.builtWithBody}</p>
+    </div>
+  </section>
+</BaseLayout>

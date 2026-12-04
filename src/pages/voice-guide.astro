@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Keycap from '../components/ui/Keycap.astro';
+import AppShot from '../components/ui/AppShot.astro';
+import content from '../content/voice-guide.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/voice-guide"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+    <article class="rounded-lg bg-surface-container/85 border border-accent-blue/30 p-6 shadow-sm flex flex-col gap-4">
+      <h2 class="font-headline text-headline-md text-on-surface">{content.typeSection.heading}</h2>
+      <div class="flex flex-wrap items-center gap-2 text-body-lg text-on-surface-muted">
+        <span>Press</span>
+        <Keycap label="Ctrl" />
+        <span>+</span>
+        <Keycap label="Shift" />
+        <span>+</span>
+        <Keycap label="Space" />
+        <span>, type, press Enter.</span>
+      </div>
+      <div class="flex flex-col gap-2 text-body-md">
+        {content.typeSection.commands.map((c) => (
+          <div class="rounded-DEFAULT bg-surface-container-low border border-outline-subtle p-3">
+            <span class="font-mono text-mono-sm text-primary">{c.cmd}</span> — {c.desc}
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class="rounded-lg bg-surface-container/85 border border-accent-purple/30 p-6 shadow-sm flex flex-col gap-4">
+      <h2 class="font-headline text-headline-md text-on-surface">{content.speakSection.heading}</h2>
+      <div class="flex flex-wrap items-center gap-2 text-body-lg text-on-surface-muted">
+        <span>Hold the left</span>
+        <Keycap label="Alt" />
+        <span>key, wait for the microphone to appear, say it, let go.</span>
+      </div>
+      <AppShot id="mic-overlay" alt="Smart File Finder microphone overlay" class="mt-auto" />
+    </article>
+  </div>
+
+  <section class="rounded-lg bg-surface-container/90 border border-surface-container overflow-hidden mb-8 shadow-sm">
+    <div class="px-6 py-4 bg-surface-container-low border-b border-outline-subtle font-title text-title-md text-on-surface">
+      {content.youSayTable.title}
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <tbody class="divide-y divide-outline-subtle text-body-md">
+          {content.youSayTable.rows.map((row) => (
+            <tr>
+              <td class="px-6 py-3.5 text-on-surface">{row[0]}</td>
+              <td class="px-6 py-3.5 text-on-surface-muted">{row[1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-lg bg-surface-container/90 border border-surface-container overflow-hidden mb-8 shadow-sm">
+    <div class="px-6 py-4 bg-surface-container-low border-b border-outline-subtle font-title text-title-md text-on-surface">
+      {content.shortcutsTable.title}
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <tbody class="divide-y divide-outline-subtle text-body-md">
+          {content.shortcutsTable.rows.map((row) => (
+            <tr>
+              <td class:list={['px-6 py-3.5 font-mono text-mono-sm', row.purple ? 'text-accent-purple' : 'text-primary']}>
+                {row.key}
+              </td>
+              <td class="px-6 py-3.5 text-on-surface-muted">{row.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="rounded-lg bg-surface-container/85 border border-surface-container p-6">
+    <h2 class="font-title text-title-lg text-on-surface mb-3">{content.tipsTitle}</h2>
+    <ul class="flex flex-col gap-2 text-body-lg text-on-surface-muted">
+      {content.tips.map((tip) => (
+        <li>• {tip}</li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<kbd
+  class:list={[
+    'inline-flex items-center justify-center px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline font-mono text-mono-sm text-on-surface shadow-[0_3px_0_0_#CBD5E1,0_6px_12px_-4px_rgba(15,23,42,0.12)]',
+    className,
+  ]}
+>
+  {label}
+</kbd>

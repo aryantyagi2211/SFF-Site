@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "title": "Features — Smart File Finder",
+    "description": "Everything Smart File Finder does to help you find files quickly and safely."
+  },
+  "windowTitle": "Features",
+  "windowIcon": "apps",
+  "heading": "Features",
+  "intro": "Everything Smart File Finder does to help you find files quickly and safely.",
+  "items": [
+    { "icon": "psychology", "accent": "blue", "title": "Search by meaning", "body": "Finds files by what they are about, not only by file name." },
+    { "icon": "description", "accent": "blue", "title": "Reads PDF, Word, text, notes, CSV", "body": "Reads your documents, Markdown notes, and spreadsheets automatically." },
+    { "icon": "image_search", "accent": "purple", "title": "Understands pictures and screenshots", "body": "Describes what is inside photos and screenshots so you can search them." },
+    { "icon": "drive_file_rename_outline", "accent": "green", "title": "Also searches file names", "body": "If you remember part of the file name, that works too." },
+    { "icon": "mic", "accent": "purple", "title": "Voice search", "body": "Hold the left Alt key, say what you want, and let go." },
+    { "icon": "record_voice_over", "accent": "purple", "title": "Spoken commands", "body": "Say \"open\", \"show\", or \"find\" without any special symbols." },
+    { "icon": "view_agenda", "accent": "green", "title": "Smart results", "body": "Shows 1 file when sure, and up to 3 choices when not." },
+    { "icon": "open_in_new", "accent": "blue", "title": "Open or Show in folder buttons", "body": "Open the file right away or jump to its folder in Windows." },
+    { "icon": "percent", "accent": "green", "title": "Explains why it matched", "body": "Every card shows a match percentage and a short reason." },
+    { "icon": "sync", "accent": "green", "title": "Stays up to date by itself", "body": "New files are added and deleted files are removed automatically." },
+    { "icon": "eco", "accent": "blue", "title": "Gentle mode", "body": "Pauses when your PC is busy so it does not slow you down." },
+    { "icon": "tune", "accent": "blue", "title": "Fits your PC", "body": "Picks Low, Mid, or High mode based on your hardware." },
+    { "icon": "cloud_off", "accent": "green", "title": "Works fully offline", "body": "Needs internet only once at setup. Works offline after that." },
+    { "icon": "dock_to_bottom", "accent": "blue", "title": "Tray icon and optional start with Windows", "body": "Lives quietly in the tray (bottom right). Auto-start is off by default." },
+    { "icon": "open_with", "accent": "purple", "title": "Move the search bar and result cards", "body": "Drag the search bar and result cards anywhere on your screen." },
+    { "icon": "keyboard", "accent": "blue", "title": "Handy keys", "body": "Ctrl+Shift+Space opens search, 1 2 3 pick a card, Esc closes." }
+  ]
+}

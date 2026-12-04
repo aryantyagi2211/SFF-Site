@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import GlossyCard from '../components/ui/GlossyCard.astro';
+import TodoBadge from '../components/ui/TodoBadge.astro';
+import { HeroLaptopStory } from '../components/islands/HeroLaptopStory';
+import { LiveDemo } from '../components/islands/LiveDemo';
+import content from '../content/home.json';
+import testResults from '../data/test-results.json';
+import { siteConfig } from '../site.config';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/"
+>
+  <!-- Hero: 3D Laptop Story -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+        {content.hero.heading}
+      </h1>
+      <p class="text-body-lg text-on-surface-muted text-pretty">
+        {content.hero.body}
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href="/download"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg shadow-[0_12px_28px_-6px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <Icon name="download" class="text-title-md" />
+          <span>{content.hero.primaryCta}</span>
+        </a>
+        <a
+          href="/how-it-works"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <span>{content.hero.secondaryCta}</span>
+        </a>
+      </div>
+    </div>
+
+    <HeroLaptopStory client:visible />
+  </section>
+
+  <!-- Trust Row of 4 Badges -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+    {content.trustBadges.map((badge) => (
+      <div class="rounded-full bg-surface-container/85 border border-outline px-4 py-3 flex items-center gap-2.5 shadow-sm">
+        <Icon name={badge.icon} class={`text-title-md ${badge.color}`} />
+        <span class="font-label text-label-lg text-on-surface">{badge.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <!-- Interactive Live Demo -->
+  <LiveDemo client:visible />
+
+  <!-- Watch it in 60 seconds + Stat Row -->
+  <section class="rounded-lg bg-surface-container/80 border border-surface-container shadow-[0_14px_32px_-12px_rgba(15,23,42,0.1)] p-6 lg:p-8 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+        {content.watchSection.heading}
+      </h2>
+      <p class="text-body-lg text-on-surface-muted">{content.watchSection.body}</p>
+      <div class="rounded-DEFAULT bg-surface-container-high border border-outline p-4">
+        <p class="font-title text-title-md text-on-surface">
+          In our own test the right file came first in {testResults.homeStatNumerator} of {testResults.homeStatDenominator} searches.
+        </p>
+        <p class="text-label-sm text-on-surface-muted mt-1">
+          {content.watchSection.statNote}{' '}
+          <a href="/test-results" class="text-primary underline">{content.watchSection.statLinkText}</a>
+        </p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="aspect-video rounded-lg bg-app-surface border border-outline flex flex-col items-center justify-center gap-2 p-6 text-center">
+        <span class="w-14 h-14 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary flex items-center justify-center">
+          <Icon name="play_arrow" class="text-headline-md" />
+        </span>
+        <span class="font-mono text-mono-sm text-app-on-surface">
+          {siteConfig.DEMO_VIDEO}
+          <TodoBadge value={siteConfig.DEMO_VIDEO} />
+        </span>
+        <span class="text-label-sm text-app-muted">{content.watchSection.videoCaption}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sound familiar? -->
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-6">
+      {content.soundFamiliar.heading}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      {content.soundFamiliar.cards.map((card) => (
+        <GlossyCard
+          accent={card.accent as 'blue' | 'purple' | 'green'}
+          icon={card.icon}
+          title={card.title}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- How it works in 3 steps -->
+  <section class="mb-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+        {content.howItWorks.heading}
+      </h2>
+      <a href="/how-it-works" class="font-label text-label-lg text-primary hover:underline">
+        {content.howItWorks.linkText}
+      </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      {content.howItWorks.steps.map((step) => (
+        <GlossyCard
+          accent={step.accent as 'blue' | 'purple' | 'green'}
+          icon={step.icon}
+          title={step.title}
+          subtitle={step.body}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- What you can do (6 cards) -->
+  <section class="mb-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+        {content.whatYouCanDo.heading}
+      </h2>
+      <a href="/features" class="font-label text-label-lg text-primary hover:underline">
+        {content.whatYouCanDo.linkText}
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      {content.whatYouCanDo.cards.map((card) => (
+        <GlossyCard
+          accent={card.accent as 'blue' | 'purple' | 'green'}
+          icon={card.icon}
+          title={card.title}
+          subtitle={card.body}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Who is it for + Will it work on my PC? -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+    <div class="rounded-lg bg-surface-container/80 border border-surface-container shadow-[0_14px_32px_-12px_rgba(15,23,42,0.1)] p-6 lg:p-8 flex flex-col justify-between gap-6">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.whoIsItFor.heading}</h2>
+        <p class="text-body-lg text-on-surface-muted mb-5">{content.whoIsItFor.body}</p>
+        <div class="flex flex-wrap gap-2.5">
+          {content.whoIsItFor.pills.map((pill) => (
+            <span class="px-4 py-2 rounded-full bg-surface-container-high border border-outline font-label text-label-lg text-on-surface">
+              {pill}
+            </span>
+          ))}
+        </div>
+      </div>
+      <a href="/who-its-for" class="font-label text-label-lg text-primary hover:underline">
+        {content.whoIsItFor.linkText}
+      </a>
+    </div>
+
+    <div class="rounded-lg bg-surface-container/80 border border-surface-container shadow-[0_14px_32px_-12px_rgba(15,23,42,0.1)] p-6 lg:p-8 flex flex-col justify-between gap-6">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.willItWork.heading}</h2>
+        <p class="text-body-lg text-on-surface-muted mb-5">{content.willItWork.body}</p>
+        <div class="grid grid-cols-3 gap-3">
+          {content.willItWork.modes.map((m) => (
+            <div class="rounded-DEFAULT bg-surface-container-high border border-outline p-3 text-center">
+              <p class={`font-title text-title-md ${m.color}`}>{m.name}</p>
+              <p class="text-label-sm text-on-surface-muted">{m.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <a href="/devices" class="font-label text-label-lg text-primary hover:underline">
+        {content.willItWork.linkText}
+      </a>
+    </div>
+  </section>
+
+  <!-- Final Big CTA -->
+  <section class="rounded-lg bg-gradient-to-r from-blue-tint/70 via-purple-tint/70 to-blue-tint/70 border border-surface-container p-8 lg:p-12 text-center flex flex-col items-center gap-5 shadow-[0_18px_40px_-14px_rgba(37,99,235,0.2)]">
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+      {content.finalCta.heading}
+    </h2>
+    <p class="text-body-lg text-on-surface-muted">{content.finalCta.body}</p>
+    <a
+      href="/download"
+      class="min-h-[44px] inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg shadow-[0_12px_28px_-6px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+    >
+      <Icon name="download" class="text-title-md" />
+      <span>{content.finalCta.buttonText}</span>
+    </a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "seo": {
+    "title": "Licenses and credits — Smart File Finder",
+    "description": "Open source libraries and AI models used in Smart File Finder."
+  },
+  "windowTitle": "Open source and credits",
+  "windowIcon": "gavel",
+  "heading": "Open source and credits",
+  "badge": "Check before launch",
+  "tableLabel": "Details view",
+  "headers": ["Name", "What we use it for", "License"],
+  "rows": [
+    { "name": "Qwen3-VL-2B", "use": "Reads pictures on Mid and High", "license": "Apache-2.0", "tone": "blue" },
+    { "name": "SmolVLM", "use": "Reads pictures on Low", "license": "Apache-2.0", "tone": "blue" },
+    { "name": "Whisper models through faster-whisper", "use": "Voice", "license": "MIT", "tone": "green" },
+    { "name": "all-mpnet-base-v2", "use": "Meaning codes", "license": "Apache-2.0", "tone": "blue" },
+    { "name": "ChromaDB", "use": "Database on your PC", "license": "Apache-2.0", "tone": "blue" },
+    { "name": "PyQt6", "use": "The windows", "license": "GPL v3 or commercial", "tone": "muted" },
+    { "name": "Hugging Face", "use": "Where the AI models are downloaded", "license": "Model host", "tone": "muted" }
+  ],
+  "plainWordsTitle": "In plain words",
+  "plainWordsBody": "Smart File Finder is given as is, with no promises. Check important files yourself. Your files stay yours and stay on your PC."
+}

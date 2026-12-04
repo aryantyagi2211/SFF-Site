@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import content from '../content/why-different.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/why-different"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+    {content.points.map((point, idx) => (
+      <article class="rounded-lg bg-surface-container/85 border border-surface-container p-5 shadow-[0_10px_24px_-10px_rgba(15,23,42,0.12)] flex flex-col gap-2">
+        <span class="w-8 h-8 rounded-full bg-blue-tint text-on-surface border border-accent-blue/30 font-label text-label-lg flex items-center justify-center tabular-nums">
+          {idx + 1}
+        </span>
+        <h2 class="font-title text-title-md text-on-surface">{point}</h2>
+      </article>
+    ))}
+  </div>
+
+  <section class="rounded-lg bg-surface-container/90 border border-surface-container shadow-[0_16px_36px_-12px_rgba(15,23,42,0.14)] overflow-hidden">
+    <div class="px-5 py-3 bg-surface-container-low border-b border-outline-subtle flex items-center gap-2 text-label-lg font-label text-on-surface">
+      <Icon name="folder_open" class="text-accent-blue text-title-md" />
+      <span>{content.tableTitle}</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-high border-b border-outline-subtle">
+          <tr>
+            {content.columns.map((col, idx) => (
+              <th
+                scope="col"
+                class:list={[
+                  'px-6 py-3.5 font-label text-label-lg',
+                  idx === 0 ? 'text-on-surface' : idx === 3 ? 'text-primary' : 'text-on-surface-muted',
+                ]}
+              >
+                {col}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-subtle text-body-md">
+          {content.rows.map((row) => (
+            <tr>
+              <td class="px-6 py-3.5 text-on-surface">{row[0]}</td>
+              <td class="px-6 py-3.5 text-on-surface-muted">{row[1]}</td>
+              <td class="px-6 py-3.5 text-on-surface-muted">{row[2]}</td>
+              <td class="px-6 py-3.5 text-green-text font-semibold">{row[3]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

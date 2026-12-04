@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PcCheckerIsland, type ModeCardData } from '../components/islands/PcCheckerIsland';
+import content from '../content/devices.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/devices"
+>
+  <div class="mb-8">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+    <!-- Windows Settings Left Icon Rail -->
+    <aside class="lg:col-span-3 rounded-lg bg-surface-container-low/90 border border-outline-subtle p-4 flex flex-col gap-2 h-fit">
+      {content.railItems.map((rail) => (
+        <div
+          class:list={[
+            'px-3 py-2.5 rounded-DEFAULT font-label text-label-lg flex items-center gap-2.5',
+            rail.active ? 'bg-surface-container text-primary shadow-sm' : 'text-on-surface-muted',
+          ]}
+        >
+          <Icon name={rail.icon} class="text-title-md" />
+          <span>{rail.label}</span>
+        </div>
+      ))}
+    </aside>
+
+    <div class="lg:col-span-9">
+      <PcCheckerIsland client:visible modes={content.modes as ModeCardData[]} />
+    </div>
+  </div>
+
+  <section class="rounded-lg bg-surface-container/90 border border-surface-container overflow-hidden mb-10 shadow-sm">
+    <div class="px-6 py-4 bg-surface-container-low border-b border-outline-subtle font-title text-title-md text-on-surface">
+      {content.compatibilityTitle}
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <tbody class="divide-y divide-outline-subtle text-body-md">
+          {content.compatibilityRows.map((row) => (
+            <tr>
+              <td class="px-6 py-3.5 text-on-surface">{row.platform}</td>
+              <td
+                class:list={[
+                  'px-6 py-3.5',
+                  row.tone === 'green'
+                    ? 'text-green-text font-semibold'
+                    : row.tone === 'error'
+                    ? 'text-error font-semibold'
+                    : 'text-on-surface-muted',
+                ]}
+              >
+                {row.status}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="font-headline text-headline-md text-on-surface mb-4">{content.checkPcTitle}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {content.checkPcSteps.map((step) => (
+        <div class="rounded-lg bg-surface-container/85 border border-surface-container p-5">
+          {step.mono && <p class="font-mono text-mono-sm text-primary mb-1">{step.mono}</p>}
+          <h3 class="font-title text-title-md text-on-surface">{step.title}</h3>
+          {step.body && <p class="text-body-md text-on-surface-muted">{step.body}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="rounded-lg bg-blue-tint/50 border border-accent-blue/30 p-5 text-body-lg text-on-surface">
+    {content.offlineNote}
+  </div>
+</BaseLayout>

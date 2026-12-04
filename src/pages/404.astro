@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import content from '../content/not-found.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/404"
+>
+  <div class="py-10 text-center max-w-xl mx-auto flex flex-col items-center gap-5">
+    <p class="font-display text-display-lg text-primary tabular-nums">404</p>
+    <h1 class="font-headline text-headline-lg text-on-surface">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted">{content.body}</p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <Button href="/" variant="primary" icon="home">{content.homeButton}</Button>
+      <Button href="/download" variant="secondary" icon="download">{content.downloadButton}</Button>
+    </div>
+  </div>
+</BaseLayout>

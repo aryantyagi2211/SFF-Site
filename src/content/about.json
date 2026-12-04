@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "About and contact — Smart File Finder",
+    "description": "Built by Aryan Tyagi, a student builder from India. Send feedback or open an issue on GitHub."
+  },
+  "windowTitle": "About and contact",
+  "windowIcon": "mail",
+  "heading": "About and contact",
+  "bioTitle": "Built by Aryan Tyagi, a student builder from India.",
+  "bioBody": "Finding files should be as easy as remembering them. Smart File Finder was built so you can search your PC naturally without uploading anything to the cloud.",
+  "directLinksTitle": "Direct links"
+}

@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "Quick start — Smart File Finder",
+    "description": "Your first 5 minutes with Smart File Finder: seven quick steps from opening the app to your first search."
+  },
+  "windowTitle": "Quick start",
+  "windowIcon": "rocket_launch",
+  "heading": "Your first 5 minutes",
+  "intro": "Seven quick steps from opening the app to your first search.",
+  "steps": [
+    { "step": "Step 1", "title": "Install and open it.", "body": "" },
+    { "step": "Step 2", "title": "Click Download in the setup window (first time only).", "body": "" },
+    { "step": "Step 3", "title": "Let it read your folders.", "body": "A small window shows which folder it is on. You can keep using your PC." },
+    { "step": "Step 4", "title": "Press Ctrl+Shift+Space.", "body": "" },
+    { "step": "Step 5", "title": "Type what you remember", "body": "Like \"the pdf about pricing\"." },
+    { "step": "Step 6", "title": "Try your voice", "body": "Hold the left Alt key, say \"open pricing notes\", let go." },
+    { "step": "Step 7", "title": "If it is not sure, pick one of the cards.", "body": "" }
+  ],
+  "dailyUseHeading": "Daily use",
+  "dailyUseBody": "The app lives in the tray (bottom right, maybe under the small up arrow)."
+}

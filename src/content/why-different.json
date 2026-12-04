@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Why it is different — Smart File Finder",
+    "description": "Nine things that set Smart File Finder apart from normal search and cloud tools."
+  },
+  "windowTitle": "Why it is different",
+  "windowIcon": "compare",
+  "heading": "Why it is different",
+  "intro": "Nine things that set Smart File Finder apart from normal search and cloud tools.",
+  "points": [
+    "Understands meaning, not just words.",
+    "Looks at pictures too.",
+    "Checks its own answer and tries again.",
+    "Honest when unsure: shows 3 choices instead of guessing.",
+    "Never opens a file on a guess.",
+    "Say \"open\" or \"show\" without special symbols.",
+    "Fits your PC: Low, Mid or High mode.",
+    "Private: everything runs on your PC.",
+    "Gentle mode: it works quietly in the background."
+  ],
+  "tableTitle": "File Explorer — Comparison details",
+  "columns": ["What matters", "Windows search", "Cloud AI search tools", "Smart File Finder"],
+  "rows": [
+    ["Finds by meaning", "Mostly names and words", "Usually yes", "Yes"],
+    ["Reads screenshots", "Mostly no", "Usually yes", "Yes"],
+    ["Works offline", "Yes", "Usually no", "Yes"],
+    ["Files stay private", "Yes", "Usually uploaded", "Yes, always on your PC"],
+    ["Explains the result", "No", "Usually no", "Yes (percent and reason)"],
+    ["Understands your voice", "Mostly no", "Usually limited", "Yes (hold Alt and speak)"]
+  ]
+}

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import content from '../content/roadmap.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/roadmap"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <section class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-outline-subtle">
+        <Icon name="info" class="text-warning text-title-lg" />
+        <h2 class="font-headline text-headline-md text-on-surface">{content.limitsHeading}</h2>
+      </div>
+      <ul class="flex flex-col gap-3 text-body-lg text-on-surface-muted">
+        {content.limits.map((item) => (
+          <li>• {item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-outline-subtle">
+        <Icon name="checklist" class="text-primary text-title-lg" />
+        <h2 class="font-headline text-headline-md text-on-surface">{content.nextHeading}</h2>
+      </div>
+      <ul class="flex flex-col gap-3 text-body-lg text-on-surface">
+        {content.nextItems.map((item) => (
+          <li>• {item}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

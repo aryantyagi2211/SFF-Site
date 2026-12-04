@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import content from '../content/who-its-for.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/who-its-for"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+    <div class="lg:col-span-7 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-md text-on-surface">{content.peopleHeading}</h2>
+      {content.people.map((person) => (
+        <article class="rounded-lg bg-surface-container/85 border border-surface-container shadow-[0_10px_24px_-10px_rgba(15,23,42,0.12)] overflow-hidden">
+          <div class="px-4 py-2 bg-surface-container-low border-b border-outline-subtle flex items-center justify-between text-label-sm text-on-surface-muted">
+            <span class="font-label text-on-surface">{person.title}</span>
+            <span aria-hidden="true">_ □ ×</span>
+          </div>
+          <div class="p-4 flex items-center gap-4">
+            <span class:list={['w-11 h-11 rounded-md flex items-center justify-center shrink-0', person.tileClass]}>
+              <Icon name={person.icon} class="text-title-md" />
+            </span>
+            <p class="text-body-md text-on-surface-muted">{person.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="lg:col-span-5">
+      <h2 class="font-headline text-headline-md text-on-surface mb-4">{content.problemsHeading}</h2>
+      <div class="rounded-lg bg-surface-container/85 border border-surface-container shadow-[0_12px_28px_-10px_rgba(15,23,42,0.12)] p-6 flex flex-col gap-4">
+        {content.problems.map((problem) => (
+          <p class="flex items-start gap-2.5 text-body-lg text-on-surface">
+            <Icon name="check_circle" class="text-accent-green mt-1 text-title-md" />
+            <span>{problem}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
+    <h2 class="font-headline text-headline-md text-on-surface mb-4">{content.tryAskingHeading}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {content.tryAsking.map((q) => (
+        <div class="rounded-full bg-surface-container-high border border-outline px-5 py-3 text-body-lg text-on-surface">
+          {q}
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import content from '../content/how-it-works.json';
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/how-it-works"
+>
+  <div class="mb-10">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </div>
+
+  <section class="rounded-lg bg-surface-container/80 border border-surface-container p-6 mb-10 shadow-sm">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-center">
+      {content.flowNodes.map((node) => (
+        <div class="rounded-DEFAULT bg-surface-container-high p-3 border border-outline-subtle font-label text-label-lg text-on-surface">
+          {node}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="relative pl-6 border-l-2 border-primary/40 flex flex-col gap-5 mb-10">
+    {content.steps.map((item) => (
+      <article class="relative rounded-lg bg-surface-container/85 border border-surface-container shadow-[0_14px_32px_-12px_rgba(37,99,235,0.16)] p-6 flex flex-col sm:flex-row gap-4 items-start hover:-translate-y-1 transition-transform">
+        <div class:list={['w-14 h-14 rounded-md flex items-center justify-center shrink-0 shadow-[0_10px_20px_-6px_rgba(37,99,235,0.28)]', item.tileClass]}>
+          <Icon name={item.icon} class="text-headline-md" />
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-primary mb-1">{item.step}</p>
+          <h2 class="font-title text-title-lg text-on-surface mb-1">{item.title}</h2>
+          <p class="text-body-lg text-on-surface-muted">{item.body}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="rounded-lg bg-surface-container/85 border border-accent-green/30 p-6 shadow-[0_14px_32px_-12px_rgba(22,163,74,0.18)] flex items-start gap-4">
+    <span class="w-12 h-12 rounded-md bg-green-tint text-green-text flex items-center justify-center shrink-0">
+      <Icon name="sync" class="text-title-lg" />
+    </span>
+    <div>
+      <h2 class="font-title text-title-lg text-on-surface mb-1">{content.keepsUp.title}</h2>
+      <p class="text-body-lg text-on-surface-muted">{content.keepsUp.body}</p>
+    </div>
+  </section>
+</BaseLayout>

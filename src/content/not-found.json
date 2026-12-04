@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Page not found — Smart File Finder",
+    "description": "This page could not be found on Smart File Finder."
+  },
+  "windowTitle": "Page not found",
+  "windowIcon": "search_off",
+  "heading": "We could not find that page.",
+  "body": "The link may be old, or the page may have moved. Try going back to Home or Download.",
+  "homeButton": "Go to Home",
+  "downloadButton": "Download for Windows"
+}

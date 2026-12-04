@@ -1,0 +1,27 @@
+{
+  "seo": {
+    "title": "Settings and options — Smart File Finder",
+    "description": "Default settings and options for Smart File Finder. Most people never need to change anything."
+  },
+  "windowTitle": "Settings and options",
+  "windowIcon": "tune",
+  "heading": "Settings and options",
+  "intro": "Most people never need to change anything.",
+  "headers": ["Option", "Default", "What it does"],
+  "rows": [
+    { "option": "Folders", "default": "Desktop, Documents, Downloads", "desc": "Scanned if they exist; you can add more", "toggle": null },
+    { "option": "Performance mode", "default": "Auto", "desc": "Or Low, Mid, High", "toggle": null },
+    { "option": "Background mode", "default": "Gentle", "desc": "Or Full speed; change it in the tray menu", "toggle": null },
+    { "option": "Voice search", "default": "On", "desc": "Switch in the tray menu", "toggle": true },
+    { "option": "Voice key", "default": "Left Alt", "desc": "Hold to talk", "toggle": null },
+    { "option": "Hold time before voice starts", "default": "About 0.4 seconds", "desc": "Avoids accidental taps", "toggle": null },
+    { "option": "Longest voice recording", "default": "15 seconds", "desc": "Stops automatically after 15 seconds", "toggle": null },
+    { "option": "Voice searches right away", "default": "On", "desc": "Or waits for Enter (off)", "toggle": true },
+    { "option": "Start with Windows", "default": "Off", "desc": "Starts automatically when you turn on your PC", "toggle": false }
+  ],
+  "whereTitle": "Where the settings live",
+  "wherePrefix": "For now these options live in a settings file at",
+  "whereSuffix": "A settings window is planned.",
+  "warningTitle": "Before you edit",
+  "warningBody": "Back up the file before you edit it."
+}

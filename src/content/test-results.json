@@ -1,0 +1,18 @@
+{
+  "seo": {
+    "title": "Our test results — Smart File Finder",
+    "description": "Honest test results from running 20 searches on a small test folder."
+  },
+  "windowTitle": "Our test results",
+  "windowIcon": "bar_chart",
+  "heading": "How well does it work?",
+  "firstCardText": "The right file came first.",
+  "topThreeCardText": "The right file was in the top 3.",
+  "chartTitle": "Test breakdown",
+  "chartSubtitle": "Performance",
+  "notes": [
+    "It is a small test. Your files are different.",
+    "Voice accuracy tests are still running."
+  ],
+  "ctaText": "Want to help? Tell us when it misses."
+}

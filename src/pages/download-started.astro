@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Toast from '../components/ui/Toast.astro';
+import TodoBadge from '../components/ui/TodoBadge.astro';
+import content from '../content/download-started.json';
+import { getReleaseInfo } from '../lib/release';
+import { siteConfig, isPlaceholder } from '../site.config';
+
+const release = getReleaseInfo();
+const downloadHref = siteConfig.DOWNLOAD_URL;
+const canAutoDownload = !isPlaceholder(downloadHref) && /^https?:\/\//i.test(downloadHref);
+---
+
+<BaseLayout
+  title={content.seo.title}
+  description={content.seo.description}
+  windowTitle={content.windowTitle}
+  windowIcon={content.windowIcon}
+  currentPath="/download-started"
+>
+  <div class="max-w-2xl mx-auto flex flex-col gap-6 py-4">
+    <h1 class="sr-only">{content.toastTitle}</h1>
+    <Toast
+      title={content.toastTitle}
+      subtitle={`Version ${release.version} · ${release.installerSize}`}
+      icon="check_circle"
+    />
+
+    <!-- Download Progress Bar Window -->
+    <div class="rounded-lg bg-surface-container/90 border border-surface-container p-6 shadow-sm flex flex-col gap-4">
+      <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+        <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple"></div>
+      </div>
+      <div class="flex flex-col gap-3">
+        {content.steps.map((step) => (
+          <div class="rounded-DEFAULT bg-surface-container-low border border-outline-subtle p-4">
+            <p class="font-title text-title-md text-on-surface">{step.title}</p>
+            <p class="text-body-md text-on-surface-muted">{step.body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <span class="inline-flex items-center gap-1">
+          <a
+            href={canAutoDownload ? downloadHref : '/download'}
+            class="font-label text-label-lg text-primary hover:underline"
+          >
+            {content.retryText}
+          </a>
+          <TodoBadge value={downloadHref} />
+        </span>
+        <a
+          href="/quick-start"
+          class="min-h-[44px] inline-flex items-center px-6 py-2.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {content.nextText}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {canAutoDownload && (
+    <script is:inline define:vars={{ downloadHref }}>
+      window.addEventListener('DOMContentLoaded', function () {
+        const a = document.createElement('a');
+        a.href = downloadHref;
+        a.download = '';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+    </script>
+  )}
+</BaseLayout>

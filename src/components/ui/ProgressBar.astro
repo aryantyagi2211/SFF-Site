@@ -1,0 +1,20 @@
+---
+interface Props {
+  percent: number;
+  color?: 'blue' | 'purple' | 'green' | 'gradient';
+  class?: string;
+}
+
+const { percent, color = 'gradient', class: className = '' } = Astro.props;
+const clamped = Math.max(0, Math.min(100, percent));
+const fillClass = {
+  blue: 'bg-accent-blue',
+  purple: 'bg-accent-purple',
+  green: 'bg-accent-green',
+  gradient: 'bg-gradient-to-r from-accent-blue to-accent-purple',
+}[color];
+---
+
+<div class:list={['w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden', className]}>
+  <div class:list={['h-full rounded-full', fillClass]} style={`width: ${clamped}%`}></div>
+</div>

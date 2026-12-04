@@ -1,0 +1,25 @@
+{
+  "seo": {
+    "title": "What's new and updates — Smart File Finder",
+    "description": "Release notes and updates for Smart File Finder."
+  },
+  "windowTitle": "What's new and updates",
+  "windowIcon": "new_releases",
+  "heading": "What's new and updates",
+  "latestBadge": "Latest",
+  "bullets": [
+    "Voice search (hold Alt)",
+    "Spoken commands (open, show, find)",
+    "Result cards, up to three, that you can move",
+    "Modes for different PCs (Low, Mid, High)",
+    "Gentle background mode",
+    "Faster, lighter picture reading",
+    "The index stays clean when files change or are deleted",
+    "It never opens a file on a guess",
+    "Optional start with Windows"
+  ],
+  "olderTitle": "Older versions",
+  "olderBody": "No older releases yet.",
+  "updateTitle": "How to update",
+  "updateBody": "Run the newest installer; your index and models are kept."
+}

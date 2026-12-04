@@ -1,0 +1,92 @@
+{
+  "seo": {
+    "title": "Smart File Finder — Home",
+    "description": "Smart File Finder is a search app for Windows. Type or say what you remember. It finds the file. Everything stays on your PC."
+  },
+  "windowTitle": "Smart File Finder — Home",
+  "windowIcon": "home",
+  "hero": {
+    "heading": "Find any file by what is inside it.",
+    "body": "Smart File Finder is a search app for Windows. Type or say what you remember. It finds the file. Everything stays on your PC.",
+    "primaryCta": "Download for Windows",
+    "secondaryCta": "See how it works"
+  },
+  "trustBadges": [
+    { "icon": "cloud_off", "color": "text-accent-green", "label": "Works offline" },
+    { "icon": "lock", "color": "text-accent-blue", "label": "Your files stay on your PC" },
+    { "icon": "image_search", "color": "text-accent-purple", "label": "Understands pictures and screenshots" },
+    { "icon": "mic", "color": "text-accent-purple", "label": "Search with your voice" }
+  ],
+  "watchSection": {
+    "heading": "Watch it in 60 seconds",
+    "body": "See how fast you can find a PDF, a note, or a screenshot without knowing its file name.",
+    "statNote": "Small test, your results may vary.",
+    "statLinkText": "See our test results",
+    "videoCaption": "60-second walkthrough on Windows 11"
+  },
+  "soundFamiliar": {
+    "heading": "Sound familiar?",
+    "cards": [
+      { "accent": "blue", "icon": "psychology_alt", "title": "You remember what the file said, not its name." },
+      { "accent": "purple", "icon": "screenshot_monitor", "title": "Your screenshots are called Screenshot (482).png." },
+      { "accent": "green", "icon": "folder_open", "title": "You have too many folders to look through." }
+    ]
+  },
+  "howItWorks": {
+    "heading": "How it works in 3 steps",
+    "linkText": "See full timeline",
+    "steps": [
+      {
+        "accent": "blue",
+        "icon": "looks_one",
+        "title": "It reads your files.",
+        "body": "Documents, notes, spreadsheets, and pictures stay safely on your PC."
+      },
+      {
+        "accent": "purple",
+        "icon": "looks_two",
+        "title": "You type or say what you want.",
+        "body": "Press Ctrl+Shift+Space to type, or hold left Alt to speak."
+      },
+      {
+        "accent": "green",
+        "icon": "looks_3",
+        "title": "It shows the best file.",
+        "body": "Get one clear match, or up to three choices when it is not sure."
+      }
+    ]
+  },
+  "whatYouCanDo": {
+    "heading": "What you can do",
+    "linkText": "See all features",
+    "cards": [
+      { "accent": "blue", "icon": "manage_search", "title": "Search by meaning", "body": "Find files by the ideas inside them, not only exact words." },
+      { "accent": "purple", "icon": "image_search", "title": "Find text inside pictures", "body": "Reads screenshots, bills, and photos so you can search them." },
+      { "accent": "purple", "icon": "mic", "title": "Talk to it", "body": "Hold left Alt and say what you want to open or show." },
+      { "accent": "green", "icon": "view_agenda", "title": "Pick from 3 choices", "body": "When it is unsure, it shows up to three cards instead of guessing." },
+      { "accent": "blue", "icon": "computer", "title": "Fits your PC", "body": "Picks Low, Mid, or High mode to match your computer." },
+      { "accent": "green", "icon": "shield", "title": "Private by design", "body": "Nothing is uploaded. Your files never leave your PC." }
+    ]
+  },
+  "whoIsItFor": {
+    "heading": "Who is it for",
+    "body": "Made for anyone with too many files and screenshots.",
+    "pills": ["Students", "Freelancers", "Office workers", "Developers", "Researchers"],
+    "linkText": "See how each person uses it"
+  },
+  "willItWork": {
+    "heading": "Will it work on my PC?",
+    "body": "Three modes fit everyday laptops and strong desktops.",
+    "modes": [
+      { "name": "Low", "color": "text-green-text", "note": "Any 64-bit PC" },
+      { "name": "Mid", "color": "text-accent-blue", "note": "4 GB+ NVIDIA" },
+      { "name": "High", "color": "text-accent-purple", "note": "12 GB+ NVIDIA" }
+    ],
+    "linkText": "Check Devices and requirements"
+  },
+  "finalCta": {
+    "heading": "Ready to find your files faster?",
+    "body": "For Windows 10 and 11 (64-bit). Your files never leave your PC.",
+    "buttonText": "Download for Windows"
+  }
+}
