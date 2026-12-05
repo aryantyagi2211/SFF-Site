@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import LevelScene from '../components/LevelScene.astro';
+import LevelBackdrop from '../components/LevelBackdrop.astro';
 import HudBar from '../components/HudBar.astro';
 import GroundFooter from '../components/GroundFooter.astro';
-import { LEVELS } from '../lib/levels';
+import { LEVELS } from '../levels';
 import { siteConfig, isPlaceholder } from '../site.config';
 
 interface Props {
@@ -91,7 +91,10 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
     ))}
     <ClientRouter />
   </head>
-  <body class="text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <body
+    class="text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary"
+    style={`background-color: ${level.skyBands[0]};`}
+  >
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 px-4 py-2 bg-primary text-on-primary border-4 border-outline font-label text-label-sm"
@@ -99,7 +102,7 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
       Skip to main content
     </a>
 
-    <LevelScene level={level} />
+    <LevelBackdrop level={level} />
 
     <div class="relative z-10 min-h-screen flex flex-col overflow-x-hidden pb-20 lg:pb-0">
       <HudBar worldLabel={level.worldLabel} currentPath={currentPath} />

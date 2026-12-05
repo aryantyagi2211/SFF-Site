@@ -25,6 +25,15 @@ Drop `.webp` images into **`public/shots/`** using these exact slot names:
 
 `AppShot.astro` automatically displays `/shots/<id>.webp` when present and falls back to the dark pixel mockup otherwise.
 
-## 6. Level scenery and pixel art sprites
-- Level definitions (HUD world label, banded sky colors, parallax layers, and prop counts) live in **`src/lib/levels.ts`**.
-- To swap any generated inline SVG prop (`cloud`, `tree`, `bush`, `hill`, `coin`, `star`, etc.) with a custom pixel sprite, place **`public/art/<name>.png`**. `PixelProp.astro` uses it automatically with `image-rendering: pixelated`.
+## 6. Fixed Level Screens (`src/levels.ts`)
+- Every page's fixed backdrop is configured in **`src/levels.ts`** (`LEVELS[id]`).
+- Each level defines:
+  - `worldLabel`: HUD world badge text (e.g. `WORLD 1-1 SUNNY HILLS`).
+  - `skyBands`: Flat horizontal color bands (hard edges, top to bottom). The first band is also used as the page `background-color`.
+  - `frameSides`: Which viewport edges have the brick frame (`'left' | 'right' | 'top' | 'bottom'`).
+  - `brickStyle`, `brickFill`, `brickMortar`, `brickHighlight`: Tile style and colors for the frame and platforms.
+  - `platforms`: Floating brick platforms (`bricks`: 3–6, `side`: `'left' | 'right'`, `marginRatio`: `0..1` inside the free side margin, `topPct`: viewport height %).
+  - `rings`: Collectible rings (`kind`: `'ring' | 'coin' | 'gear-ring' | 'star-ring'`) positioned in the free side margins.
+  - `extras`: Clouds, stars, snow, torches, gears, and corner silhouettes.
+- `LevelBackdrop.astro` renders all art as crisp inline SVGs (`shape-rendering="crispEdges"`). To swap any asset with a PNG sprite, place it in `public/art/<name>.png`.
+- After editing `src/levels.ts`, run `npm run test` to verify layout uniqueness, exact counts, and side-margin bounds at `1440` px and `1920` px.

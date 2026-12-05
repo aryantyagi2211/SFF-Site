@@ -259,23 +259,30 @@ function isActive(href: string) {
 
 <script>
   function initHud() {
-    // Session coin counter: counts unique visited routes in sessionStorage
-    try {
-      const key = 'sff_visited_levels';
-      const raw = sessionStorage.getItem(key);
-      const visited: string[] = raw ? JSON.parse(raw) : [];
-      const path = window.location.pathname || '/';
-      if (!visited.includes(path)) {
-        visited.push(path);
-        sessionStorage.setItem(key, JSON.stringify(visited));
+    // Session coin counter: counts unique visited routes + collected rings in sessionStorage
+    const updateCoins = () => {
+      try {
+        const key = 'sff_visited_levels';
+        const raw = sessionStorage.getItem(key);
+        const visited: string[] = raw ? JSON.parse(raw) : [];
+        const path = window.location.pathname || '/';
+        if (!visited.includes(path)) {
+          visited.push(path);
+          sessionStorage.setItem(key, JSON.stringify(visited));
+        }
+        const ringsRaw = sessionStorage.getItem('sff_collected_rings');
+        const rings: string[] = ringsRaw ? JSON.parse(ringsRaw) : [];
+        const total = visited.length + rings.length;
+        const label = `x${String(total).padStart(2, '0')}`;
+        document.querySelectorAll('[data-hud-coins]').forEach((el) => {
+          el.textContent = label;
+        });
+      } catch {
+        // Fallback if sessionStorage is unavailable
       }
-      const label = `x${String(visited.length).padStart(2, '0')}`;
-      document.querySelectorAll('[data-hud-coins]').forEach((el) => {
-        el.textContent = label;
-      });
-    } catch {
-      // Fallback if sessionStorage is unavailable
-    }
+    };
+    updateCoins();
+    window.addEventListener('sff:coin-update', updateCoins);
 
     const desktopMenu = document.getElementById('pixel-more-menu');
     const desktopBtn = document.getElementById('desktop-more-btn');

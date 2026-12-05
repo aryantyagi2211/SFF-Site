@@ -107,7 +107,7 @@ export default function PcCheckerIsland({ modes, vramNote }: Props) {
               key={gate.id}
               className={`border-4 border-outline p-6 flex flex-col gap-3 transition-transform duration-state-change ${
                 isSelected
-                  ? 'bg-primary/25 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] -translate-y-1'
+                  ? 'bg-[#FFF0B8] shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] -translate-y-1'
                   : 'bg-surface shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]'
               }`}
             >

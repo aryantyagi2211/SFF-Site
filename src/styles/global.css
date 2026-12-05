@@ -249,16 +249,30 @@
   50% { transform: translateX(16px); }
 }
 
-@keyframes coinBob {
+@keyframes ringBob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-3px); }
 }
 
-@keyframes coinSpin {
-  0%, 100% { transform: scaleX(1); }
-  25% { transform: scaleX(0.5); }
-  50% { transform: scaleX(0.18); }
-  75% { transform: scaleX(0.5); }
+@keyframes ringSparkle {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  50% { opacity: 1; transform: scale(1.25) translateY(-6px); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-12px); }
+}
+
+@keyframes torchFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+@keyframes gearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 @keyframes coinPop {
@@ -272,19 +286,35 @@
 }
 
 .pixel-drift {
-  animation: pixelDrift 8s steps(8, end) infinite;
+  animation: pixelDrift 14s steps(12, end) infinite;
 }
 
 .coin-bob {
   animation: coinBob 2.4s steps(4, end) infinite;
 }
 
-.coin-spin {
-  animation: coinSpin 2.4s steps(4, end) infinite;
+.ring-bob {
+  animation: ringBob 2.4s steps(4, end) infinite;
 }
 
-.coin-pop {
-  animation: coinPop 450ms steps(4, end) forwards;
+.ring-sparkle {
+  animation: ringSparkle 280ms steps(4, end) forwards !important;
+}
+
+.torch-flicker {
+  animation: torchFlicker 1.2s steps(3, end) infinite;
+}
+
+.gear-spin {
+  animation: gearSpin 12s steps(12, end) infinite;
+}
+
+.star-twinkle {
+  animation: starTwinkle 2.8s steps(2, end) infinite;
+}
+
+.collectible-ring {
+  pointer-events: auto;
 }
 
 .level-enter {
@@ -300,11 +330,14 @@ body.tab-hidden *::after {
 @media (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) {
   .pixel-drift,
   .coin-bob,
-  .coin-spin {
+  .ring-bob,
+  .torch-flicker,
+  .gear-spin,
+  .star-twinkle {
     animation: none !important;
   }
-  .parallax-layer {
-    transform: none !important;
+  .collectible-ring {
+    pointer-events: none !important;
   }
 }
 

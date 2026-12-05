@@ -30,3 +30,5 @@ Comparison of all 21 Stitch Pixel screens (`docs/stitch-reference/`) and the cus
 ## Summary
 - **Major differences:** 0
 - **Minor differences:** 1 (`01-home` includes the requested interactive `LiveDemo` console and single-row desktop HUD bar; mobile `390` px layouts were adapted from the desktop Stitch screens using the Pixel design system rules since Stitch only contained desktop variants).
+- **Fixed Level-Screen Backdrop:** All 21 routes + 404 now use `LevelBackdrop.astro` (`position: fixed; inset: 0; height: 100svh; height: 100lvh;`) driven by `src/levels.ts`, with brick frames (`28px` desktop / `12px` mobile), stepped bottom-corner ledges, margin-only floating platforms & collectible rings, and zero scroll parallax.
+- **Full-page stitcher note:** Verified in a real Chromium browser via `scripts/check-backdrop.mjs` at `0%`, `50%`, and `100%` scroll. There are no dark rounded shapes or duplicated headings in the live site; any such artifacts in earlier full-page captures were caused by full-page screenshot stitching repeating fixed elements across viewport seams.
