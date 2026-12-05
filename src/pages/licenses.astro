@@ -1,67 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
 import content from '../content/licenses.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/licenses"
->
-  <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">{content.heading}</h1>
-    <span class="px-3 py-1 rounded-full bg-surface-container-low border border-warning/50 text-label-sm text-warning">
-      {content.badge}
-    </span>
-  </div>
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="licenses">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">{content.heading}</h1>
+      <span class="px-2.5 py-1 bg-primary text-on-primary border-2 border-outline font-hud text-[10px]">
+        {content.badge}
+      </span>
+    </div>
+  </PixelPanel>
 
-  <section class="mb-10">
-    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/50 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12)] overflow-hidden">
-      <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-        <div class="px-6 py-3 bg-surface-container-low/80 border-b border-outline-subtle flex items-center gap-2 text-label-sm text-on-surface-muted">
-          <Icon name="folder_open" class="text-body-md text-accent-blue" />
-          <span>{content.tableLabel}</span>
-        </div>
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-surface-container-low/70 border-b border-outline-subtle">
-            <tr>
-              {content.headers.map((h) => (
-                <th scope="col" class="px-6 py-4 font-label text-label-lg text-on-surface">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-outline-subtle text-body-md">
-            {content.rows.map((row) => (
-              <tr>
-                <td class="px-6 py-4 text-on-surface">{row.name}</td>
-                <td class="px-6 py-4 text-on-surface-muted">{row.use}</td>
-                <td
-                  class:list={[
-                    'px-6 py-4',
-                    row.tone === 'blue'
-                      ? 'text-accent-blue font-medium'
-                      : row.tone === 'green'
-                      ? 'text-green-text font-medium'
-                      : 'text-on-surface-muted',
-                  ]}
-                >
-                  {row.license}
-                </td>
-              </tr>
+  <PixelPanel shadow="lg" class="overflow-hidden mb-8">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-high border-b-4 border-outline">
+          <tr>
+            {content.headers.map((h) => (
+              <th scope="col" class="px-5 py-3.5 font-label text-label-lg text-on-surface">{h}</th>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </thead>
+        <tbody class="divide-y-2 divide-outline-subtle">
+          {content.rows.map((row) => (
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-on-surface">{row.name}</td>
+              <td class="px-5 py-3.5 text-body-md text-on-surface-muted">{row.use}</td>
+              <td
+                class:list={[
+                  'px-5 py-3.5 font-mono text-mono-sm font-bold',
+                  row.tone === 'green' ? 'text-green-text' : row.tone === 'blue' ? 'text-blue-text' : 'text-on-surface-muted',
+                ]}
+              >
+                {row.license}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-  </section>
+  </PixelPanel>
 
-  <section class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-green/50 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(22,163,74,0.16)]">
-    <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 lg:p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-      <h2 class="font-title text-title-lg text-on-surface mb-2">{content.plainWordsTitle}</h2>
-      <p class="text-body-lg text-on-surface-muted">{content.plainWordsBody}</p>
-    </div>
-  </section>
+  <PixelPanel class="p-6">
+    <h2 class="font-title text-title-md text-on-surface mb-2">{content.plainWordsTitle}</h2>
+    <p class="text-body-md text-on-surface-muted">{content.plainWordsBody}</p>
+  </PixelPanel>
 </BaseLayout>

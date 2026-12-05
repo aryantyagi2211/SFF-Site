@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import PixelButton from '../components/ui/PixelButton.astro';
+import ProgressBar from '../components/ui/ProgressBar.astro';
 import TodoBadge from '../components/ui/TodoBadge.astro';
-import { CopyButton } from '../components/ui/CopyButton';
+import CopyButton from '../components/ui/CopyButton';
 import content from '../content/download.json';
 import { getReleaseInfo, formatPowerShellVerifyCommand } from '../lib/release';
 import { siteConfig } from '../site.config';
@@ -11,86 +13,81 @@ const release = getReleaseInfo();
 const verifyCmd = formatPowerShellVerifyCommand(release.installerFileName);
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/download"
->
-  <section class="rounded-lg bg-surface-container/90 border border-surface-container shadow-[0_20px_48px_-14px_rgba(37,99,235,0.2)] p-8 lg:p-10 text-center flex flex-col items-center gap-4 mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="download">
+  <!-- Final Castle Gate Download Panel -->
+  <PixelPanel shadow="lg" class="p-8 lg:p-10 text-center flex flex-col items-center gap-5 mb-10">
+    <span class="px-3 py-1 bg-primary text-on-primary border-2 border-outline font-hud text-[10px]">
+      CASTLE GATE
+    </span>
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">{content.heading}</h1>
-    <div class="flex flex-wrap justify-center gap-2.5 text-label-lg font-label text-on-surface-muted">
-      <span class="px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline">
-        Version {release.version}
-        <TodoBadge value={release.version} />
+    <div class="flex flex-wrap justify-center gap-3 text-label-lg font-label text-on-surface">
+      <span class="px-3.5 py-1.5 bg-surface-container-low border-2 border-outline inline-flex items-center gap-2">
+        <span>Version {release.version}</span>
+        <TodoBadge value={release.version} label="VERSION" />
       </span>
-      <span class="px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline">
-        Size {release.installerSize}
-        <TodoBadge value={release.installerSize} />
+      <span class="px-3.5 py-1.5 bg-surface-container-low border-2 border-outline inline-flex items-center gap-2">
+        <span>Size {release.installerSize}</span>
+        <TodoBadge value={release.installerSize} label="INSTALLER_SIZE" />
       </span>
-      <span class="px-3.5 py-1.5 rounded-full bg-surface-container-high border border-outline">
+      <span class="px-3.5 py-1.5 bg-surface-container-low border-2 border-outline">
         {content.platformLabel}
       </span>
     </div>
     <p class="text-body-lg text-on-surface-muted">{content.freeSpace}</p>
-    <a
-      href="/download-started"
-      class="min-h-[44px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg shadow-[0_12px_28px_-6px_rgba(37,99,235,0.45)] hover:-translate-y-0.5 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-    >
-      <Icon name="download" class="text-title-md" />
-      <span>{content.buttonText}</span>
-    </a>
-    <p class="text-label-sm text-on-surface-muted">
-      {siteConfig.PRICE_NOTE}
-      <TodoBadge value={siteConfig.PRICE_NOTE} />
+    <PixelButton href="/download-started" variant="primary" icon="download" class="px-8 py-4 text-title-md">
+      {content.buttonText}
+    </PixelButton>
+    <p class="text-label-sm text-on-surface-muted inline-flex items-center gap-2">
+      <span>{siteConfig.PRICE_NOTE}</span>
+      <TodoBadge value={siteConfig.PRICE_NOTE} label="PRICE_NOTE" />
     </p>
-  </section>
+  </PixelPanel>
 
   <!-- Verify your download box -->
-  <section class="rounded-lg bg-surface-container/90 border border-outline p-6 mb-10 shadow-sm">
+  <PixelPanel shadow="lg" class="p-6 mb-10">
     <h2 class="font-title text-title-lg text-on-surface mb-2">{content.verifyTitle}</h2>
     <p class="text-body-md text-on-surface-muted mb-3">
-      SHA-256: <span class="font-mono text-mono-sm text-on-surface break-all">{release.sha256}</span>
-      <TodoBadge value={release.sha256} />
+      SHA-256:{' '}
+      <span class="font-mono text-mono-sm text-on-surface break-all">{release.sha256}</span>
+      <TodoBadge value={release.sha256} label="SHA256" />
     </p>
     <p class="text-label-sm text-on-surface-muted mb-2">{content.verifyHint}</p>
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-DEFAULT bg-surface-container-low border border-outline-subtle p-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-low border-4 border-outline p-3">
       <code class="font-mono text-mono-sm text-on-surface break-all">{verifyCmd}</code>
       <CopyButton client:visible text={verifyCmd} label="Copy command" />
     </div>
-  </section>
+  </PixelPanel>
 
-  <!-- Installer-Wizard Window -->
-  <section class="rounded-lg bg-surface-container/90 border border-surface-container shadow-[0_16px_36px_-12px_rgba(15,23,42,0.14)] overflow-hidden mb-10">
-    <div class="px-6 py-4 bg-surface-container-low border-b border-outline-subtle flex flex-wrap items-center justify-between gap-4">
-      <span class="font-title text-title-md text-on-surface">{content.wizardTitle}</span>
-      <span class="font-label text-label-sm text-primary">Step 1 of 6</span>
+  <!-- Setup Steps Checkpoint -->
+  <PixelPanel shadow="lg" class="p-6 mb-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <h2 class="font-title text-title-lg text-on-surface">{content.wizardTitle}</h2>
+      <span class="font-hud text-[10px] px-2.5 py-1 bg-primary text-on-primary border-2 border-outline">
+        STEP 1 OF 6
+      </span>
     </div>
-    <div class="w-full h-1.5 bg-surface-container-high">
-      <div class="h-full w-1/6 bg-gradient-to-r from-accent-blue to-accent-purple"></div>
-    </div>
-    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <ProgressBar percent={17} tone="blue" label="Setup step 1 of 6" class="mb-6" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {content.steps.map((step) => (
-        <div class="rounded-DEFAULT bg-surface-container-low border border-outline-subtle p-4">
-          <p class:list={['font-label text-label-sm', step.color]}>{step.label}</p>
+        <div class="bg-surface-container-low border-2 border-outline p-4">
+          <p class="font-label text-label-sm text-blue-text mb-1">{step.label}</p>
           <p class="text-body-md text-on-surface-muted">{step.body}</p>
         </div>
       ))}
     </div>
-  </section>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     {content.infoCards.map((card) => (
-      <div class="rounded-lg bg-surface-container/85 border border-surface-container p-6">
-        <h2 class="font-title text-title-md text-on-surface mb-1">{card.title}</h2>
+      <PixelPanel class="p-6">
+        <h2 class="font-title text-title-md text-on-surface mb-2">{card.title}</h2>
         {card.body && <p class="text-body-md text-on-surface-muted">{card.body}</p>}
         {card.href && (
-          <a href={card.href} class="font-label text-label-lg text-primary hover:underline">
+          <a href={card.href} class="font-label text-label-lg text-blue-text underline inline-block mt-2">
             {card.linkText}
           </a>
         )}
-      </div>
+      </PixelPanel>
     ))}
   </div>
 </BaseLayout>

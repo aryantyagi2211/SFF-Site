@@ -1,29 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import IconBlock from '../components/ui/IconBlock.astro';
 import content from '../content/privacy.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/privacy"
->
-  <div class="mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="privacy">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
     <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
-  </div>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-    {content.promises.map((item) => (
-      <article class="rounded-lg bg-surface-container/85 border border-accent-green/30 p-6 shadow-sm flex items-start gap-4">
-        <span class="w-11 h-11 rounded-md bg-green-tint text-green-text flex items-center justify-center shrink-0">
-          <Icon name={item.icon} class="text-title-md" />
-        </span>
-        <p class="text-body-lg text-on-surface">{item.text}</p>
-      </article>
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    {content.promises.map((p) => (
+      <PixelPanel as="article" class="p-5 flex items-start gap-4">
+        <IconBlock name={p.icon} tone="green" />
+        <p class="text-body-md text-on-surface font-semibold">{p.text}</p>
+      </PixelPanel>
     ))}
-  </div>
+  </section>
 </BaseLayout>

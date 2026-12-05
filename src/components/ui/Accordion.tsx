@@ -1,58 +1,73 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { IconSvg } from '../IconSvg';
 
 export interface AccordionItem {
   id: string;
   question: string;
   answer: string;
+  category?: string;
 }
 
-interface AccordionProps {
+interface Props {
   items: AccordionItem[];
   defaultOpenId?: string;
 }
 
-export const Accordion: React.FC<AccordionProps> = ({ items, defaultOpenId }) => {
+export default function Accordion({ items, defaultOpenId }: Props) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
 
+  function toggle(id: string) {
+    setOpenId((prev) => (prev === id ? null : id));
+  }
+
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 w-full">
       {items.map((item) => {
         const isOpen = openId === item.id;
-        const panelId = `panel-${item.id}`;
-        const btnId = `btn-${item.id}`;
         return (
           <div
             key={item.id}
             id={item.id}
-            className="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/30 to-transparent"
+            className="bg-surface border-4 border-outline shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]"
           >
-            <div className="rounded-[16.5px] bg-surface-container/90 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden">
-              <button
-                id={btnId}
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="w-full min-h-[44px] p-5 sm:p-6 flex items-center justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <span className="font-title text-title-md text-on-surface">{item.question}</span>
-                <IconSvg
-                  name="expand_more"
-                  className={`text-title-lg text-on-surface-muted transition-transform duration-state-change ${
-                    isOpen ? 'rotate-180' : ''
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={`${item.id}-panel`}
+              onClick={() => toggle(item.id)}
+              className="w-full min-h-[44px] px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-surface-container-low focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+            >
+              <span className="flex items-center gap-3 min-w-0">
+                <span
+                  aria-hidden="true"
+                  className={`w-9 h-9 border-2 border-outline flex items-center justify-center shrink-0 ${
+                    isOpen ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface'
                   }`}
-                />
-              </button>
-              {isOpen && (
-                <div id={panelId} role="region" aria-labelledby={btnId} className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0">
-                  <p className="text-body-lg text-on-surface-muted">{item.answer}</p>
-                </div>
-              )}
-            </div>
+                >
+                  <IconSvg name="inventory_2" className="text-body-md" />
+                </span>
+                <span className="font-title text-title-md text-on-surface">{item.question}</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className={`font-hud text-hud-sm text-on-surface shrink-0 transition-transform duration-state-change ${
+                  isOpen ? 'rotate-180' : ''
+                }`}
+              >
+                ▼
+              </span>
+            </button>
+            {isOpen && (
+              <div
+                id={`${item.id}-panel`}
+                className="px-5 pb-5 pt-3 border-t-4 border-outline-subtle bg-surface-container-low"
+              >
+                <p className="text-body-md text-on-surface-muted leading-relaxed">{item.answer}</p>
+              </div>
+            )}
           </div>
         );
       })}
     </div>
   );
-};
+}

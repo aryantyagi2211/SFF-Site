@@ -3,18 +3,18 @@ import { isPlaceholder } from '../../site.config';
 
 interface Props {
   value: string;
-  label?: string;
+  label: string;
 }
 
-const { value, label = 'TODO' } = Astro.props;
+const { value, label } = Astro.props;
 const show = import.meta.env.DEV && isPlaceholder(value);
 ---
 
 {show && (
   <span
-    class="inline-flex items-center px-1.5 py-0.5 rounded bg-warning text-on-primary font-label text-[11px] uppercase tracking-wide align-middle ml-1"
-    title={`Placeholder value: ${value}`}
+    class="inline-flex items-center px-2 py-0.5 bg-primary text-on-primary border-2 border-outline font-hud text-[10px]"
+    title={`Unfilled placeholder: ${label}`}
   >
-    {label}
+    TODO: {label}
   </span>
 )}

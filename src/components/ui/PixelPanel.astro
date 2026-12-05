@@ -1,0 +1,46 @@
+---
+interface Props {
+  as?: 'div' | 'section' | 'article' | 'aside';
+  variant?: 'cream' | 'low' | 'dark' | 'blue' | 'purple' | 'green' | 'ice' | 'wood';
+  shadow?: 'sm' | 'lg' | 'none';
+  notched?: boolean;
+  class?: string;
+}
+
+const {
+  as: Tag = 'div',
+  variant = 'cream',
+  shadow = 'sm',
+  notched = false,
+  class: className = '',
+} = Astro.props;
+
+const bgMap = {
+  cream: 'bg-surface text-on-surface',
+  low: 'bg-surface-container-low text-on-surface',
+  dark: 'bg-app-surface text-app-on-surface',
+  blue: 'bg-blue-tint text-on-surface',
+  purple: 'bg-purple-tint text-on-surface',
+  green: 'bg-green-tint text-on-surface',
+  ice: 'bg-ice-block text-on-surface',
+  wood: 'bg-wood-board text-on-surface',
+};
+
+const shadowMap = {
+  sm: 'shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]',
+  lg: 'shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B]',
+  none: '',
+};
+---
+
+<Tag
+  class:list={[
+    'border-4 border-outline',
+    bgMap[variant],
+    variant === 'dark' ? 'shadow-[inset_2px_2px_0_rgba(255,255,255,0.12),6px_6px_0_#1B1F3B]' : shadowMap[shadow],
+    notched && 'pixel-notch',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

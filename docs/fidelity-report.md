@@ -1,31 +1,32 @@
-# Fidelity Report
+# Stitch Pixel Fidelity Report
 
-Comparison of all 21 Stitch Light screens + custom 404 against the built Astro site at `1440px`, `1024px`, `768px`, and `390px`.
+Comparison of all 21 Stitch Pixel screens (`docs/stitch-reference/`) and the custom `404` page against the built site (`docs/site-screenshots/`) at `1440`, `1024`, `768`, and `390` px.
 
-| Screen | Route | Match | Notes |
-| --- | --- | --- | --- |
-| SCREEN 01 Home | `/` | Yes (minor) | Matches Light tokens, 3D laptop, floating mini windows, and copy verbatim. Added interactive LiveDemo island and 4-frame story controls below the laptop. |
-| SCREEN 02 How it works | `/how-it-works` | Yes | Matches 5-node flow, 7-step timeline, and "It keeps up" card verbatim. |
-| SCREEN 03 Features | `/features` | Yes | All 16 feature cards rendered with exact copy and semantic accents. |
-| SCREEN 04 Who it is for | `/who-its-for` | Yes | Persona mini-windows, problems checklist, and "Try asking" pills match verbatim. |
-| SCREEN 05 Why it is different | `/why-different` | Yes | 9 numbered cards and File Explorer comparison table match verbatim. |
-| SCREEN 06 Devices and requirements | `/devices` | Yes (minor) | Added interactive "Check my PC" browser checker and working `Low / Mid / High` segmented control. |
-| SCREEN 07 Download and install | `/download` | Yes (minor) | Added "Verify your download" SHA-256 PowerShell `Get-FileHash` box with CopyButton; Download CTA routes to `/download-started`. |
-| SCREEN 08 Voice and commands guide | `/voice-guide` | Yes | 3D Keycaps, dark mic overlay (`AppShot`), and both tables match verbatim. |
-| SCREEN 09 Privacy and safety | `/privacy` | Yes | All 8 privacy promise cards match verbatim. |
-| SCREEN 10 FAQ and help | `/faq` | Yes | Live search filter, accessible ARIA accordion, `#hash` deep links, and `FAQPage` JSON-LD. |
-| SCREEN 11 Roadmap and known limits | `/roadmap` | Yes | Known limits and Coming next columns match verbatim. |
-| SCREEN 12 About and contact | `/about` | Yes (minor) | Added client-side validation, `mailto:` builder, and "Open an issue on GitHub" button. |
-| SCREEN 13 Download started | `/download-started` | Yes | Toast, progress bar, 3 install steps, and auto-download trigger when `DOWNLOAD_URL` is configured. |
-| SCREEN 14 Quick start | `/quick-start` | Yes | 7-step cards and 3 `AppShot` slots (`tray-menu`, `indexing-window`, `setup-window`) match verbatim. |
-| SCREEN 15 Results and search tips | `/results-and-tips` | Yes | 3 result cards, tips list, and Good/Weak search table match verbatim. |
-| SCREEN 16 Speed and PC use | `/speed` | Yes (minor) | Memory bar chart replaced with data-driven inline SVG chart reading from `src/data/test-results.json`. |
-| SCREEN 17 Under the hood | `/under-the-hood` | Yes | RAG card, Diagrams A & B, 3 pillars, Models table, and Built with card match verbatim. |
-| SCREEN 18 Settings and options | `/settings` | Yes | Options table with visual toggles and `[SETTINGS_FILE_PATH]` note match verbatim. |
-| SCREEN 19 Our test results | `/test-results` | Yes (minor) | Numbers and inline SVG breakdown chart read from `src/data/test-results.json` with last-updated date. |
-| SCREEN 20 What's new and updates | `/whats-new` | Yes | Release notes read version and date from `src/data/release.json`. |
-| SCREEN 21 Licenses and credits | `/licenses` | Yes | File-Explorer details table and plain-words card match verbatim. |
-| Custom 404 | `/404` | Yes | Built in matching Light Windows glass style with Home and Download links. |
+| Screen | Route | Matches | Notes |
+| :--- | :--- | :--- | :--- |
+| 01 Home - Pixel | `/` | Minor | Exact copy, banded sky, 9 clouds, 2 trees, 3 bushes, dark app mockup, and ground strip footer. Added interactive `LiveDemo` console and tightened HUD bar to stay on one row at 1440px. |
+| 02 How it works - Pixel | `/how-it-works` | Yes | Cave backdrop, winding 7-step checkpoint cards, flow nodes, and `indexing-window` / `one-card` AppShots. |
+| 03 Features - Pixel | `/features` | Yes | Sunset banded sky, 16 feature panels sitting on brick platform ledges. |
+| 04 Who it is for - Pixel | `/who-its-for` | Yes | Desert sky, cacti/building props, persona cards, problems list, and Try asking chips. |
+| 05 Why it is different - Pixel | `/why-different` | Yes | Ice peaks sky, 9 numbered points, and comparison table on an ice-block panel. |
+| 06 Devices and requirements - Pixel | `/devices` | Yes | Tech fortress backdrop, interactive `PcCheckerIsland` with 3 mode levers and 3 gates, compatibility table, and Task Manager steps. |
+| 07 Download and install - Pixel | `/download` | Yes | Castle gate backdrop, release metadata from `release.json`, PowerShell `Get-FileHash` copy box, and 6-step setup preview. |
+| 08 Voice and commands guide - Pixel | `/voice-guide` | Yes | Arcade night sky, 3D keycaps (`Ctrl`, `Shift`, `Space`, `Left Alt`), `mic-overlay` AppShot, and command tables. |
+| 09 Privacy and safety - Pixel | `/privacy` | Yes | Vault backdrop, shield icon blocks, and all 8 privacy promises. |
+| 10 FAQ and help - Pixel | `/faq` | Yes | Bonus room starry backdrop, live search input, chest accordion with hash deep links, and `FAQPage` JSON-LD. |
+| 11 Roadmap and known limits - Pixel | `/roadmap` | Yes | World map backdrop, `OPEN` paths for Coming next, and `LIMIT` roadblocks for Known limits. |
+| 12 About and contact - Pixel | `/about` | Yes | Cozy house & mailbox props, bio panel, client-side validated `mailto:` contact form, and GitHub issue link. |
+| 13 Download started - Pixel | `/download-started` | Yes | Level clear sky, confetti props, success toast, progress bar, and first 3 install steps. |
+| 14 Quick start - Pixel | `/quick-start` | Yes | Tutorial field sky, 7 numbered signpost steps, and `tray-menu` AppShot. |
+| 15 Results and search tips - Pixel | `/results-and-tips` | Yes | Scoreboard cliff sky, 3 result sign cards, tips list, and Good vs Weak search table. |
+| 16 Speed and PC use - Pixel | `/speed` | Yes | Speed track sky, metric cards, and inline SVG pixel bar chart from `test-results.json`. |
+| 17 Under the hood - Pixel | `/under-the-hood` | Yes | Machine room backdrop, Diagrams A & B, 3 pillars, models table, and built-with panel. |
+| 18 Settings and options - Pixel | `/settings` | Yes | Control room backdrop, settings table with interactive pixel toggles, and settings file path notice. |
+| 19 Our test results - Pixel | `/test-results` | Yes | Hall of fame night sky, high-score cards matching Home, and inline SVG pixel bar chart. |
+| 20 What's new and updates - Pixel | `/whats-new` | Yes | Release board backdrop, version/date from `release.json`, and release notes card. |
+| 21 Licenses and credits - Pixel | `/licenses` | Yes | Credits roll night sky, open-source/models table, and plain-words notice. |
+| Custom 404 | `/404` | Yes | Warp Zone 404 night sky with cream pixel panel and Home/Download buttons. |
 
-**Major differences:** 0.
-**Automated checks:** 0 axe-core violations and 0 horizontal overflows across all 22 routes and 4 viewports (`1440`, `1024`, `768`, `390`).
+## Summary
+- **Major differences:** 0
+- **Minor differences:** 1 (`01-home` includes the requested interactive `LiveDemo` console and single-row desktop HUD bar; mobile `390` px layouts were adapted from the desktop Stitch screens using the Pixel design system rules since Stitch only contained desktop variants).

@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import PixelButton from '../components/ui/PixelButton.astro';
 import content from '../content/not-found.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/404"
->
-  <div class="py-10 text-center max-w-xl mx-auto flex flex-col items-center gap-5">
-    <p class="font-display text-display-lg text-primary tabular-nums">404</p>
-    <h1 class="font-headline text-headline-lg text-on-surface">{content.heading}</h1>
-    <p class="text-body-lg text-on-surface-muted">{content.body}</p>
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-      <Button href="/" variant="primary" icon="home">{content.homeButton}</Button>
-      <Button href="/download" variant="secondary" icon="download">{content.downloadButton}</Button>
-    </div>
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="404">
+  <div class="max-w-xl mx-auto py-8">
+    <PixelPanel shadow="lg" class="p-8 text-center flex flex-col items-center gap-5">
+      <span class="px-3 py-1 bg-primary text-on-primary border-2 border-outline font-hud text-hud-sm">
+        404
+      </span>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">{content.heading}</h1>
+      <p class="text-body-lg text-on-surface-muted">{content.body}</p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <PixelButton href="/" variant="primary">{content.homeButton}</PixelButton>
+        <PixelButton href="/download" variant="secondary">{content.downloadButton}</PixelButton>
+      </div>
+    </PixelPanel>
   </div>
 </BaseLayout>

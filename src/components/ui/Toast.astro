@@ -2,23 +2,25 @@
 import Icon from '../Icon.astro';
 
 interface Props {
-  title: string;
-  subtitle?: string;
-  icon?: string;
+  message: string;
+  id?: string;
+  class?: string;
 }
 
-const { title, subtitle, icon = 'check_circle' } = Astro.props;
+const { message, id, class: className = '' } = Astro.props;
 ---
 
 <div
+  id={id}
   role="status"
-  class="rounded-lg bg-surface-container/95 border border-accent-green/40 p-5 shadow-[0_18px_40px_-12px_rgba(22,163,74,0.22)] flex items-center gap-4"
+  aria-live="polite"
+  class:list={[
+    'inline-flex items-center gap-3 px-4 py-3 bg-surface border-4 border-outline shadow-[4px_4px_0_#1B1F3B]',
+    className,
+  ]}
 >
-  <span class="w-11 h-11 rounded-full bg-green-tint text-green-text flex items-center justify-center shrink-0">
-    <Icon name={icon} class="text-title-lg" />
+  <span class="w-8 h-8 bg-accent-green text-white border-2 border-outline flex items-center justify-center shrink-0">
+    <Icon name="check" class="text-body-md" />
   </span>
-  <div>
-    <p class="font-headline text-headline-md text-on-surface">{title}</p>
-    {subtitle && <p class="text-body-md text-on-surface-muted">{subtitle}</p>}
-  </div>
+  <span class="text-body-md text-on-surface font-semibold">{message}</span>
 </div>

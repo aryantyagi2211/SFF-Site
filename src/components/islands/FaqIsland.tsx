@@ -1,22 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { Accordion } from '../ui/Accordion';
+import { useEffect, useState } from 'react';
+import Accordion from '../ui/Accordion';
 import { filterFaq, type FaqEntry } from '../../lib/faqFilter';
-import { IconSvg } from '../IconSvg';
 
-interface FaqIslandProps {
+interface Props {
   items: FaqEntry[];
 }
 
-export const FaqIsland: React.FC<FaqIslandProps> = ({ items }) => {
+export default function FaqIsland({ items }: Props) {
   const [query, setQuery] = useState('');
-  const [defaultOpenId, setDefaultOpenId] = useState<string>(items[0]?.id || '');
+  const [defaultOpenId, setDefaultOpenId] = useState<string | undefined>(items[0]?.id);
 
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '');
     if (hash && items.some((i) => i.id === hash)) {
       setDefaultOpenId(hash);
-      const target = document.getElementById(hash);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [items]);
 
@@ -24,25 +21,41 @@ export const FaqIsland: React.FC<FaqIslandProps> = ({ items }) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="relative max-w-2xl">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-muted pointer-events-none">
-          <IconSvg name="search" className="text-title-md" />
-        </span>
-        <input
-          type="search"
-          aria-label="Search questions"
-          placeholder="Search a question..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="w-full min-h-[44px] pl-12 pr-4 py-3 rounded-full bg-surface-container border border-outline text-body-lg text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-2 focus:ring-primary"
-        />
+      <div className="bg-surface border-4 border-outline p-5 shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]">
+        <label htmlFor="faq-search" className="block font-title text-title-md text-on-surface mb-2">
+          Search the chests
+        </label>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            id="faq-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Type a question or word (offline, voice, GPU, uninstall...)"
+            className="flex-1 min-h-[44px] px-4 py-2.5 bg-white text-on-surface border-4 border-outline font-body text-body-md focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="min-h-[44px] px-4 py-2 bg-white text-on-surface border-4 border-outline shadow-[4px_4px_0_#1B1F3B] font-label text-label-sm"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+        <p className="text-label-sm text-on-surface-muted mt-2">
+          Showing {filtered.length} of {items.length} questions
+        </p>
       </div>
 
-      {filtered.length === 0 ? (
-        <p className="text-body-lg text-on-surface-muted">No matching questions found.</p>
-      ) : (
+      {filtered.length > 0 ? (
         <Accordion items={filtered} defaultOpenId={defaultOpenId} />
+      ) : (
+        <div className="bg-surface border-4 border-outline p-6 text-center shadow-[4px_4px_0_#1B1F3B]">
+          <p className="font-title text-title-md text-on-surface">No matching questions found.</p>
+        </div>
       )}
     </div>
   );
-};
+}

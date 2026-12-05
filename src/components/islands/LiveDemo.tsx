@@ -1,62 +1,84 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { DEMO_CHIP_EXAMPLES, demoSearch } from '../../lib/demoSearch';
 import { IconSvg } from '../IconSvg';
 
-export const LiveDemo: React.FC = () => {
-  const [query, setQuery] = useState('speech to text page');
-  const [actionMsg, setActionMsg] = useState<string | null>(null);
+const typeStyles = {
+  picture: {
+    border: 'border-app-purple',
+    badge: 'bg-app-purple text-on-tertiary',
+    button: 'bg-app-purple text-on-tertiary',
+    icon: 'image',
+  },
+  pdf: {
+    border: 'border-app-blue',
+    badge: 'bg-blue-text text-white',
+    button: 'bg-app-blue text-white',
+    icon: 'picture_as_pdf',
+  },
+  text: {
+    border: 'border-app-green',
+    badge: 'bg-app-green text-on-primary',
+    button: 'bg-app-green text-on-primary',
+    icon: 'description',
+  },
+} as const;
 
+export default function LiveDemo() {
+  const [query, setQuery] = useState('speech to text page');
+  const [clickedId, setClickedId] = useState<string | null>(null);
   const response = demoSearch(query);
 
-  const triggerDemoAction = (verb: 'Opened' | 'Showed in folder', fileName: string) => {
-    setActionMsg(`${verb} "${fileName}" (demo only)`);
-    window.setTimeout(() => setActionMsg(null), 2200);
-  };
-
-  const accentBorder = (type: 'picture' | 'pdf' | 'text') => {
-    if (type === 'picture') return 'border-app-purple/60';
-    if (type === 'pdf') return 'border-app-blue/60';
-    return 'border-app-green/60';
-  };
-
-  const accentBar = (type: 'picture' | 'pdf' | 'text') => {
-    if (type === 'picture') return 'bg-app-purple';
-    if (type === 'pdf') return 'bg-app-blue';
-    return 'bg-app-green';
-  };
+  function handleAction(id: string) {
+    setClickedId(id);
+    window.setTimeout(() => setClickedId(null), 600);
+  }
 
   return (
-    <section
-      aria-label="Interactive search demo"
-      className="rounded-lg bg-surface-container/85 border border-surface-container shadow-[0_14px_32px_-12px_rgba(15,23,42,0.1)] p-6 lg:p-8 mb-12"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 className="font-headline text-headline-md text-on-surface">Try searching sample files</h2>
-          <p className="text-label-sm text-on-surface-muted mt-0.5">
-            Demo with sample files. The real app searches your own files.
-          </p>
-        </div>
-        {actionMsg && (
-          <span
-            role="status"
-            className="px-3 py-1 rounded-full bg-green-tint text-green-text font-label text-label-sm animate-pulse"
-          >
-            {actionMsg}
+    <div className="bg-surface border-4 border-outline p-5 sm:p-6 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="w-9 h-9 bg-primary text-on-primary border-2 border-outline flex items-center justify-center">
+            <IconSvg name="videogame_asset" className="text-body-lg" />
           </span>
-        )}
+          <h2 className="font-title text-title-lg text-on-surface">Try a search</h2>
+        </div>
+        <span className="px-2.5 py-1 bg-surface-container-high border-2 border-outline font-hud text-[10px] text-on-surface">
+          DEMO CONSOLE
+        </span>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-col sm:flex-row gap-3">
+        <label htmlFor="live-demo-input" className="sr-only">
+          Search sample files
+        </label>
+        <input
+          id="live-demo-input"
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Type what you remember..."
+          className="flex-1 min-h-[44px] px-4 py-2.5 bg-white text-on-surface border-4 border-outline font-body text-body-md focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+        />
+        <button
+          type="button"
+          onClick={() => setQuery('')}
+          className="min-h-[44px] px-4 py-2 bg-white text-on-surface border-4 border-outline shadow-[4px_4px_0_#1B1F3B] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-transform duration-state-change font-label text-label-sm focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+        >
+          Clear
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-label text-label-sm text-on-surface-muted mr-1">Try asking:</span>
         {DEMO_CHIP_EXAMPLES.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => setQuery(chip)}
-            className={`min-h-[44px] px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
-              query === chip
-                ? 'bg-primary text-on-primary border-primary'
-                : 'bg-surface-container-high text-on-surface border-outline hover:bg-surface-container'
+            className={`min-h-[44px] px-3 py-1.5 border-2 border-outline font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary ${
+              query.toLowerCase() === chip.toLowerCase()
+                ? 'bg-primary text-on-primary shadow-[2px_2px_0_#1B1F3B]'
+                : 'bg-surface-container-low text-on-surface hover:bg-primary/30'
             }`}
           >
             {chip}
@@ -64,84 +86,77 @@ export const LiveDemo: React.FC = () => {
         ))}
       </div>
 
-      <div className="relative mb-5">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
-          <IconSvg name="search" className="text-title-md" />
-        </span>
-        <input
-          type="search"
-          aria-label="Search sample files"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Type what you remember..."
-          className="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-full bg-app-card text-app-on-surface border border-app-blue/50 placeholder:text-app-muted focus:outline-none focus:ring-2 focus:ring-primary"
-        />
-      </div>
+      {/* Simulated Dark App Popup */}
+      <div className="bg-app-surface border-4 border-outline p-4 shadow-[4px_4px_0_#1B1F3B]">
+        {response.status === 'empty' && (
+          <p className="text-body-md text-app-muted py-4 text-center">
+            Type a few words or pick an example above.
+          </p>
+        )}
 
-      {response.status === 'none' && (
-        <div className="rounded-md bg-app-card p-5 border border-outline/40 text-center text-app-muted">
-          No good match found
-        </div>
-      )}
+        {response.status === 'none' && (
+          <div className="py-5 text-center">
+            <p className="font-title text-title-md text-app-on-surface mb-1">No good match found</p>
+            <p className="text-body-md text-app-muted">Try another word or pick one of the example chips.</p>
+          </div>
+        )}
 
-      {response.status === 'empty' && (
-        <div className="rounded-md bg-app-card p-5 border border-outline/40 text-center text-app-muted">
-          Type a few words or click an example above.
-        </div>
-      )}
-
-      {response.results.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {response.results.map((item, idx) => (
-            <article
-              key={item.file.id}
-              className={`rounded-md bg-app-card p-4 border ${accentBorder(item.file.type)} shadow-md flex flex-col justify-between gap-2 transition-transform duration-state-change hover:-translate-y-0.5`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-6 h-6 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm flex items-center justify-center shrink-0 tabular-nums">
-                      {idx + 1}
-                    </span>
-                    <span className="font-label text-label-sm text-app-on-surface truncate">
-                      {item.file.name}
+        {(response.status === 'one' || response.status === 'three') && (
+          <div className="flex flex-col gap-3">
+            {response.results.map((item, idx) => {
+              const style = typeStyles[item.file.type];
+              const isAnim = clickedId === item.file.id;
+              return (
+                <article
+                  key={item.file.id}
+                  className={`bg-app-card border-4 ${style.border} p-3.5 flex flex-col gap-2 transition-transform duration-state-change ${
+                    isAnim ? '-translate-y-1' : ''
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className={`px-2 py-0.5 border border-outline font-hud text-[10px] ${style.badge}`}>
+                        #{idx + 1}
+                      </span>
+                      <IconSvg name={style.icon} className="text-body-lg text-app-on-surface shrink-0" />
+                      <h3 className="font-title text-title-sm text-app-on-surface truncate">
+                        {item.file.name}
+                      </h3>
+                    </div>
+                    <span className={`px-2 py-0.5 font-hud text-[11px] tabular-nums ${style.badge}`}>
+                      {item.percent}% match
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm tabular-nums shrink-0">
-                    {item.percent}% match
-                  </span>
-                </div>
-                <div className="w-full h-1 rounded-full bg-app-card-high my-2">
-                  <div
-                    className={`h-full rounded-full ${accentBar(item.file.type)}`}
-                    style={{ width: `${item.percent}%` }}
-                  ></div>
-                </div>
-                <p className="text-label-sm text-app-muted">{item.file.reason}</p>
-              </div>
-              <div className="flex items-center justify-between pt-2 text-label-sm">
-                <span className="text-app-muted truncate">{item.file.folder}</span>
-                <span className="flex gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => triggerDemoAction('Opened', item.file.name)}
-                    className="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm active:scale-95 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                  >
-                    Open
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => triggerDemoAction('Showed in folder', item.file.name)}
-                    className="px-3 py-1 rounded-full bg-app-card-high text-app-on-surface font-label text-label-sm active:scale-95 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                  >
-                    Show
-                  </button>
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-    </section>
+                  <p className="text-body-md text-app-muted">{item.file.reason}</p>
+                  <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
+                    <span className="font-mono text-mono-sm text-app-muted">{item.file.folder}</span>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleAction(item.file.id)}
+                        className={`min-h-[44px] px-4 py-1.5 border-2 border-outline font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5 ${style.button}`}
+                      >
+                        Open
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAction(item.file.id)}
+                        className="min-h-[44px] px-4 py-1.5 bg-app-card-high text-app-on-surface border-2 border-outline font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5"
+                      >
+                        Show
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <p className="text-label-sm text-on-surface-muted text-center">
+        Demo with sample files. The real app searches your own files.
+      </p>
+    </div>
   );
-};
+}

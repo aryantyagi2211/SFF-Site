@@ -1,0 +1,321 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  worldLabel: string;
+  currentPath: string;
+}
+
+const { worldLabel, currentPath } = Astro.props;
+
+const mainNav = [
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/features', label: 'Features' },
+  { href: '/devices', label: 'Devices' },
+  { href: '/voice-guide', label: 'Voice guide' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/faq', label: 'FAQ' },
+];
+
+const moreNav = [
+  { href: '/who-its-for', label: 'Who it is for', icon: 'groups', tone: 'bg-blue-tint' },
+  { href: '/why-different', label: 'Why it is different', icon: 'compare', tone: 'bg-purple-tint' },
+  { href: '/roadmap', label: 'Roadmap & limits', icon: 'map', tone: 'bg-green-tint' },
+  { href: '/about', label: 'About & contact', icon: 'mail', tone: 'bg-blue-tint' },
+  { href: '/quick-start', label: 'Quick start', icon: 'rocket_launch', tone: 'bg-purple-tint' },
+  { href: '/results-and-tips', label: 'Results & tips', icon: 'tips_and_updates', tone: 'bg-green-tint' },
+  { href: '/speed', label: 'Speed & PC use', icon: 'speed', tone: 'bg-blue-tint' },
+  { href: '/under-the-hood', label: 'Under the hood', icon: 'memory', tone: 'bg-purple-tint' },
+  { href: '/settings', label: 'Settings', icon: 'tune', tone: 'bg-green-tint' },
+  { href: '/test-results', label: 'Our test results', icon: 'bar_chart', tone: 'bg-blue-tint' },
+  { href: '/whats-new', label: "What's new", icon: 'new_releases', tone: 'bg-purple-tint' },
+  { href: '/licenses', label: 'Licenses', icon: 'gavel', tone: 'bg-surface-container-high' },
+];
+
+const mobileQuickNav = [
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/how-it-works', label: 'How', icon: 'route' },
+  { href: '/features', label: 'Features', icon: 'apps' },
+  { href: '/devices', label: 'Devices', icon: 'computer' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath === `${href}/`;
+}
+---
+
+<header class="sticky top-0 z-40 bg-surface border-b-4 border-outline shadow-[0_4px_0_#1B1F3B]">
+  <div class="max-w-7xl mx-auto px-4 lg:px-6 min-h-[72px] py-2 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3 flex-wrap">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 min-h-[44px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+      >
+        <span class="w-10 h-10 bg-primary text-on-primary border-4 border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.7)] flex items-center justify-center shrink-0">
+          <Icon name="search" class="text-title-md" />
+        </span>
+        <span class="font-title text-title-md text-on-surface whitespace-nowrap">Smart File Finder</span>
+      </a>
+
+      <!-- Decorative Game HUD Counter -->
+      <div
+        aria-hidden="true"
+        class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-low border-2 border-outline"
+      >
+        <span class="font-hud text-hud-sm text-on-surface">{worldLabel}</span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-primary text-on-primary border-2 border-outline font-hud text-hud-sm">
+          <Icon name="monetization_on" class="text-body-md coin-bob" />
+          <span data-hud-coins>x01</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5">
+      {mainNav.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'font-label text-label-sm whitespace-nowrap min-h-[44px] inline-flex items-center px-2 py-1.5 border-2 transition-colors duration-state-change focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary',
+              active
+                ? 'bg-primary text-on-primary border-outline shadow-[2px_2px_0_#1B1F3B]'
+                : 'text-on-surface border-transparent hover:bg-surface-container-high',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <button
+        type="button"
+        id="desktop-more-btn"
+        aria-expanded="false"
+        aria-controls="pixel-more-menu"
+        class="min-h-[44px] px-2.5 py-1.5 font-label text-label-sm text-on-surface hover:bg-surface-container-high inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+      >
+        <span>More</span>
+        <Icon name="expand_more" class="text-body-md" />
+      </button>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="tablet-more-btn"
+        aria-expanded="false"
+        aria-controls="pixel-more-menu"
+        aria-label="More pages"
+        class="hidden lg:inline-flex xl:hidden min-h-[44px] px-3 py-2 bg-white text-on-surface border-4 border-outline shadow-[2px_2px_0_#1B1F3B] font-label text-label-sm items-center gap-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+      >
+        <Icon name="grid_view" class="text-body-md" />
+        <span>Menu</span>
+      </button>
+      <a
+        href="/download"
+        class="hidden lg:inline-flex min-h-[44px] px-5 py-2 bg-primary text-on-primary border-4 border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.75),4px_4px_0_#1B1F3B] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-transform duration-state-change items-center gap-1.5 font-label text-label-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+      >
+        <Icon name="download" class="text-body-lg" />
+        <span>Download</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Decorative World HUD Strip -->
+  <div
+    aria-hidden="true"
+    class="sm:hidden border-t-2 border-outline-subtle bg-surface-container-low px-4 py-1.5 flex items-center justify-between"
+  >
+    <span class="font-hud text-[10px] text-on-surface">{worldLabel}</span>
+    <span class="inline-flex items-center gap-1 font-hud text-[10px] text-on-surface">
+      <Icon name="monetization_on" class="text-body-md text-warning" />
+      <span data-hud-coins>x01</span>
+    </span>
+  </div>
+</header>
+
+<!-- Desktop More Pixel Menu Panel -->
+<div
+  id="pixel-more-menu"
+  role="dialog"
+  aria-label="Level select menu"
+  class="hidden fixed top-20 right-6 z-50 w-[34rem] max-w-[calc(100vw-2rem)] bg-surface border-4 border-outline shadow-[6px_6px_0_#1B1F3B] p-5"
+>
+  <div class="flex items-center justify-between mb-3">
+    <span class="font-hud text-hud-sm text-on-surface">LEVEL SELECT</span>
+    <button
+      type="button"
+      id="close-desktop-more"
+      aria-label="Close menu"
+      class="min-w-[44px] min-h-[44px] bg-white border-2 border-outline flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+    >
+      <Icon name="close" class="text-body-md" />
+    </button>
+  </div>
+  <div class="grid grid-cols-2 gap-2.5">
+    {moreNav.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] p-2.5 border-2 border-outline flex items-center gap-3 transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary',
+          isActive(item.href) ? 'bg-primary/40' : 'bg-surface-container-low hover:bg-primary/30',
+        ]}
+      >
+        <span class:list={['w-8 h-8 text-on-surface border-2 border-outline flex items-center justify-center shrink-0', item.tone]}>
+          <Icon name={item.icon} class="text-body-md" />
+        </span>
+        <span class="font-label text-label-sm text-on-surface">{item.label}</span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<!-- Mobile Bottom Button Bar (5 icons + Download) -->
+<nav
+  aria-label="Mobile navigation"
+  class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t-4 border-outline px-2 py-1.5 grid grid-cols-6 gap-1 shadow-[0_-4px_0_#1B1F3B]"
+>
+  {mobileQuickNav.map((item) => {
+    const active = isActive(item.href);
+    return (
+      <a
+        href={item.href}
+        aria-current={active ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] flex flex-col items-center justify-center gap-0.5 border-2 font-label text-[11px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary',
+          active ? 'bg-primary text-on-primary border-outline' : 'bg-surface-container-low text-on-surface border-transparent',
+        ]}
+      >
+        <Icon name={item.icon} class="text-title-md" />
+        <span>{item.label}</span>
+      </a>
+    );
+  })}
+  <button
+    type="button"
+    id="mobile-more-btn"
+    aria-expanded="false"
+    aria-controls="pixel-mobile-more"
+    class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 bg-surface-container-low text-on-surface border-2 border-transparent font-label text-[11px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+  >
+    <Icon name="apps" class="text-title-md" />
+    <span>More</span>
+  </button>
+  <a
+    href="/download"
+    class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 bg-primary text-on-primary border-2 border-outline font-label text-[11px] font-bold focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+  >
+    <Icon name="download" class="text-title-md" />
+    <span>Get App</span>
+  </a>
+</nav>
+
+<!-- Mobile More Bottom Sheet -->
+<div
+  id="pixel-mobile-more"
+  role="dialog"
+  aria-label="All levels menu"
+  class="hidden lg:hidden fixed inset-x-0 bottom-16 z-50 max-h-[75vh] overflow-y-auto bg-surface border-t-4 border-x-4 border-outline shadow-[0_-6px_0_#1B1F3B] p-4"
+>
+  <div class="flex items-center justify-between mb-3">
+    <span class="font-hud text-hud-sm text-on-surface">ALL LEVELS</span>
+    <button
+      type="button"
+      id="close-mobile-more"
+      aria-label="Close mobile menu"
+      class="min-w-[44px] min-h-[44px] bg-white border-2 border-outline flex items-center justify-center"
+    >
+      <Icon name="close" class="text-body-md" />
+    </button>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <a href="/voice-guide" class="min-h-[44px] p-2.5 bg-surface-container-low border-2 border-outline font-label text-label-sm flex items-center gap-2">
+      <Icon name="mic" class="text-body-md text-purple-text" />
+      <span>Voice guide</span>
+    </a>
+    <a href="/privacy" class="min-h-[44px] p-2.5 bg-surface-container-low border-2 border-outline font-label text-label-sm flex items-center gap-2">
+      <Icon name="shield" class="text-body-md text-green-text" />
+      <span>Privacy</span>
+    </a>
+    <a href="/faq" class="min-h-[44px] p-2.5 bg-surface-container-low border-2 border-outline font-label text-label-sm flex items-center gap-2">
+      <Icon name="help" class="text-body-md text-blue-text" />
+      <span>FAQ</span>
+    </a>
+    {moreNav.map((item) => (
+      <a
+        href={item.href}
+        class="min-h-[44px] p-2.5 bg-surface-container-low border-2 border-outline font-label text-label-sm flex items-center gap-2"
+      >
+        <Icon name={item.icon} class="text-body-md" />
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initHud() {
+    // Session coin counter: counts unique visited routes in sessionStorage
+    try {
+      const key = 'sff_visited_levels';
+      const raw = sessionStorage.getItem(key);
+      const visited: string[] = raw ? JSON.parse(raw) : [];
+      const path = window.location.pathname || '/';
+      if (!visited.includes(path)) {
+        visited.push(path);
+        sessionStorage.setItem(key, JSON.stringify(visited));
+      }
+      const label = `x${String(visited.length).padStart(2, '0')}`;
+      document.querySelectorAll('[data-hud-coins]').forEach((el) => {
+        el.textContent = label;
+      });
+    } catch {
+      // Fallback if sessionStorage is unavailable
+    }
+
+    const desktopMenu = document.getElementById('pixel-more-menu');
+    const desktopBtn = document.getElementById('desktop-more-btn');
+    const tabletBtn = document.getElementById('tablet-more-btn');
+    const closeDesktop = document.getElementById('close-desktop-more');
+
+    const toggleDesktopMenu = (forceClose?: boolean) => {
+      if (!desktopMenu) return;
+      const shouldHide = forceClose ? true : !desktopMenu.classList.contains('hidden');
+      desktopMenu.classList.toggle('hidden', shouldHide);
+      desktopBtn?.setAttribute('aria-expanded', String(!shouldHide));
+      tabletBtn?.setAttribute('aria-expanded', String(!shouldHide));
+    };
+
+    desktopBtn?.addEventListener('click', () => toggleDesktopMenu());
+    tabletBtn?.addEventListener('click', () => toggleDesktopMenu());
+    closeDesktop?.addEventListener('click', () => toggleDesktopMenu(true));
+
+    const mobileMenu = document.getElementById('pixel-mobile-more');
+    const mobileBtn = document.getElementById('mobile-more-btn');
+    const closeMobile = document.getElementById('close-mobile-more');
+
+    const toggleMobileMenu = (forceClose?: boolean) => {
+      if (!mobileMenu) return;
+      const shouldHide = forceClose ? true : !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', shouldHide);
+      mobileBtn?.setAttribute('aria-expanded', String(!shouldHide));
+    };
+
+    mobileBtn?.addEventListener('click', () => toggleMobileMenu());
+    closeMobile?.addEventListener('click', () => toggleMobileMenu(true));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleDesktopMenu(true);
+        toggleMobileMenu(true);
+      }
+    });
+  }
+
+  initHud();
+  document.addEventListener('astro:after-swap', initHud);
+</script>

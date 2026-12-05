@@ -1,47 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
 import TodoBadge from '../components/ui/TodoBadge.astro';
-import { ContactFormIsland } from '../components/islands/ContactFormIsland';
+import ContactFormIsland from '../components/islands/ContactFormIsland';
 import content from '../content/about.json';
 import { siteConfig } from '../site.config';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/about"
->
-  <div class="mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="about">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
-  </div>
+    <p class="font-title text-title-lg text-on-surface mb-2">{content.bioTitle}</p>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.bioBody}</p>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-    <div class="lg:col-span-5 flex flex-col gap-5">
-      <article class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
-        <h2 class="font-title text-title-lg text-on-surface mb-2">{content.bioTitle}</h2>
-        <p class="text-body-lg text-on-surface-muted">{content.bioBody}</p>
-      </article>
-      <article class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm flex flex-col gap-2">
-        <h2 class="font-title text-title-lg text-on-surface">{content.directLinksTitle}</h2>
-        <p class="text-body-md text-on-surface-muted">
-          Email: <span class="font-mono text-mono-sm text-on-surface">{siteConfig.CONTACT_EMAIL}</span>
-          <TodoBadge value={siteConfig.CONTACT_EMAIL} />
-        </p>
-        <p class="text-body-md text-on-surface-muted">
-          GitHub: <span class="font-mono text-mono-sm text-on-surface break-all">{siteConfig.GITHUB_URL}</span>
-          <TodoBadge value={siteConfig.GITHUB_URL} />
-        </p>
-      </article>
-    </div>
-
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <div class="lg:col-span-7">
       <ContactFormIsland
         client:visible
         contactEmail={siteConfig.CONTACT_EMAIL}
         githubUrl={siteConfig.GITHUB_URL}
       />
+    </div>
+
+    <div class="lg:col-span-5 flex flex-col gap-6">
+      <PixelPanel shadow="lg" class="p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-on-surface">{content.directLinksTitle}</h2>
+        <div class="flex flex-col gap-3">
+          <div class="bg-surface-container-low border-2 border-outline p-3.5">
+            <p class="font-label text-label-sm text-on-surface-muted mb-1">Email</p>
+            <p class="font-mono text-mono-sm text-on-surface break-all inline-flex items-center gap-2 flex-wrap">
+              <span>{siteConfig.CONTACT_EMAIL}</span>
+              <TodoBadge value={siteConfig.CONTACT_EMAIL} label="CONTACT_EMAIL" />
+            </p>
+          </div>
+          <div class="bg-surface-container-low border-2 border-outline p-3.5">
+            <p class="font-label text-label-sm text-on-surface-muted mb-1">GitHub</p>
+            <p class="font-mono text-mono-sm text-on-surface break-all inline-flex items-center gap-2 flex-wrap">
+              <span>{siteConfig.GITHUB_URL}</span>
+              <TodoBadge value={siteConfig.GITHUB_URL} label="GITHUB_URL" />
+            </p>
+          </div>
+        </div>
+      </PixelPanel>
     </div>
   </div>
 </BaseLayout>

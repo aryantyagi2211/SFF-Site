@@ -1,19 +1,19 @@
 # TODO Before Launch
 
-## 1. Open placeholders (`src/site.config.ts` & `src/data/release.json`)
-All placeholders render a visible `TODO` badge in `npm run dev`:
-- `[DOWNLOAD_URL]` — Public Cloudflare R2 URL for `SmartFileFinder-Setup.exe`
-- `[VERSION]` — Current release version (e.g. `0.1.0`)
-- `[INSTALLER_SIZE]` — Exact installer size (e.g. `2.0 GB`)
-- `[SHA256]` — Output of `Get-FileHash SmartFileFinder-Setup.exe -Algorithm SHA256`
-- `[CONTACT_EMAIL]` — Real support/feedback email address
-- `[GITHUB_URL]` — Real GitHub repository URL for Smart File Finder
-- `[SETTINGS_FILE_PATH]` — Real Windows path to the app settings file (e.g. `%APPDATA%\SmartFileFinder\settings.json`)
-- `[DEMO_VIDEO]` — Self-hosted or local 60-second walkthrough video asset/embed
-- `[PRICE_NOTE]` — Final pricing / free beta note shown under the Download button
+## 1. Open Placeholders (`src/site.config.ts` & `src/data/release.json`)
+Every placeholder below shows a visible `TODO` badge in `npm run dev`:
+- `DOWNLOAD_URL`: Public Cloudflare R2 URL for `SmartFileFinder-Setup.exe`
+- `VERSION`: App release version (e.g., `0.1.0`)
+- `INSTALLER_SIZE`: Exact installer size (e.g., `2.0 GB`)
+- `SHA256`: Output of `Get-FileHash .\SmartFileFinder-Setup.exe -Algorithm SHA256`
+- `CONTACT_EMAIL`: Real support/contact email address
+- `GITHUB_URL`: Real GitHub repository / issues URL
+- `SETTINGS_FILE_PATH`: Exact Windows path to the settings JSON file (e.g., `%APPDATA%\SmartFileFinder\settings.json`)
+- `DEMO_VIDEO`: Link or embed for the 60-second Windows 11 walkthrough video
+- `PRICE_NOTE`: Pricing note (e.g., `Free during beta` or `Free and open source`)
 
-## 2. Real app screenshots needed (`public/shots/*.webp`)
-Recommended size: `800×500` px (or `1200×750` px for wide slots), `.webp` format:
+## 2. Real App Screenshots Needed (`public/shots/`)
+Replace the dark Stitch mockups with real Windows 11 screenshots (recommended `800x500` `.webp`):
 - `public/shots/search-bar.webp`
 - `public/shots/three-cards.webp`
 - `public/shots/one-card.webp`
@@ -22,9 +22,9 @@ Recommended size: `800×500` px (or `1200×750` px for wide slots), `.webp` form
 - `public/shots/indexing-window.webp`
 - `public/shots/setup-window.webp`
 
-## 3. Desktop app license decision
-- **PyQt6** is licensed under **GPL v3 or commercial**.
-- Decide whether Smart File Finder will ship under **GPL v3** (open source) or a **PyQt6 commercial license**, and update `/licenses` (`src/content/licenses.json`) so the website matches what you actually ship.
+## 3. Desktop App License Decision
+- `src/content/licenses.json` currently lists **PyQt6** as `GPL v3 or commercial`.
+- Confirm the final license of the distributed desktop app before launch so `/licenses` matches what is actually shipped.
 
-## 4. Refresh test results
-- Re-run Smart File Finder's golden test set on the final release build and update `src/data/test-results.json` with the verified counts and `lastUpdated` date.
+## 4. Refresh Test Results
+- Re-run the Smart File Finder golden test set and update `src/data/test-results.json` (and its `lastUpdated` date).

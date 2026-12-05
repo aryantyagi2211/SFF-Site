@@ -1,64 +1,59 @@
-import React from 'react';
+import { useId } from 'react';
 
-export interface SegmentedOption {
-  value: string;
+export interface SegmentOption {
+  id: string;
   label: string;
 }
 
-interface SegmentedControlProps {
-  options: SegmentedOption[];
+interface Props {
+  label: string;
+  options: SegmentOption[];
   value: string;
-  onChange: (value: string) => void;
-  ariaLabel: string;
+  onChange: (id: string) => void;
   className?: string;
 }
 
-export const SegmentedControl: React.FC<SegmentedControlProps> = ({
+export default function SegmentedControl({
+  label,
   options,
   value,
   onChange,
-  ariaLabel,
   className = '',
-}) => {
-  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      const next = (idx + 1) % options.length;
-      onChange(options[next].value);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prev = (idx - 1 + options.length) % options.length;
-      onChange(options[prev].value);
-    }
-  };
+}: Props) {
+  const groupId = useId();
 
   return (
     <div
-      role="radiogroup"
-      aria-label={ariaLabel}
-      className={`inline-flex flex-wrap items-center gap-1 p-1.5 rounded-full bg-surface-container-high border border-outline ${className}`}
+      id={groupId}
+      role="tablist"
+      aria-label={label}
+      className={`inline-flex flex-wrap border-4 border-outline bg-surface-container-high p-1 gap-1 shadow-[4px_4px_0_#1B1F3B] ${className}`}
     >
-      {options.map((opt, idx) => {
-        const selected = opt.value === value;
+      {options.map((opt) => {
+        const selected = opt.id === value;
         return (
           <button
-            key={opt.value}
+            key={opt.id}
             type="button"
-            role="radio"
-            aria-checked={selected}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => onChange(opt.value)}
-            onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`min-h-[44px] px-5 py-2 rounded-full font-label text-label-lg transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+            role="tab"
+            aria-selected={selected}
+            onClick={() => onChange(opt.id)}
+            className={`min-h-[44px] px-5 py-2 font-label text-label-lg inline-flex items-center gap-2 transition-transform duration-state-change focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary ${
               selected
-                ? 'bg-surface-container text-primary shadow-sm border border-outline-subtle'
-                : 'text-on-surface-muted hover:text-on-surface'
+                ? 'bg-primary text-on-primary border-2 border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.75)]'
+                : 'bg-transparent text-on-surface hover:bg-surface border-2 border-transparent'
             }`}
           >
-            {opt.label}
+            <span
+              aria-hidden="true"
+              className={`w-3 h-3 border-2 border-outline inline-block ${
+                selected ? 'bg-accent-green' : 'bg-surface-container-highest'
+              }`}
+            />
+            <span>{opt.label}</span>
           </button>
         );
       })}
     </div>
   );
-};
+}

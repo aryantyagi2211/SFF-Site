@@ -1,0 +1,103 @@
+---
+import type { LevelConfig } from '../lib/levels';
+import { getBandedSkyStyle } from '../lib/levels';
+import PixelProp from './PixelProp.astro';
+
+interface Props {
+  level: LevelConfig;
+}
+
+const { level } = Astro.props;
+const farProps = level.props.filter((p) => p.layer === 'far');
+const nearProps = level.props.filter((p) => p.layer === 'near');
+const groundProps = level.props.filter((p) => p.layer === 'ground');
+---
+
+<div
+  aria-hidden="true"
+  data-level-scene={level.id}
+  class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+  style={getBandedSkyStyle(level.skyBands)}
+>
+  <!-- Far Parallax Layer -->
+  <div data-parallax="0.12" class="parallax-layer absolute inset-0">
+    {farProps.map((prop) => (
+      <div
+        data-prop-kind={prop.kind}
+        data-prop-layer="far"
+        style={`top: ${prop.top}; ${prop.side}: ${prop.offset};`}
+        class:list={[
+          'absolute',
+          prop.drift && 'pixel-drift',
+          !prop.mobile && 'hidden lg:block',
+        ]}
+      >
+        <PixelProp kind={prop.kind} />
+      </div>
+    ))}
+  </div>
+
+  <!-- Near Parallax Layer (hidden on mobile per 2-layer mobile rule) -->
+  <div data-parallax="0.25" class="parallax-layer hidden lg:block absolute inset-0">
+    {nearProps.map((prop) => (
+      <div
+        data-prop-kind={prop.kind}
+        data-prop-layer="near"
+        style={`top: ${prop.top}; ${prop.side}: ${prop.offset};`}
+        class:list={['absolute', prop.drift && 'pixel-drift']}
+      >
+        <PixelProp kind={prop.kind} />
+      </div>
+    ))}
+  </div>
+
+  <!-- Ground Layer -->
+  <div data-parallax="0.06" class="parallax-layer absolute inset-0">
+    {groundProps.map((prop) => (
+      <div
+        data-prop-kind={prop.kind}
+        data-prop-layer="ground"
+        style={`top: ${prop.top}; ${prop.side}: ${prop.offset};`}
+        class:list={['absolute', !prop.mobile && 'hidden lg:block']}
+      >
+        <PixelProp kind={prop.kind} />
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  function initLevelMotion() {
+    const updateVisibility = () => {
+      document.body.classList.toggle('tab-hidden', document.hidden);
+    };
+    document.addEventListener('visibilitychange', updateVisibility);
+    updateVisibility();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (prefersReduced || isTouch) return;
+
+    const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+    if (layers.length === 0) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        for (const layer of layers) {
+          const speed = Number(layer.dataset.parallax || '0');
+          layer.style.transform = `translate3d(0, ${Math.round(-y * speed)}px, 0)`;
+        }
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  initLevelMotion();
+  document.addEventListener('astro:after-swap', initLevelMotion);
+</script>

@@ -1,44 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import IconBlock from '../components/ui/IconBlock.astro';
 import content from '../content/roadmap.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/roadmap"
->
-  <div class="mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="roadmap">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
     <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
-  </div>
+  </PixelPanel>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <section class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
-      <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-outline-subtle">
-        <Icon name="info" class="text-warning text-title-lg" />
-        <h2 class="font-headline text-headline-md text-on-surface">{content.limitsHeading}</h2>
-      </div>
-      <ul class="flex flex-col gap-3 text-body-lg text-on-surface-muted">
-        {content.limits.map((item) => (
-          <li>• {item}</li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="rounded-lg bg-surface-container/85 border border-surface-container p-6 shadow-sm">
-      <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-outline-subtle">
-        <Icon name="checklist" class="text-primary text-title-lg" />
+    <!-- Coming next (Open Paths) -->
+    <PixelPanel shadow="lg" class="p-6 flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <IconBlock name="route" tone="green" size="sm" />
         <h2 class="font-headline text-headline-md text-on-surface">{content.nextHeading}</h2>
       </div>
-      <ul class="flex flex-col gap-3 text-body-lg text-on-surface">
+      <ul class="flex flex-col gap-3">
         {content.nextItems.map((item) => (
-          <li>• {item}</li>
+          <li class="px-4 py-3 bg-green-tint/60 border-2 border-outline flex items-center gap-3">
+            <span class="px-2 py-0.5 bg-green-text text-white border border-outline font-hud text-[10px]">
+              OPEN
+            </span>
+            <span class="text-body-md text-on-surface font-semibold">{item}</span>
+          </li>
         ))}
       </ul>
-    </section>
+    </PixelPanel>
+
+    <!-- Known limits (Roadblocks) -->
+    <PixelPanel shadow="lg" class="p-6 flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <IconBlock name="block" tone="primary" size="sm" />
+        <h2 class="font-headline text-headline-md text-on-surface">{content.limitsHeading}</h2>
+      </div>
+      <ul class="flex flex-col gap-3">
+        {content.limits.map((item) => (
+          <li class="px-4 py-3 bg-surface-container-low border-2 border-outline flex items-center gap-3">
+            <span class="px-2 py-0.5 bg-warning text-white border border-outline font-hud text-[10px]">
+              LIMIT
+            </span>
+            <span class="text-body-md text-on-surface">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </PixelPanel>
   </div>
 </BaseLayout>

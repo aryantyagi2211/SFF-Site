@@ -1,30 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GlossyCard from '../components/ui/GlossyCard.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import IconBlock from '../components/ui/IconBlock.astro';
 import content from '../content/features.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/features"
->
-  <div class="mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="features">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
     <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
-  </div>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
     {content.items.map((item) => (
-      <GlossyCard
-        accent={item.accent as 'blue' | 'purple' | 'green'}
-        icon={item.icon}
-        title={item.title}
-        subtitle={item.body}
-        headingTag="h2"
-      />
+      <div class="flex flex-col">
+        <PixelPanel as="article" class="flex-1 p-5 hover:-translate-y-1 transition-transform duration-state-change flex items-start gap-4">
+          <IconBlock name={item.icon} tone={item.accent as 'blue' | 'purple' | 'green'} />
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-on-surface mb-1">{item.title}</h2>
+            <p class="text-body-md text-on-surface-muted">{item.body}</p>
+          </div>
+        </PixelPanel>
+        <div aria-hidden="true" class="h-3 bg-brick border-x-4 border-b-4 border-outline mx-4" />
+      </div>
     ))}
-  </div>
+  </section>
 </BaseLayout>

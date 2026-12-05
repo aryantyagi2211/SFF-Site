@@ -97,23 +97,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
 
-  // 1. Render Stitch reference HTMLs to PNGs (1440 and 390)
-  for (const r of ROUTES.slice(0, 21)) {
-    const htmlFile = path.join(stitchHtmlDir, `${r.id}.html`);
-    if (fs.existsSync(htmlFile)) {
-      const fileUrl = `file:///${htmlFile.replace(/\\/g, '/')}`;
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto(fileUrl, { waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(150);
-      await page.screenshot({ path: path.join(stitchRefDir, `${r.id}-1440.png`), fullPage: false });
-
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.waitForTimeout(100);
-      await page.screenshot({ path: path.join(stitchRefDir, `${r.id}-390.png`), fullPage: false });
-    }
-  }
-
-  // 2. Verify all 22 built routes (axe + screenshots at 4 viewports + overflow check)
+  // 1. Verify all 22 built routes (axe + screenshots at 4 viewports + overflow check)
   for (const r of ROUTES) {
     const routeReport = { route: r.route, id: r.id, axeViolations: [], overflow: {} };
     await page.setViewportSize({ width: 1440, height: 900 });

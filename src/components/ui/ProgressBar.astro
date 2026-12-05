@@ -1,20 +1,32 @@
 ---
 interface Props {
-  percent: number;
-  color?: 'blue' | 'purple' | 'green' | 'gradient';
+  percent?: number;
+  label?: string;
+  tone?: 'green' | 'blue' | 'purple' | 'primary';
   class?: string;
 }
 
-const { percent, color = 'gradient', class: className = '' } = Astro.props;
+const { percent = 65, label, tone = 'green', class: className = '' } = Astro.props;
 const clamped = Math.max(0, Math.min(100, percent));
-const fillClass = {
+
+const fillMap = {
+  green: 'bg-accent-green',
   blue: 'bg-accent-blue',
   purple: 'bg-accent-purple',
-  green: 'bg-accent-green',
-  gradient: 'bg-gradient-to-r from-accent-blue to-accent-purple',
-}[color];
+  primary: 'bg-primary',
+};
 ---
 
-<div class:list={['w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden', className]}>
-  <div class:list={['h-full rounded-full', fillClass]} style={`width: ${clamped}%`}></div>
+<div
+  role="progressbar"
+  aria-valuenow={clamped}
+  aria-valuemin={0}
+  aria-valuemax={100}
+  aria-label={label || `Progress: ${clamped}%`}
+  class:list={['w-full h-5 bg-surface-container-highest border-4 border-outline p-0.5', className]}
+>
+  <div
+    class:list={['h-full transition-[width] duration-surface-enter', fillMap[tone]]}
+    style={`width: ${clamped}%`}
+  />
 </div>

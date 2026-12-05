@@ -1,50 +1,60 @@
-import React, { useState } from 'react';
-import { IconSvg } from '../IconSvg';
+import { useState } from 'react';
 
-interface CopyButtonProps {
+interface Props {
   text: string;
   label?: string;
   copiedLabel?: string;
   className?: string;
 }
 
-export const CopyButton: React.FC<CopyButtonProps> = ({
+export default function CopyButton({
   text,
   label = 'Copy',
   copiedLabel = 'Copied!',
   className = '',
-}) => {
+}: Props) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async () => {
+  async function handleCopy() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for older/restricted contexts
-      const el = document.createElement('textarea');
-      el.value = text;
-      el.setAttribute('readonly', '');
-      el.style.position = 'absolute';
-      el.style.left = '-9999px';
-      document.body.appendChild(el);
-      el.select();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
       document.execCommand('copy');
-      document.body.removeChild(el);
+      document.body.removeChild(textarea);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 1800);
     }
-  };
+  }
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container border border-outline hover:bg-surface-container-high font-label text-label-sm text-on-surface transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${className}`}
-    >
-      <IconSvg name={copied ? 'check_circle' : 'content_copy'} className="text-body-md text-primary" />
-      <span>{copied ? copiedLabel : label}</span>
-    </button>
+    <span className="relative inline-flex items-center">
+      {copied && (
+        <span
+          aria-hidden="true"
+          className="coin-pop pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 bg-primary text-on-primary border-2 border-outline font-hud text-[10px]"
+        >
+          +1
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={handleCopy}
+        className={`min-h-[44px] px-4 py-2 border-4 border-outline font-label text-label-sm inline-flex items-center gap-2 transition-transform duration-state-change hover:-translate-y-1 active:translate-y-1 active:shadow-none focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary ${
+          copied
+            ? 'bg-accent-green text-white shadow-[4px_4px_0_#1B1F3B]'
+            : 'bg-white text-on-surface shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]'
+        } ${className}`}
+      >
+        <span>{copied ? copiedLabel : label}</span>
+      </button>
+    </span>
   );
-};
+}

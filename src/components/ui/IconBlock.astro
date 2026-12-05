@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  name: string;
+  tone?: 'blue' | 'purple' | 'green' | 'primary' | 'neutral';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { name, tone = 'blue', size = 'md', class: className = '' } = Astro.props;
+
+const toneMap = {
+  blue: 'bg-blue-tint text-blue-text',
+  purple: 'bg-purple-tint text-purple-text',
+  green: 'bg-green-tint text-green-text',
+  primary: 'bg-primary text-on-primary',
+  neutral: 'bg-surface-container-high text-on-surface',
+};
+
+const sizeMap = {
+  sm: 'w-8 h-8 border-2 text-body-md',
+  md: 'w-12 h-12 border-4 text-title-lg',
+  lg: 'w-14 h-14 border-4 text-headline-md',
+};
+---
+
+<span
+  class:list={[
+    'border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.55)] flex items-center justify-center shrink-0',
+    toneMap[tone],
+    sizeMap[size],
+    className,
+  ]}
+>
+  <Icon name={name} />
+</span>

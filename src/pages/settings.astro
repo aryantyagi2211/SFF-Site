@@ -1,85 +1,63 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import Toggle from '../components/ui/Toggle';
 import TodoBadge from '../components/ui/TodoBadge.astro';
 import content from '../content/settings.json';
 import { siteConfig } from '../site.config';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/settings"
->
-  <div class="mb-10">
-    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">{content.heading}</h1>
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="settings">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
     <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
-  </div>
+  </PixelPanel>
 
-  <section class="mb-10">
-    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/50 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12)] overflow-hidden">
-      <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-surface-container-low/90 border-b border-outline-subtle">
-            <tr>
-              {content.headers.map((h) => (
-                <th scope="col" class="px-6 py-4 font-label text-label-lg text-on-surface">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-outline-subtle text-body-md">
-            {content.rows.map((row) => (
-              <tr>
-                <td class="px-6 py-4 text-on-surface">{row.option}</td>
-                <td class="px-6 py-4 text-on-surface-muted">
-                  {row.toggle === true ? (
-                    <span class="inline-flex items-center gap-2">
-                      <span class="w-10 h-6 rounded-full bg-accent-blue p-0.5 flex justify-end" aria-hidden="true">
-                        <span class="w-5 h-5 rounded-full bg-surface-container"></span>
-                      </span>
-                      <span class="text-on-surface font-medium">{row.default}</span>
-                    </span>
-                  ) : row.toggle === false ? (
-                    <span class="inline-flex items-center gap-2">
-                      <span class="w-10 h-6 rounded-full bg-surface-container-highest border border-outline p-0.5 flex justify-start" aria-hidden="true">
-                        <span class="w-4 h-4 rounded-full bg-on-surface-muted"></span>
-                      </span>
-                      <span class="text-on-surface-muted">{row.default}</span>
-                    </span>
-                  ) : (
-                    row.default
-                  )}
-                </td>
-                <td class="px-6 py-4 text-on-surface-muted">{row.desc}</td>
-              </tr>
+  <PixelPanel shadow="lg" class="overflow-hidden mb-8">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-high border-b-4 border-outline">
+          <tr>
+            {content.headers.map((h) => (
+              <th scope="col" class="px-5 py-3.5 font-label text-label-lg text-on-surface">{h}</th>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </thead>
+        <tbody class="divide-y-2 divide-outline-subtle">
+          {content.rows.map((row) => (
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-on-surface">{row.option}</td>
+              <td class="px-5 py-3.5">
+                {typeof row.toggle === 'boolean' ? (
+                  <Toggle client:visible label={row.option} defaultChecked={row.toggle} />
+                ) : (
+                  <span class="font-mono text-mono-sm text-blue-text font-bold">{row.default}</span>
+                )}
+              </td>
+              <td class="px-5 py-3.5 text-body-md text-on-surface-muted">{row.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-  </section>
+  </PixelPanel>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-blue/50 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(37,99,235,0.16)]">
-      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-        <h2 class="font-title text-title-md text-on-surface mb-2">{content.whereTitle}</h2>
-        <p class="text-body-md text-on-surface-muted">
-          {content.wherePrefix}{' '}
-          <span class="font-mono text-mono-sm text-on-surface">{siteConfig.SETTINGS_FILE_PATH}</span>
-          <TodoBadge value={siteConfig.SETTINGS_FILE_PATH} />. {content.whereSuffix}
-        </p>
-      </div>
-    </div>
-    <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-warning/60 via-outline-subtle/40 to-transparent shadow-[0_10px_28px_-8px_rgba(217,119,6,0.16)]">
-      <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex items-start gap-3">
-        <Icon name="warning" class="text-warning text-headline-md shrink-0" />
-        <div>
-          <h2 class="font-title text-title-md text-on-surface mb-1">{content.warningTitle}</h2>
-          <p class="text-body-md text-on-surface-muted">{content.warningBody}</p>
-        </div>
-      </div>
-    </div>
+    <PixelPanel class="p-6">
+      <h2 class="font-title text-title-md text-on-surface mb-2">{content.whereTitle}</h2>
+      <p class="text-body-md text-on-surface-muted">
+        {content.wherePrefix}{' '}
+        <code class="font-mono text-mono-sm text-on-surface bg-surface-container-low px-1.5 py-0.5 border border-outline">
+          {siteConfig.SETTINGS_FILE_PATH}
+        </code>{' '}
+        <TodoBadge value={siteConfig.SETTINGS_FILE_PATH} label="SETTINGS_FILE_PATH" />{' '}
+        {content.whereSuffix}
+      </p>
+    </PixelPanel>
+
+    <PixelPanel class="p-6 bg-primary/20">
+      <h2 class="font-title text-title-md text-on-surface mb-2">{content.warningTitle}</h2>
+      <p class="text-body-md text-on-surface font-semibold">{content.warningBody}</p>
+    </PixelPanel>
   </div>
 </BaseLayout>

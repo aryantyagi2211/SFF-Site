@@ -1,34 +1,41 @@
-import React from 'react';
+import { useState } from 'react';
 
-interface ToggleProps {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
+interface Props {
   label: string;
-  description?: string;
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean) => void;
 }
 
-export const Toggle: React.FC<ToggleProps> = ({ checked, onChange, label, description }) => {
+export default function Toggle({ label, defaultChecked = false, onChange }: Props) {
+  const [checked, setChecked] = useState(defaultChecked);
+
+  function toggle() {
+    const next = !checked;
+    setChecked(next);
+    onChange?.(next);
+  }
+
   return (
-    <label className="inline-flex items-center gap-3 cursor-pointer min-h-[44px]">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
-          checked ? 'bg-primary border-primary' : 'bg-surface-container-highest border-outline'
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={toggle}
+      className={`min-w-[56px] min-h-[44px] inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary`}
+    >
+      <span
+        className={`w-14 h-8 border-4 border-outline p-0.5 flex items-center transition-colors duration-state-change ${
+          checked ? 'bg-accent-green justify-end' : 'bg-surface-container-highest justify-start'
         }`}
       >
         <span
-          className={`inline-block h-5 w-5 transform rounded-full bg-on-primary shadow-sm transition-transform ${
-            checked ? 'translate-x-6' : 'translate-x-1'
+          className={`w-5 h-5 border-2 border-outline ${
+            checked ? 'bg-white' : 'bg-on-surface-muted'
           }`}
         />
-      </button>
-      <span className="flex flex-col">
-        <span className="font-label text-label-lg text-on-surface">{label}</span>
-        {description && <span className="text-label-sm text-on-surface-muted">{description}</span>}
       </span>
-    </label>
+      <span className="font-label text-label-sm text-on-surface">{checked ? 'On' : 'Off'}</span>
+    </button>
   );
-};
+}

@@ -1,82 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import SvgBarChart, { type ChartBar } from '../components/ui/SvgBarChart.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import IconBlock from '../components/ui/IconBlock.astro';
+import SvgBarChart from '../components/ui/SvgBarChart.astro';
 import content from '../content/speed.json';
 import testResults from '../data/test-results.json';
 
-const speedBars: ChartBar[] = testResults.speed.memoryUsage.map((m) => ({
-  id: m.id,
+const chartBars = testResults.speed.memoryUsage.map((m) => ({
   label: m.label,
   valueLabel: m.displayValue,
   percent: m.percent,
-  color: m.color as 'green' | 'blue' | 'purple',
+  color: m.color as 'blue' | 'purple' | 'green',
 }));
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/speed"
->
-  <div class="mb-10">
-    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">{content.heading}</h1>
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="speed">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
     <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
-  </div>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 items-stretch">
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
     {content.cards.map((card) => {
-      const borderClass =
-        card.accent === 'blue'
-          ? 'from-accent-blue/60 shadow-[0_12px_32px_-8px_rgba(37,99,235,0.2)]'
-          : card.accent === 'purple'
-          ? 'from-accent-purple/60 shadow-[0_12px_32px_-8px_rgba(109,74,255,0.2)]'
-          : card.accent === 'green'
-          ? 'from-accent-green/50 shadow-[0_10px_28px_-8px_rgba(22,163,74,0.18)]'
-          : 'from-outline/60 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.1)]';
-      const labelColor =
-        card.accent === 'blue'
-          ? 'text-accent-blue'
-          : card.accent === 'purple'
-          ? 'text-accent-purple'
-          : card.accent === 'green'
-          ? 'text-green-text'
-          : 'text-on-surface';
+      const tone = card.accent === 'purple' ? 'purple' : card.accent === 'green' ? 'green' : card.accent === 'blue' ? 'blue' : 'neutral';
       return (
-        <article
-          class:list={[
-            'rounded-lg p-[1.5px] bg-gradient-to-b via-outline-subtle/40 to-transparent',
-            borderClass,
-            card.span === 2 ? 'md:col-span-2' : '',
-          ]}
-        >
-          <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class:list={['font-label text-label-sm', labelColor]}>{card.label}</span>
-              {card.icon && <Icon name={card.icon} class={`text-body-lg ${labelColor}`} />}
-            </div>
-            <p class="text-body-lg text-on-surface">{card.body}</p>
-            {card.bars && (
-              <div class="mt-auto pt-3 flex items-end gap-1 h-8" aria-hidden="true">
-                <span class:list={['flex-1 h-2 rounded-sm', card.accent === 'blue' ? 'bg-blue-tint' : 'bg-purple-tint']}></span>
-                <span class:list={['flex-1 h-4 rounded-sm', card.accent === 'blue' ? 'bg-blue-tint' : 'bg-accent-purple']}></span>
-                <span class:list={['flex-1 h-6 rounded-sm', card.accent === 'blue' ? 'bg-accent-blue' : 'bg-accent-purple']}></span>
-                <span class:list={['flex-1 h-3 rounded-sm', card.accent === 'blue' ? 'bg-blue-tint' : 'bg-purple-tint']}></span>
-                <span class:list={['flex-1 h-2 rounded-sm', card.accent === 'blue' ? 'bg-blue-tint' : 'bg-purple-tint']}></span>
-              </div>
-            )}
+        <PixelPanel as="article" class:list={['p-5 flex flex-col gap-3', card.span === 2 && 'md:col-span-2']}>
+          <div class="flex items-center gap-3">
+            {card.icon && <IconBlock name={card.icon} tone={tone} size="sm" />}
+            <span class="px-2.5 py-1 bg-surface-container-high border-2 border-outline font-hud text-[10px] text-on-surface">
+              {card.label}
+            </span>
           </div>
-        </article>
+          <p class="text-body-md text-on-surface-muted">{card.body}</p>
+        </PixelPanel>
       );
     })}
-  </div>
+  </section>
 
   <SvgBarChart
     title={content.chartTitle}
-    subtitle={content.chartSubtitle}
     lastUpdated={testResults.speed.lastUpdated}
-    bars={speedBars}
+    bars={chartBars}
   />
 </BaseLayout>

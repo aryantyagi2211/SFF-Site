@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FaqIsland } from '../components/islands/FaqIsland';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import FaqIsland from '../components/islands/FaqIsland';
 import content from '../content/faq.json';
 
-const faqJsonLd = {
+const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: content.items.map((item) => ({
@@ -20,15 +21,13 @@ const faqJsonLd = {
 <BaseLayout
   title={content.seo.title}
   description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/faq"
-  jsonLd={faqJsonLd}
+  levelId="faq"
+  jsonLd={[faqSchema]}
 >
-  <div class="mb-8">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
-    <p class="text-body-lg text-on-surface-muted">{content.intro}</p>
-  </div>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </PixelPanel>
 
-  <FaqIsland client:load items={content.items} />
+  <FaqIsland client:visible items={content.items} />
 </BaseLayout>

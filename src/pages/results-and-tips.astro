@@ -1,91 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
+import IconBlock from '../components/ui/IconBlock.astro';
 import content from '../content/results-and-tips.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/results-and-tips"
->
-  <div class="mb-10">
-    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-4">{content.heading}</h1>
-  </div>
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="results-and-tips">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.part1Heading}</h2>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.part1Intro}</p>
+  </PixelPanel>
 
-  <!-- Part 1: How to read the result -->
-  <section class="mb-14">
-    <h2 class="font-headline text-headline-md text-on-surface mb-3">{content.part1Heading}</h2>
-    <p class="text-body-lg text-on-surface-muted mb-8">{content.part1Intro}</p>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 items-stretch">
-      {content.resultCards.map((card) => {
-        const borderClass =
-          card.color === 'green'
-            ? 'from-accent-green/60 shadow-[0_12px_32px_-8px_rgba(22,163,74,0.22)]'
-            : card.color === 'blue'
-            ? 'from-accent-blue/60 shadow-[0_12px_32px_-8px_rgba(37,99,235,0.22)]'
-            : 'from-outline/60 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12)]';
-        const textColor =
-          card.color === 'green' ? 'text-green-text' : card.color === 'blue' ? 'text-accent-blue' : 'text-on-surface-muted';
-        return (
-          <article class:list={['rounded-lg p-[1.5px] bg-gradient-to-b via-outline-subtle/40 to-transparent', borderClass]}>
-            <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden flex flex-col">
-              <div class="h-9 px-4 bg-surface-container-low/80 border-b border-outline-subtle flex items-center justify-between">
-                <span class:list={['font-label text-label-sm', textColor]}>{card.badge}</span>
-                <Icon name={card.icon} class={`text-body-md ${textColor}`} />
-              </div>
-              <div class="p-6 flex-1">
-                <p class="text-body-lg text-on-surface">{card.body}</p>
-              </div>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-4 text-body-md text-on-surface-muted">
-      <p>{content.part1Note}</p>
-      <p class="text-on-surface font-semibold">{content.part1StrongNote}</p>
-    </div>
+  <!-- Three Big Result Signs -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    {content.resultCards.map((card) => {
+      const tone = card.color === 'green' ? 'green' : card.color === 'blue' ? 'blue' : 'neutral';
+      return (
+        <PixelPanel as="article" class="p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <IconBlock name={card.icon} tone={tone} size="sm" />
+            <span class="px-2 py-0.5 bg-surface-container-high border-2 border-outline font-hud text-[10px] text-on-surface">
+              {card.badge}
+            </span>
+          </div>
+          <p class="text-body-md text-on-surface-muted">{card.body}</p>
+        </PixelPanel>
+      );
+    })}
   </section>
 
-  <!-- Part 2: Search tips -->
-  <section>
-    <h2 class="font-headline text-headline-md text-on-surface mb-6">{content.part2Heading}</h2>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-accent-purple/50 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(109,74,255,0.16)]">
-        <div class="h-full rounded-[16.5px] bg-surface-container/85 backdrop-blur-md p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-          <ul class="flex flex-col gap-3 text-body-lg text-on-surface-muted">
-            {content.tips.map((tip) => (
-              <li>• {tip}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+  <PixelPanel variant="low" class="p-5 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <p class="text-body-md text-on-surface-muted">{content.part1Note}</p>
+    <p class="font-title text-title-md text-on-surface">{content.part1StrongNote}</p>
+  </PixelPanel>
 
-      <div class="rounded-lg p-[1.5px] bg-gradient-to-b from-outline/60 via-outline-subtle/40 to-transparent shadow-[0_12px_32px_-8px_rgba(15,23,42,0.1)] overflow-hidden h-fit">
-        <div class="rounded-[16.5px] bg-surface-container/85 backdrop-blur-md overflow-x-auto shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-surface-container-low/90 border-b border-outline-subtle">
-              <tr>
-                <th scope="col" class="px-6 py-4 font-label text-label-lg text-green-text">{content.tableHeaders[0]}</th>
-                <th scope="col" class="px-6 py-4 font-label text-label-lg text-on-surface-muted">{content.tableHeaders[1]}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-outline-subtle text-body-md">
-              {content.tableRows.map((row) => (
-                <tr>
-                  <td class="px-6 py-4 text-on-surface">{row[0]}</td>
-                  <td class="px-6 py-4 text-on-surface-muted">{row[1]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+  <!-- Search Tips + Good vs Weak Table -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <PixelPanel shadow="lg" class="p-6">
+      <h2 class="font-headline text-headline-md text-on-surface mb-4">{content.part2Heading}</h2>
+      <ul class="flex flex-col gap-2.5 list-disc pl-5 text-body-md text-on-surface-muted">
+        {content.tips.map((tip) => (
+          <li>{tip}</li>
+        ))}
+      </ul>
+    </PixelPanel>
+
+    <PixelPanel shadow="lg" class="overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-high border-b-4 border-outline">
+          <tr>
+            {content.tableHeaders.map((h) => (
+              <th scope="col" class="px-5 py-3.5 font-label text-label-lg text-on-surface">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y-2 divide-outline-subtle">
+          {content.tableRows.map((row) => (
+            <tr>
+              <td class="px-5 py-3.5 font-mono text-mono-sm text-green-text font-bold">{row[0]}</td>
+              <td class="px-5 py-3.5 font-mono text-mono-sm text-on-surface-muted">{row[1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </PixelPanel>
   </section>
 </BaseLayout>

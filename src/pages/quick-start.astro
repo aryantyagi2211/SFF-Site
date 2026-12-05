@@ -1,38 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelPanel from '../components/ui/PixelPanel.astro';
 import AppShot from '../components/ui/AppShot.astro';
 import content from '../content/quick-start.json';
 ---
 
-<BaseLayout
-  title={content.seo.title}
-  description={content.seo.description}
-  windowTitle={content.windowTitle}
-  windowIcon={content.windowIcon}
-  currentPath="/quick-start"
->
-  <div class="mb-10">
+<BaseLayout title={content.seo.title} description={content.seo.description} levelId="quick-start">
+  <PixelPanel shadow="lg" class="p-6 sm:p-8 mb-8">
     <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-3">{content.heading}</h1>
-    <p class="text-body-lg text-on-surface-muted">{content.intro}</p>
-  </div>
+    <p class="text-body-lg text-on-surface-muted max-w-prose">{content.intro}</p>
+  </PixelPanel>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-    {content.steps.map((item) => (
-      <article class="rounded-lg bg-surface-container/85 border border-surface-container p-5 shadow-sm">
-        <p class="font-label text-label-sm text-primary mb-1">{item.step}</p>
-        <h2 class="font-title text-title-md text-on-surface">{item.title}</h2>
-        {item.body && <p class="text-body-md text-on-surface-muted mt-1">{item.body}</p>}
-      </article>
+  <!-- Numbered Signposts -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+    {content.steps.map((s) => (
+      <PixelPanel as="article" class="p-5 flex items-start gap-4">
+        <span class="px-2.5 py-1 bg-primary text-on-primary border-2 border-outline font-hud text-[10px] shrink-0">
+          {s.step}
+        </span>
+        <div>
+          <h2 class="font-title text-title-md text-on-surface">{s.title}</h2>
+          {s.body && <p class="text-body-md text-on-surface-muted mt-1">{s.body}</p>}
+        </div>
+      </PixelPanel>
     ))}
-  </div>
+  </section>
 
-  <section>
-    <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.dailyUseHeading}</h2>
-    <p class="text-body-lg text-on-surface-muted mb-6">{content.dailyUseBody}</p>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <AppShot id="tray-menu" alt="Smart File Finder tray menu" caption="Tray menu" />
-      <AppShot id="indexing-window" alt="Smart File Finder indexing status" caption="Indexing status" />
-      <AppShot id="setup-window" alt="Smart File Finder first-run setup" caption="First-run setup" />
+  <!-- Daily Use & Tray AppShot -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <PixelPanel shadow="lg" class="lg:col-span-6 p-6">
+      <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.dailyUseHeading}</h2>
+      <p class="text-body-lg text-on-surface-muted">{content.dailyUseBody}</p>
+    </PixelPanel>
+    <div class="lg:col-span-6">
+      <AppShot id="tray-menu" alt="Smart File Finder system tray menu" caption="System tray menu" />
     </div>
   </section>
 </BaseLayout>

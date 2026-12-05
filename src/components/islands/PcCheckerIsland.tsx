@@ -1,25 +1,26 @@
-import React, { useState } from 'react';
-import { SegmentedControl } from '../ui/SegmentedControl';
+import { useState } from 'react';
+import SegmentedControl from '../ui/SegmentedControl';
 import { suggestPcMode, type PcMode, type PcSuggestion } from '../../lib/pcChecker';
 import { IconSvg } from '../IconSvg';
 
-export interface ModeCardData {
-  mode: PcMode;
-  badge: string;
+export interface ModeGateInfo {
+  id: PcMode;
   title: string;
-  bullets: string[];
-  accent: 'green' | 'blue' | 'purple';
+  ram: string;
+  gpu: string;
+  summary: string;
 }
 
-interface PcCheckerIslandProps {
-  modes: ModeCardData[];
+interface Props {
+  modes: ModeGateInfo[];
+  vramNote: string;
 }
 
-function getWebGLRenderer(): string {
+function readWebGlRenderer(): string {
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-    if (!gl) return '';
+    if (!gl || !('getExtension' in gl)) return '';
     const webgl = gl as WebGLRenderingContext;
     const ext = webgl.getExtension('WEBGL_debug_renderer_info');
     if (ext) {
@@ -31,100 +32,102 @@ function getWebGLRenderer(): string {
   }
 }
 
-export const PcCheckerIsland: React.FC<PcCheckerIslandProps> = ({ modes }) => {
-  const [selectedMode, setSelectedMode] = useState<PcMode>('Low');
+export default function PcCheckerIsland({ modes, vramNote }: Props) {
+  const [selectedMode, setSelectedMode] = useState<PcMode>('Mid');
   const [suggestion, setSuggestion] = useState<PcSuggestion | null>(null);
 
-  const handleCheckPc = () => {
+  function handleCheckPc() {
     const nav = navigator as Navigator & { deviceMemory?: number };
     const result = suggestPcMode({
-      hardwareConcurrency: navigator.hardwareConcurrency,
+      hardwareConcurrency: nav.hardwareConcurrency,
       deviceMemory: nav.deviceMemory,
-      userAgent: navigator.userAgent,
-      gpuRenderer: getWebGLRenderer(),
+      userAgent: nav.userAgent,
+      gpuRenderer: readWebGlRenderer(),
     });
     setSuggestion(result);
     setSelectedMode(result.mode);
-  };
-
-  const borderFor = (accent: ModeCardData['accent'], active: boolean) => {
-    if (!active) return 'border-outline-subtle opacity-80';
-    if (accent === 'green') return 'border-accent-green ring-2 ring-accent-green/25';
-    if (accent === 'blue') return 'border-accent-blue ring-2 ring-accent-blue/25';
-    return 'border-accent-purple ring-2 ring-accent-purple/25';
-  };
-
-  const badgeFor = (accent: ModeCardData['accent']) => {
-    if (accent === 'green') return 'bg-green-tint text-green-text';
-    if (accent === 'blue') return 'bg-blue-tint text-on-surface border border-accent-blue/30';
-    return 'bg-purple-tint text-on-surface border border-accent-purple/30';
-  };
+  }
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <SegmentedControl
-          ariaLabel="PC Mode"
-          value={selectedMode}
-          onChange={(v) => setSelectedMode(v as PcMode)}
-          options={[
-            { value: 'Low', label: 'Low' },
-            { value: 'Mid', label: 'Mid' },
-            { value: 'High', label: 'High' },
-          ]}
-        />
-        <button
-          type="button"
-          onClick={handleCheckPc}
-          className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple text-on-primary font-label text-label-lg shadow-sm hover:-translate-y-0.5 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          <IconSvg name="computer" className="text-title-md" />
-          <span>Check my PC</span>
-        </button>
+      {/* Check my PC + Three Mode Levers */}
+      <div className="bg-surface border-4 border-outline p-6 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-headline text-headline-md text-on-surface">Check your PC mode</h2>
+            <p className="text-body-md text-on-surface-muted mt-1">
+              Runs only in your browser. Nothing is sent anywhere.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCheckPc}
+            className="min-h-[44px] px-6 py-3 bg-primary text-on-primary border-4 border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.75),4px_4px_0_#1B1F3B] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-transform duration-state-change font-label text-label-lg inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+          >
+            <IconSvg name="computer" className="text-title-md" />
+            <span>Check my PC</span>
+          </button>
+        </div>
+
+        {suggestion && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="bg-surface-container-low border-4 border-outline p-4 flex flex-col gap-2"
+          >
+            <p className="font-title text-title-md text-on-surface">
+              Suggested mode: {suggestion.mode} (this is only a guess)
+            </p>
+            <p className="text-body-md text-on-surface-muted">{suggestion.reason}</p>
+            <p className="text-label-sm text-on-surface-muted">
+              {suggestion.ramNote}
+              {suggestion.gpuName ? ` · GPU: ${suggestion.gpuName}` : ''}
+            </p>
+            <p className="text-body-md text-on-surface font-semibold mt-1">{vramNote}</p>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t-4 border-outline-subtle">
+          <span className="font-label text-label-lg text-on-surface">Mode levers:</span>
+          <SegmentedControl
+            label="Select PC mode"
+            options={modes.map((m) => ({ id: m.id, label: m.id }))}
+            value={selectedMode}
+            onChange={(id) => setSelectedMode(id as PcMode)}
+          />
+        </div>
       </div>
 
-      {suggestion && (
-        <div
-          role="status"
-          className="rounded-lg bg-surface-container/95 border border-accent-blue/40 p-5 shadow-sm flex flex-col gap-2"
-        >
-          <p className="font-title text-title-md text-on-surface">
-            Suggested mode: {suggestion.mode} (this is only a guess)
-          </p>
-          <p className="text-body-md text-on-surface-muted">{suggestion.reason}</p>
-          <ul className="text-label-sm text-on-surface-muted flex flex-col gap-1 pt-1">
-            <li>• System: {suggestion.isWindows ? 'Windows detected' : 'Non-Windows browser detected (app is Windows-only)'}</li>
-            <li>• {suggestion.ramNote}</li>
-            <li>• Graphics: {suggestion.gpuName ? suggestion.gpuName : 'Not reported by browser'}</li>
-            <li>• Note: Video memory (VRAM) cannot be read by a website. Check it in Task Manager (Ctrl+Shift+Esc → Performance → Memory and GPU).</li>
-          </ul>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-        {modes.map((m) => {
-          const active = m.mode === selectedMode;
+      {/* Three Mode Gates */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {modes.map((gate) => {
+          const isSelected = gate.id === selectedMode;
           return (
             <article
-              key={m.mode}
-              className={`rounded-lg bg-surface-container/90 border shadow-sm p-5 flex flex-col gap-3 transition-all ${borderFor(
-                m.accent,
-                active,
-              )}`}
+              key={gate.id}
+              className={`border-4 border-outline p-6 flex flex-col gap-3 transition-transform duration-state-change ${
+                isSelected
+                  ? 'bg-primary/25 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] -translate-y-1'
+                  : 'bg-surface shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]'
+              }`}
             >
-              <span className={`px-3 py-1 rounded-full font-label text-label-sm w-fit ${badgeFor(m.accent)}`}>
-                {m.badge}
-              </span>
-              <h2 className="font-title text-title-lg text-on-surface">{m.title}</h2>
-              <ul className="flex flex-col gap-2 text-body-md text-on-surface-muted">
-                {m.bullets.map((b) => (
-                  <li key={b}>• {b}</li>
-                ))}
-              </ul>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-title text-title-lg text-on-surface">{gate.title}</h3>
+                <span
+                  className={`px-2 py-0.5 border-2 border-outline font-hud text-[10px] ${
+                    isSelected ? 'bg-green-text text-white' : 'bg-surface-container-high text-on-surface'
+                  }`}
+                >
+                  {isSelected ? 'OPEN' : 'GATE'}
+                </span>
+              </div>
+              <p className="text-label-sm font-bold text-blue-text">{gate.ram}</p>
+              <p className="text-label-sm font-bold text-purple-text">{gate.gpu}</p>
+              <p className="text-body-md text-on-surface-muted">{gate.summary}</p>
             </article>
           );
         })}
       </div>
     </div>
   );
-};
+}
