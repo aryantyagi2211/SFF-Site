@@ -34,17 +34,13 @@ export default function LiveDemo() {
   }
 
   return (
-    <div className="bg-surface border-4 border-outline p-5 sm:p-6 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="w-9 h-9 bg-primary text-on-primary border-2 border-outline flex items-center justify-center">
-            <IconSvg name="videogame_asset" className="text-body-lg" />
-          </span>
-          <h2 className="font-title text-title-lg text-on-surface">Try a search</h2>
+    <div className="alu-plate p-6 lg:p-8 flex flex-col">
+      <div className="flex items-center justify-between gap-4 mb-5">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-wider">INTERACTIVE CONSOLE</p>
+          <h2 className="font-title text-[32px] leading-[38px] text-on-surface">Try a search</h2>
         </div>
-        <span className="px-2.5 py-1 bg-surface-container-high border-2 border-outline font-hud text-[10px] text-on-surface">
-          DEMO CONSOLE
-        </span>
+        <span className="hardware-led" aria-hidden="true"></span>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
@@ -57,28 +53,28 @@ export default function LiveDemo() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Type what you remember..."
-          className="flex-1 min-h-[44px] px-4 py-2.5 bg-white text-on-surface border-4 border-outline font-body text-body-md focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+          className="flex-1 min-h-[52px] px-4 py-3 bg-[#1F2124] text-[#F4F2ED] border border-[#111214] rounded-[8px] font-mono text-[15px] shadow-[inset_0_3px_8px_rgba(0,0,0,.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5A00]"
         />
         <button
           type="button"
           onClick={() => setQuery('')}
-          className="min-h-[44px] px-4 py-2 bg-white text-on-surface border-4 border-outline shadow-[4px_4px_0_#1B1F3B] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-transform duration-state-change font-label text-label-sm focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+          className="hardware-metal min-h-[44px] px-5 py-2 font-mono text-[12px]"
         >
           Clear
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="font-label text-label-sm text-on-surface-muted mr-1">Try asking:</span>
         {DEMO_CHIP_EXAMPLES.map((chip) => (
           <button
             key={chip}
             type="button"
             onClick={() => setQuery(chip)}
-            className={`min-h-[44px] px-3 py-1.5 border-2 border-outline font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary ${
+            className={`min-h-[36px] px-3 py-1.5 border border-[#A4A29A] rounded-full font-mono text-[11px] transition-transform ${
               query.toLowerCase() === chip.toLowerCase()
-                ? 'bg-primary text-on-primary shadow-[2px_2px_0_#1B1F3B]'
-                : 'bg-surface-container-low text-on-surface hover:bg-primary/30'
+                ? 'alu-recessed text-on-surface ring-1 ring-[#1A1D21]'
+                : 'hardware-metal text-on-surface'
             }`}
           >
             {chip}
@@ -87,7 +83,7 @@ export default function LiveDemo() {
       </div>
 
       {/* Simulated Dark App Popup */}
-      <div className="bg-app-surface border-4 border-outline p-4 shadow-[4px_4px_0_#1B1F3B]">
+      <div className="graphite-screen p-4 sm:p-5 mt-4">
         {response.status === 'empty' && (
           <p className="text-body-md text-app-muted py-4 text-center">
             Type a few words or pick an example above.
@@ -109,7 +105,7 @@ export default function LiveDemo() {
               return (
                 <article
                   key={item.file.id}
-                  className={`bg-app-card border-4 ${style.border} p-3.5 flex flex-col gap-2 transition-transform duration-state-change ${
+                  className={`bg-[#1C1F24] border border-[#2E333B] rounded-[8px] p-3.5 flex flex-col gap-2 ${
                     isAnim ? '-translate-y-1' : ''
                   }`}
                 >

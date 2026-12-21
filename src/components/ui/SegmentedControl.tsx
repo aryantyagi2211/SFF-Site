@@ -27,7 +27,7 @@ export default function SegmentedControl({
       id={groupId}
       role="tablist"
       aria-label={label}
-      className={`inline-flex flex-wrap border-4 border-outline bg-surface-container-high p-1 gap-1 shadow-[4px_4px_0_#1B1F3B] ${className}`}
+      className={`inline-flex flex-wrap alu-recessed rounded-lg p-1 gap-1 ${className}`}
     >
       {options.map((opt) => {
         const selected = opt.id === value;

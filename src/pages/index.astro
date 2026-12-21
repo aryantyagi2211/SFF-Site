@@ -4,8 +4,6 @@ import Icon from '../components/Icon.astro';
 import PixelPanel from '../components/ui/PixelPanel.astro';
 import PixelButton from '../components/ui/PixelButton.astro';
 import IconBlock from '../components/ui/IconBlock.astro';
-import AppShot from '../components/ui/AppShot.astro';
-import TodoBadge from '../components/ui/TodoBadge.astro';
 import LiveDemo from '../components/islands/LiveDemo';
 import content from '../content/home.json';
 import testResults from '../data/test-results.json';
@@ -13,203 +11,243 @@ import { siteConfig } from '../site.config';
 ---
 
 <BaseLayout title={content.seo.title} description={content.seo.description} levelId="home">
-  <!-- Hero Section -->
-  <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-    <PixelPanel shadow="lg" class="lg:col-span-6 p-6 sm:p-8 flex flex-col gap-5">
-      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-        {content.hero.heading}
-      </h1>
-      <p class="text-body-lg text-on-surface-muted text-pretty">
-        {content.hero.body}
-      </p>
-      <div class="flex flex-wrap gap-4 pt-1">
-        <PixelButton href="/download" variant="primary" icon="download">
-          {content.hero.primaryCta}
-        </PixelButton>
-        <PixelButton href="/how-it-works" variant="secondary">
-          {content.hero.secondaryCta}
-        </PixelButton>
-      </div>
-    </PixelPanel>
-
-    <!-- Hero Pixel Stage: Floating PDF/Picture/Notes Blocks + Giant Pixel Magnifier + Dark Pixel App Mockup -->
-    <div class="lg:col-span-6 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-blue text-on-secondary border-4 border-outline shadow-[2px_2px_0_#1B1F3B] hover:-translate-y-1 transition-transform duration-state-change">
-          <Icon name="picture_as_pdf" class="text-body-md" />
-          <span class="font-hud text-hud-sm">pricing.pdf</span>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-purple text-on-tertiary border-4 border-outline shadow-[2px_2px_0_#1B1F3B] hover:-translate-y-1 transition-transform duration-state-change">
-          <Icon name="image" class="text-body-md" />
-          <span class="font-hud text-hud-sm">bill.jpg</span>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-accent-green text-on-primary border-4 border-outline shadow-[2px_2px_0_#1B1F3B] hover:-translate-y-1 transition-transform duration-state-change">
-          <Icon name="description" class="text-body-md" />
-          <span class="font-hud text-hud-sm">49% match</span>
-        </div>
-        <div class="w-12 h-12 bg-primary text-on-primary border-4 border-outline shadow-[4px_4px_0_#1B1F3B] flex items-center justify-center" aria-hidden="true">
-          <Icon name="search" class="text-headline-md" />
+  <section class="pb-8 mb-0 border-b border-[#A8A69E]">
+    <div class="flex flex-col lg:flex-row items-start justify-between gap-8 mb-7">
+      <div class="max-w-3xl">
+        <h1 class="font-display text-[32px] lg:text-[48px] leading-[36px] lg:leading-[52px] font-bold tracking-[-1.2px] text-[#1A1D21] mb-4">
+          Find any file by
+          <span class="inline-block ml-1 px-2.5 py-1 rounded-md bg-[#1F2124] text-[#FF5A00] border-b-2 border-[#FF5A00]">what is inside it.</span>
+        </h1>
+        <p class="text-[17px] leading-[26px] text-[#1A1D21] mb-6 max-w-2xl">
+          {content.hero.body}
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <PixelButton href="/how-it-works" variant="secondary">
+            {content.hero.secondaryCta}
+            <span aria-hidden="true">↓</span>
+          </PixelButton>
+          <div class="inline-flex items-center gap-2 text-[13px] font-medium">
+            <span class="hardware-led"></span>
+            <span class="font-mono text-[11px]">Windows 10/11 (64-bit) • Fully Local</span>
+          </div>
         </div>
       </div>
 
-      <AppShot id="three-cards" alt="Smart File Finder search results preview" />
+      <div class="flex items-center gap-5 shrink-0 self-end lg:self-start alu-recessed rounded-lg p-4 hardware-hide-mobile">
+        <div class="speaker-grille-dots w-24 h-20 rounded-md" aria-hidden="true"></div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="rotary-dial" aria-hidden="true"></div>
+          <div class="flex items-center gap-4 text-[11px] font-mono">
+            <span class="inline-flex items-center gap-1.5"><span class="hardware-led"></span> Ready</span>
+            <span class="inline-flex items-center gap-1.5"><span class="hardware-led amber"></span> Indexing...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-xl p-4 mb-6 border border-[#96948C] bg-[linear-gradient(180deg,#D9D7D1,#BEBCB4_50%,#CBC9C1)] shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_8px_18px_-6px_rgba(28,30,33,.22)]">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <span class="font-mono text-[11px] font-bold tracking-wider">INPUT ▸</span>
+        <span class="font-mono text-[11px] hidden sm:inline">CTRL + SHIFT + SPACE</span>
+      </div>
+      <div class="flex flex-col md:flex-row items-stretch gap-3">
+        <div class="graphite-screen flex-1 px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 font-mono text-[15px] text-[#F4F2ED]">
+            <span class="text-[#FF5A00] font-bold">&gt;</span>
+            <span>speech to text page</span>
+            <span class="w-2 h-5 bg-[#FF5A00] animate-pulse" aria-hidden="true"></span>
+          </div>
+          <span class="font-mono text-[11px] text-[#A1A6AE] hidden sm:inline">LOCAL INDEX // 14MS</span>
+        </div>
+        <a href="/download" class="hardware-orange px-6 py-3.5 text-[15px] font-bold shrink-0">
+          Download for Windows →
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-stretch gap-5">
+      <div class="hidden lg:flex flex-col items-center justify-between alu-plate px-3 py-4 w-20 shrink-0 hardware-hide-mobile">
+        <div class="speaker-grille-dots w-10 h-10" aria-hidden="true"></div>
+        <div class="h-24 w-3 rounded-full bg-[#1F2124] border border-[#111214] shadow-[inset_0_2px_4px_rgba(0,0,0,.7)] relative">
+          <span class="absolute w-6 h-5 left-1/2 -translate-x-1/2 top-7 rounded-[4px] bg-[#FF5A00] border border-[#9E3400]"></span>
+        </div>
+        <span class="font-mono text-[11px]">GAIN</span>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="alu-plate p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="hardware-led"></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#1F2124] text-[#22E544] font-mono text-[11px]">75% Match</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full alu-recessed font-mono text-[11px]">Best Result</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="viewfinder-wrap">
+              <div class="viewfinder-tile"><Icon name="image" class="text-title-lg" /></div>
+            </div>
+            <div>
+              <h3 class="font-mono text-[14px] font-bold mb-1.5">Screenshot (486).png</h3>
+              <ul class="space-y-1 text-[13px]">
+                <li>✓ Speech to text settings page.</li>
+                <li>✓ Located in Pictures</li>
+                <li>✓ Instant Open / Show in Folder</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="alu-plate p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="hardware-led amber"></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#1F2124] text-[#FFB020] font-mono text-[11px]">49% Match</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full alu-recessed font-mono text-[11px]">Also Found</span>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="viewfinder-wrap">
+              <div class="viewfinder-tile"><Icon name="description" class="text-title-lg" /></div>
+            </div>
+            <div>
+              <h3 class="font-mono text-[14px] font-bold mb-1.5">pricing_plan.pdf &amp; rag_notes.md</h3>
+              <ul class="space-y-1 text-[13px]">
+                <li>• Monthly plan prices and tiers</li>
+                <li>• Notes on corrective retrieval</li>
+                <li>• Shows up to 3 choices when unsure</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Trust Row (4 badges) -->
-  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-    {content.trustBadges.map((badge, i) => {
-      const tone = i === 0 ? 'green' : i === 1 ? 'blue' : 'purple';
-      return (
-        <PixelPanel class="p-4 flex items-center gap-3">
-          <IconBlock name={badge.icon} tone={tone} size="sm" />
-          <span class="font-label text-label-sm text-on-surface">{badge.label}</span>
-        </PixelPanel>
-      );
-    })}
-  </section>
-
-  <!-- Interactive Live Demo Console -->
-  <section class="mb-12">
+  <section class="py-8 border-b border-[#A8A69E]" aria-labelledby="demo-heading">
     <LiveDemo client:visible />
   </section>
 
-  <!-- Watch it in 60 seconds + Stat Row -->
-  <PixelPanel shadow="lg" class="p-6 lg:p-8 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-    <div class="lg:col-span-5 flex flex-col gap-4">
-      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-        {content.watchSection.heading}
-      </h2>
-      <p class="text-body-lg text-on-surface-muted">{content.watchSection.body}</p>
-      <div class="bg-surface-container-high border-4 border-outline p-4 shadow-[4px_4px_0_#1B1F3B]">
-        <p class="font-title text-title-md text-on-surface">
-          In our own test the right file came first in {testResults.homeStatNumerator} of {testResults.homeStatDenominator} searches.
-        </p>
-        <p class="text-label-sm text-on-surface-muted mt-1">
-          {content.watchSection.statNote}{' '}
-          <a href="/test-results" class="text-blue-text underline font-bold">{content.watchSection.statLinkText}</a>
-        </p>
+  <section class="py-8 border-b border-[#A8A69E]">
+    <PixelPanel shadow="lg" class="p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5">
+        <h2 class="text-[32px] leading-[38px] font-bold mb-3">{content.watchSection.heading}</h2>
+        <p class="text-[15px] leading-[22px] mb-5">{content.watchSection.body}</p>
+        <div class="alu-recessed p-4 rounded-lg">
+          <p class="text-[15px] font-bold">
+            In our own test the right file came first in {testResults.homeStatNumerator} of {testResults.homeStatDenominator} searches.
+          </p>
+          <p class="text-[12px] mt-1">
+            {content.watchSection.statNote}{' '}
+            <a href="/test-results" class="font-bold underline">{content.watchSection.statLinkText}</a>
+          </p>
+        </div>
       </div>
-    </div>
-    <div class="lg:col-span-7">
-      <div class="aspect-video bg-app-surface border-4 border-outline shadow-[6px_6px_0_#1B1F3B] flex flex-col items-center justify-center gap-3 p-6 text-center">
-        <span class="w-16 h-16 bg-primary text-on-primary border-4 border-outline flex items-center justify-center">
-          <Icon name="play_arrow" class="text-headline-lg" />
-        </span>
-        <span class="font-mono text-mono-sm text-app-on-surface inline-flex items-center gap-2 flex-wrap justify-center">
-          <span>{siteConfig.DEMO_VIDEO}</span>
-          <TodoBadge value={siteConfig.DEMO_VIDEO} label="DEMO_VIDEO" />
-        </span>
-        <span class="text-label-sm text-app-muted">{content.watchSection.videoCaption}</span>
+      <div class="lg:col-span-7">
+        <div class="rounded-xl p-3 border border-[#96948C] bg-[linear-gradient(180deg,#D9D7D1,#BEBCB4_50%,#CBC9C1)]">
+          <div class="graphite-screen aspect-video flex flex-col items-center justify-center gap-3 p-6 text-center">
+            <button type="button" aria-label="Play demo video" class="hardware-orange w-16 h-16 rounded-lg flex items-center justify-center">
+              <Icon name="play_arrow" class="text-headline-lg" />
+            </button>
+            <span class="font-mono text-[12px] text-[#F4F2ED]">{siteConfig.DEMO_VIDEO}</span>
+            <span class="text-[12px] text-[#A1A6AE]">{content.watchSection.videoCaption}</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </PixelPanel>
+    </PixelPanel>
+  </section>
 
-  <!-- Sound familiar? -->
-  <section class="mb-12">
-    <div class="inline-block bg-surface border-4 border-outline px-4 py-2 shadow-[4px_4px_0_#1B1F3B] mb-6">
-      <h2 class="font-headline text-headline-md text-on-surface">{content.soundFamiliar.heading}</h2>
+  <section class="py-8 border-b border-[#A8A69E]">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-[32px] leading-[38px] font-bold">{content.soundFamiliar.heading}</h2>
+      <span class="font-mono text-[11px]">DIAGNOSTICS // 01–03</span>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       {content.soundFamiliar.cards.map((card) => (
-        <PixelPanel as="article" class="h-full p-5 hover:-translate-y-1 transition-transform duration-state-change flex items-start gap-4">
-          <IconBlock name={card.icon} tone={card.accent as 'blue' | 'purple' | 'green'} />
-          <h3 class="font-title text-title-md text-on-surface">{card.title}</h3>
+        <PixelPanel as="article" class="p-6 min-h-[150px] flex flex-col gap-5">
+          <IconBlock name={card.icon} tone="neutral" />
+          <h3 class="text-[18px] leading-[24px] font-bold">{card.title}</h3>
         </PixelPanel>
       ))}
     </div>
   </section>
 
-  <!-- How it works in 3 steps -->
-  <section class="mb-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div class="inline-block bg-surface border-4 border-outline px-4 py-2 shadow-[4px_4px_0_#1B1F3B]">
-        <h2 class="font-headline text-headline-md text-on-surface">{content.howItWorks.heading}</h2>
-      </div>
+  <section class="py-8 border-b border-[#A8A69E]">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <h2 class="text-[32px] leading-[38px] font-bold">{content.howItWorks.heading}</h2>
       <PixelButton href="/how-it-works" variant="secondary">{content.howItWorks.linkText}</PixelButton>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-      {content.howItWorks.steps.map((step) => (
-        <PixelPanel as="article" class="h-full p-5 hover:-translate-y-1 transition-transform duration-state-change flex items-start gap-4">
-          <IconBlock name={step.icon} tone={step.accent as 'blue' | 'purple' | 'green'} />
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-on-surface mb-1">{step.title}</h3>
-            <p class="text-body-md text-on-surface-muted text-pretty">{step.body}</p>
-          </div>
-        </PixelPanel>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-4">
+      {content.howItWorks.steps.map((step, idx) => (
+        <>
+          {idx > 0 && <div class="hidden lg:flex items-center font-mono text-sm" aria-hidden="true">──▸</div>}
+          <PixelPanel as="article" class="p-5 flex flex-col gap-2">
+            <span class="alu-recessed rounded-md px-2 py-0.5 font-mono text-[12px] self-start">0{idx + 1}</span>
+            <h3 class="text-[18px] font-bold">{step.title}</h3>
+            <p class="text-[15px]">{step.body}</p>
+          </PixelPanel>
+        </>
       ))}
     </div>
   </section>
 
-  <!-- What you can do -->
-  <section class="mb-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div class="inline-block bg-surface border-4 border-outline px-4 py-2 shadow-[4px_4px_0_#1B1F3B]">
-        <h2 class="font-headline text-headline-md text-on-surface">{content.whatYouCanDo.heading}</h2>
-      </div>
+  <section class="py-8 border-b border-[#A8A69E]">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+      <h2 class="text-[32px] leading-[38px] font-bold">{content.whatYouCanDo.heading}</h2>
       <PixelButton href="/features" variant="secondary">{content.whatYouCanDo.linkText}</PixelButton>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {content.whatYouCanDo.cards.map((card) => (
-        <PixelPanel as="article" class="h-full p-5 hover:-translate-y-1 transition-transform duration-state-change flex items-start gap-4">
-          <IconBlock name={card.icon} tone={card.accent as 'blue' | 'purple' | 'green'} />
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-on-surface mb-1">{card.title}</h3>
-            <p class="text-body-md text-on-surface-muted text-pretty">{card.body}</p>
+        <PixelPanel as="article" class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="hardware-led"></span>
+            <span class="hardware-led off" aria-hidden="true"></span>
           </div>
+          <IconBlock name={card.icon} tone="neutral" class="mb-4" />
+          <h3 class="text-[18px] leading-[24px] font-bold mb-1.5">{card.title}</h3>
+          <p class="text-[15px] leading-[22px]">{card.body}</p>
         </PixelPanel>
       ))}
     </div>
   </section>
 
-  <!-- Who is it for & Will it work on my PC -->
-  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-    <PixelPanel shadow="lg" class="p-6 flex flex-col justify-between gap-4">
-      <div>
-        <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.whoIsItFor.heading}</h2>
-        <p class="text-body-md text-on-surface-muted mb-4">{content.whoIsItFor.body}</p>
-        <div class="flex flex-wrap gap-2">
+  <section class="py-8 border-b border-[#A8A69E]">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <PixelPanel shadow="lg" class="p-6 lg:p-8">
+        <h2 class="text-[32px] leading-[38px] font-bold mb-2">{content.whoIsItFor.heading}</h2>
+        <p class="text-[15px] mb-5">{content.whoIsItFor.body}</p>
+        <div class="flex flex-wrap gap-2.5 mb-6">
           {content.whoIsItFor.pills.map((pill) => (
-            <span class="px-3 py-1 bg-surface-container-low border-2 border-outline font-label text-label-sm text-on-surface">
-              {pill}
-            </span>
+            <span class="alu-recessed rounded-full px-3.5 py-1.5 font-mono text-[11px]">{pill}</span>
           ))}
         </div>
-      </div>
-      <div>
-        <a href="/who-its-for" class="font-label text-label-lg text-blue-text underline">
-          {content.whoIsItFor.linkText}
-        </a>
-      </div>
-    </PixelPanel>
+        <a href="/who-its-for" class="font-mono text-[12px] font-bold underline">{content.whoIsItFor.linkText}</a>
+      </PixelPanel>
 
-    <PixelPanel shadow="lg" class="p-6 flex flex-col justify-between gap-4">
-      <div>
-        <h2 class="font-headline text-headline-md text-on-surface mb-2">{content.willItWork.heading}</h2>
-        <p class="text-body-md text-on-surface-muted mb-4">{content.willItWork.body}</p>
-        <div class="grid grid-cols-3 gap-2">
-          {content.willItWork.modes.map((m) => (
-            <div class="bg-surface-container-low border-2 border-outline p-3 text-center">
-              <p class="font-title text-title-md text-on-surface">{m.name}</p>
-              <p class="text-label-sm text-on-surface-muted mt-1">{m.note}</p>
-            </div>
+      <PixelPanel shadow="lg" class="p-6 lg:p-8">
+        <h2 class="text-[32px] leading-[38px] font-bold mb-2">{content.willItWork.heading}</h2>
+        <p class="text-[15px] mb-5">{content.willItWork.body}</p>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          {content.willItWork.modes.map((m, idx) => (
+            <button type="button" class:list={['alu-recessed rounded-lg p-3.5 text-left', idx === 1 && 'ring-1 ring-[#1A1D21]']}>
+              <span class:list={['hardware-led float-right', idx !== 1 && 'opacity-30']} aria-hidden="true"></span>
+              <span class="block font-bold">{m.name}</span>
+              <span class="font-mono text-[10px]">{m.note}</span>
+            </button>
           ))}
         </div>
-      </div>
-      <div>
-        <a href="/devices" class="font-label text-label-lg text-blue-text underline">
-          {content.willItWork.linkText}
-        </a>
-      </div>
-    </PixelPanel>
+        <a href="/devices" class="font-mono text-[12px] font-bold underline">{content.willItWork.linkText}</a>
+      </PixelPanel>
+    </div>
   </section>
 
-  <!-- Final CTA -->
-  <PixelPanel shadow="lg" class="p-8 text-center flex flex-col items-center gap-4">
-    <h2 class="font-headline text-headline-lg text-on-surface">{content.finalCta.heading}</h2>
-    <p class="text-body-lg text-on-surface-muted">{content.finalCta.body}</p>
-    <PixelButton href="/download" variant="primary" icon="download">
-      {content.finalCta.buttonText}
-    </PixelButton>
-  </PixelPanel>
+  <section class="pt-8">
+    <div class="graphite-screen p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h2 class="!text-[#F4F2ED] text-[32px] leading-[38px] font-bold mb-2">{content.finalCta.heading}</h2>
+        <p class="text-[15px] text-[#A1A6AE]">{content.finalCta.body}</p>
+      </div>
+      <PixelButton href="/download" variant="primary" icon="download">{content.finalCta.buttonText} →</PixelButton>
+    </div>
+  </section>
 </BaseLayout>

@@ -51,7 +51,7 @@ export default function PcCheckerIsland({ modes, vramNote }: Props) {
   return (
     <div className="flex flex-col gap-6">
       {/* Check my PC + Three Mode Levers */}
-      <div className="bg-surface border-4 border-outline p-6 shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] flex flex-col gap-5">
+      <div className="alu-plate p-6 flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-headline text-headline-md text-on-surface">Check your PC mode</h2>
@@ -62,7 +62,7 @@ export default function PcCheckerIsland({ modes, vramNote }: Props) {
           <button
             type="button"
             onClick={handleCheckPc}
-            className="min-h-[44px] px-6 py-3 bg-primary text-on-primary border-4 border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.75),4px_4px_0_#1B1F3B] hover:-translate-y-1 active:translate-y-1 active:shadow-none transition-transform duration-state-change font-label text-label-lg inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+            className="hardware-orange min-h-[44px] px-6 py-3 font-label text-label-lg inline-flex items-center gap-2"
           >
             <IconSvg name="computer" className="text-title-md" />
             <span>Check my PC</span>
@@ -105,10 +105,10 @@ export default function PcCheckerIsland({ modes, vramNote }: Props) {
           return (
             <article
               key={gate.id}
-              className={`border-4 border-outline p-6 flex flex-col gap-3 transition-transform duration-state-change ${
+              className={`alu-plate p-6 flex flex-col gap-3 transition-transform duration-state-change ${
                 isSelected
-                  ? 'bg-[#FFF0B8] shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B] -translate-y-1'
-                  : 'bg-surface shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]'
+                  ? 'ring-1 ring-[#1A1D21] -translate-y-1'
+                  : ''
               }`}
             >
               <div className="flex items-center justify-between gap-2">

@@ -27,15 +27,15 @@ const bgMap = {
 };
 
 const shadowMap = {
-  sm: 'shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]',
-  lg: 'shadow-[inset_2px_2px_0_#FFFFFF,6px_6px_0_#1B1F3B]',
+  sm: '',
+  lg: '',
   none: '',
 };
 ---
 
 <Tag
   class:list={[
-    'border-4 border-outline',
+    'border border-[#AEACA4]',
     bgMap[variant],
     variant === 'dark' ? 'shadow-[inset_2px_2px_0_rgba(255,255,255,0.12),6px_6px_0_#1B1F3B]' : shadowMap[shadow],
     notched && 'pixel-notch',

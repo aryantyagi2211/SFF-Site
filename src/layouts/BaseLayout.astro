@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import LevelBackdrop from '../components/LevelBackdrop.astro';
 import HudBar from '../components/HudBar.astro';
 import GroundFooter from '../components/GroundFooter.astro';
 import { LEVELS } from '../levels';
@@ -73,7 +72,7 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#5DB8FF" />
+    <meta name="theme-color" content="#D5D3CD" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -93,7 +92,7 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
   </head>
   <body
     class="text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary"
-    style={`background-color: ${level.skyBands[0]};`}
+    style={`background-color: #D5D3CD;`}
   >
     <a
       href="#main-content"
@@ -102,12 +101,10 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
       Skip to main content
     </a>
 
-    <LevelBackdrop level={level} />
-
-    <div class="relative z-10 min-h-screen flex flex-col overflow-x-hidden pb-20 lg:pb-0">
+    <div class="relative z-10 min-h-screen flex flex-col overflow-x-hidden pb-16 lg:pb-0">
       <HudBar worldLabel={level.worldLabel} currentPath={currentPath} />
 
-      <main id="main-content" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 level-enter">
+      <main id="main-content" class="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 level-enter">
         <slot />
       </main>
 

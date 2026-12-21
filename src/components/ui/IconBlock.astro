@@ -11,23 +11,23 @@ interface Props {
 const { name, tone = 'blue', size = 'md', class: className = '' } = Astro.props;
 
 const toneMap = {
-  blue: 'bg-blue-tint text-blue-text',
-  purple: 'bg-purple-tint text-purple-text',
-  green: 'bg-green-tint text-green-text',
-  primary: 'bg-primary text-on-primary',
-  neutral: 'bg-surface-container-high text-on-surface',
+  blue: 'viewfinder-tile',
+  purple: 'viewfinder-tile',
+  green: 'viewfinder-tile',
+  primary: 'viewfinder-tile',
+  neutral: 'viewfinder-tile',
 };
 
 const sizeMap = {
-  sm: 'w-8 h-8 border-2 text-body-md',
-  md: 'w-12 h-12 border-4 text-title-lg',
-  lg: 'w-14 h-14 border-4 text-headline-md',
+  sm: 'w-8 h-8 text-body-md',
+  md: 'w-[38px] h-[38px] text-title-lg',
+  lg: 'w-[44px] h-[44px] text-headline-md',
 };
 ---
 
 <span
   class:list={[
-    'border-outline shadow-[inset_2px_2px_0_rgba(255,255,255,0.55)] flex items-center justify-center shrink-0',
+    'border border-[#1E2022] shadow-[inset_0_1px_2px_rgba(0,0,0,.55),0_1px_0_rgba(255,255,255,.7)] flex items-center justify-center shrink-0',
     toneMap[tone],
     sizeMap[size],
     className,

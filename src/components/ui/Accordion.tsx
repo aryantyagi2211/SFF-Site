@@ -28,7 +28,7 @@ export default function Accordion({ items, defaultOpenId }: Props) {
           <div
             key={item.id}
             id={item.id}
-            className="bg-surface border-4 border-outline shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]"
+            className="alu-plate"
           >
             <button
               type="button"
@@ -40,8 +40,8 @@ export default function Accordion({ items, defaultOpenId }: Props) {
               <span className="flex items-center gap-3 min-w-0">
                 <span
                   aria-hidden="true"
-                  className={`w-9 h-9 border-2 border-outline flex items-center justify-center shrink-0 ${
-                    isOpen ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface'
+                  className={`w-9 h-9 border border-[#1E2022] rounded-[7px] flex items-center justify-center shrink-0 ${
+                    isOpen ? 'bg-[#1F2124] text-[#22E544]' : 'bg-[#333538] text-[#F4F2ED]'
                   }`}
                 >
                   <IconSvg name="inventory_2" className="text-body-md" />
@@ -60,7 +60,7 @@ export default function Accordion({ items, defaultOpenId }: Props) {
             {isOpen && (
               <div
                 id={`${item.id}-panel`}
-                className="px-5 pb-5 pt-3 border-t-4 border-outline-subtle bg-surface-container-low"
+                className="mx-5 mb-5 mt-1 px-4 py-4 rounded-[8px] border border-[#A4A29A] bg-[linear-gradient(180deg,#C3C1BA,#CFCDC6)] shadow-[inset_0_2px_4px_rgba(0,0,0,.16)]"
               >
                 <p className="text-body-md text-on-surface-muted leading-relaxed">{item.answer}</p>
               </div>

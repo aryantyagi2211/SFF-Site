@@ -21,9 +21,9 @@ export default function FaqIsland({ items }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="bg-surface border-4 border-outline p-5 shadow-[inset_2px_2px_0_#FFFFFF,4px_4px_0_#1B1F3B]">
-        <label htmlFor="faq-search" className="block font-title text-title-md text-on-surface mb-2">
-          Search the chests
+      <div className="alu-plate p-5 sm:p-6">
+        <label htmlFor="faq-search" className="block font-mono text-[11px] uppercase tracking-wider text-on-surface mb-3">
+          SEARCH ▸ Help index
         </label>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
@@ -32,13 +32,13 @@ export default function FaqIsland({ items }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a question or word (offline, voice, GPU, uninstall...)"
-            className="flex-1 min-h-[44px] px-4 py-2.5 bg-white text-on-surface border-4 border-outline font-body text-body-md focus-visible:outline focus-visible:outline-4 focus-visible:outline-secondary"
+            className="flex-1 min-h-[52px] px-4 py-3 bg-[#1F2124] text-[#F4F2ED] border border-[#111214] rounded-[8px] font-mono text-[15px] shadow-[inset_0_3px_8px_rgba(0,0,0,.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF5A00]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="min-h-[44px] px-4 py-2 bg-white text-on-surface border-4 border-outline shadow-[4px_4px_0_#1B1F3B] font-label text-label-sm"
+              className="hardware-metal min-h-[44px] px-4 py-2 font-mono text-[12px]"
             >
               Clear
             </button>
