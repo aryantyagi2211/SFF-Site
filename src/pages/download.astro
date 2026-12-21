@@ -7,7 +7,6 @@ import TodoBadge from '../components/ui/TodoBadge.astro';
 import CopyButton from '../components/ui/CopyButton';
 import content from '../content/download.json';
 import { getReleaseInfo, formatPowerShellVerifyCommand } from '../lib/release';
-import { siteConfig } from '../site.config';
 
 const release = getReleaseInfo();
 const verifyCmd = formatPowerShellVerifyCommand(release.installerFileName);
@@ -37,10 +36,6 @@ const verifyCmd = formatPowerShellVerifyCommand(release.installerFileName);
     <PixelButton href="/download-started" variant="primary" icon="download" class="px-8 py-4 text-title-md">
       {content.buttonText}
     </PixelButton>
-    <p class="text-label-sm text-on-surface-muted inline-flex items-center gap-2">
-      <span>{siteConfig.PRICE_NOTE}</span>
-      <TodoBadge value={siteConfig.PRICE_NOTE} label="PRICE_NOTE" />
-    </p>
   </PixelPanel>
 
   <!-- Verify your download box -->

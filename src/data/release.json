@@ -1,8 +1,8 @@
 {
-  "version": "[VERSION]",
+  "version": "v1",
   "releaseDate": "2026-12-04",
-  "installerSize": "[INSTALLER_SIZE]",
-  "installerFileName": "SmartFileFinder-Setup.exe",
+  "installerSize": "2.1 GB",
+  "installerFileName": "SmartFileFinderSetup.exe",
   "sha256": "[SHA256]",
-  "downloadUrl": "[DOWNLOAD_URL]"
+  "downloadUrl": "https://1drv.ms/u/c/82210708cef0c737/IQCJo01qhHmBT7RzvbFXKwrtAS6IX5R7R1CWH7F9_TcLXk0?e=Dcf2QS&download=1"
 }

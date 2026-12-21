@@ -5,29 +5,51 @@ dist/
 
 # dependencies
 node_modules/
+.vercel/
+.turbo/
 
 # logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
+
+# local caches and coverage
+.eslintcache
+*.tsbuildinfo
+coverage/
+.nyc_output/
 
 
 # environment variables
 .env
 .env.*
 !.env.example
-.env.production
 
 # large binaries / installers
 *.exe
 *.msi
 *.zip
 
+# private keys and local certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+
 # test artifacts
 playwright-report/
 test-results/
 docs/backdrop-check/
+
+# local visual-review captures
+docs/desktop-*.png
+docs/mobile-*.png
+docs/tablet-*.png
+docs/fullwide-*.png
 
 # macOS-specific files
 .DS_Store

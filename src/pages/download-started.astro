@@ -46,6 +46,7 @@ const canAutoDownload = !isPlaceholder(downloadHref) && /^https?:\/\//i.test(dow
         <span class="inline-flex items-center gap-2">
           <a
             href={canAutoDownload ? downloadHref : '/download'}
+            data-auto-download={canAutoDownload ? 'true' : undefined}
             class="font-label text-label-lg text-blue-text underline"
           >
             {content.retryText}
@@ -60,15 +61,23 @@ const canAutoDownload = !isPlaceholder(downloadHref) && /^https?:\/\//i.test(dow
   </div>
 
   {canAutoDownload && (
-    <script is:inline define:vars={{ downloadHref }}>
-      window.addEventListener('DOMContentLoaded', function () {
-        const a = document.createElement('a');
-        a.href = downloadHref;
-        a.download = '';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      });
+    <script>
+      function startInstallerDownload() {
+        const source = document.querySelector<HTMLAnchorElement>('[data-auto-download]');
+        if (!source || source.dataset.downloadStarted === 'true') return;
+
+        source.dataset.downloadStarted = 'true';
+        const download = document.createElement('a');
+        download.href = source.href;
+        download.download = '';
+        download.rel = 'noopener';
+        document.body.appendChild(download);
+        download.click();
+        download.remove();
+      }
+
+      document.addEventListener('astro:page-load', startInstallerDownload);
+      startInstallerDownload();
     </script>
   )}
 </BaseLayout>

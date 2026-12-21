@@ -90,13 +90,13 @@ describe('release reader', () => {
     const info = getReleaseInfo();
     expect(info.version).toBeTruthy();
     expect(info.releaseDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(info.installerFileName).toBe('SmartFileFinder-Setup.exe');
+    expect(info.installerFileName).toBe('SmartFileFinderSetup.exe');
   });
 
   it('formats PowerShell Get-FileHash command', () => {
-    const cmd = formatPowerShellVerifyCommand('SmartFileFinder-Setup.exe');
+    const cmd = formatPowerShellVerifyCommand('SmartFileFinderSetup.exe');
     expect(cmd).toContain('Get-FileHash');
-    expect(cmd).toContain('SmartFileFinder-Setup.exe');
+    expect(cmd).toContain('SmartFileFinderSetup.exe');
     expect(cmd).toContain('SHA256');
   });
 });
