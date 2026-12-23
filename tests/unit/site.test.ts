@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { demoSearch } from '../../src/lib/demoSearch';
+import { DEMO_AUTOMATION_STEPS, demoSearch } from '../../src/lib/demoSearch';
 import { suggestPcMode } from '../../src/lib/pcChecker';
 import { filterFaq } from '../../src/lib/faqFilter';
 import { getReleaseInfo, formatPowerShellVerifyCommand } from '../../src/lib/release';
 import faqContent from '../../src/content/faq.json';
 
 describe('demoSearch', () => {
+  it('uses demo queries that show one, two, then three results', () => {
+    const resultCounts = DEMO_AUTOMATION_STEPS.map((query) => demoSearch(query).results.length);
+    expect(resultCounts).toEqual([1, 2, 3]);
+  });
+
   it('returns empty status for blank query', () => {
     const res = demoSearch('   ');
     expect(res.status).toBe('empty');

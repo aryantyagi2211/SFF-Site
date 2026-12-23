@@ -28,6 +28,12 @@ export const DEMO_CHIP_EXAMPLES = [
   'python error screenshot',
 ] as const;
 
+export const DEMO_AUTOMATION_STEPS = [
+  'speech to text page',
+  'files about pricing and retrieval',
+  'pdf',
+] as const;
+
 export const DEMO_FILES: DemoFile[] = [
   {
     id: 'screenshot-482',

@@ -33,15 +33,56 @@ import { siteConfig } from '../site.config';
         </div>
       </div>
 
-      <div class="flex items-center gap-5 shrink-0 self-end lg:self-start alu-recessed rounded-lg p-4 hardware-hide-mobile">
-        <div class="speaker-grille-dots w-24 h-20 rounded-md" aria-hidden="true"></div>
-        <div class="flex flex-col items-center gap-3">
-          <div class="rotary-dial" aria-hidden="true"></div>
-          <div class="flex items-center gap-4 text-[11px] font-mono">
-            <span class="inline-flex items-center gap-1.5"><span class="hardware-led"></span> Ready</span>
-            <span class="inline-flex items-center gap-1.5"><span class="hardware-led amber"></span> Indexing...</span>
-          </div>
+      <div id="hero-cd-player" class="cd-player is-powered shrink-0 self-end lg:self-start hardware-hide-mobile" role="region" aria-label="CD player">
+        <div class="cd-player-brand">COMPACT DISC PLAYER</div>
+        <div class="cd-player-screw screw-top-left" aria-hidden="true"></div>
+        <div class="cd-player-screw screw-top-right" aria-hidden="true"></div>
+        <div class="cd-player-screw screw-bottom-left" aria-hidden="true"></div>
+        <div class="cd-player-screw screw-bottom-right" aria-hidden="true"></div>
+
+        <div class="cd-disc" aria-hidden="true">
+          <div class="cd-disc-center"><span></span></div>
         </div>
+        <svg class="cd-tonearm" viewBox="0 0 170 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="cdMetal" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#FAF9F4" />
+              <stop offset=".48" stop-color="#AAA8A0" />
+              <stop offset="1" stop-color="#ECEAE4" />
+            </linearGradient>
+            <linearGradient id="cdArmMetal" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#F8F7F1" />
+              <stop offset=".5" stop-color="#77766F" />
+              <stop offset="1" stop-color="#D4D2CA" />
+            </linearGradient>
+          </defs>
+          <g class="cd-tonearm-moving">
+            <circle class="cd-tonearm-base" cx="139" cy="27" r="25" />
+            <circle class="cd-tonearm-base-inner" cx="139" cy="27" r="14" />
+            <path class="cd-tonearm-shaft-shadow" d="M139 27 C133 61 123 104 104 126 L63 154" />
+            <path class="cd-tonearm-shaft" d="M139 27 C133 61 123 104 104 126 L63 154" />
+            <rect class="cd-tonearm-head" x="48" y="146" width="27" height="18" rx="3" transform="rotate(-34 61.5 155)" />
+            <path class="cd-tonearm-needle" d="M53 163 L49 171" />
+          </g>
+        </svg>
+
+        <div class="cd-display" aria-live="polite">
+          <span class="cd-display-caption">TRACK</span>
+          <strong id="cd-track-number">01</strong>
+          <span class="cd-display-caption">TIME</span>
+          <strong id="cd-time">00:00</strong>
+        </div>
+        <div class="cd-transport">
+          <button type="button" class="cd-transport-button" id="cd-play" aria-label="Play">▶</button>
+          <button type="button" class="cd-transport-button" id="cd-stop" aria-label="Stop">■</button>
+        </div>
+        <div class="cd-power-area">
+          <button type="button" id="cd-power" class="cd-power-button" aria-label="Turn player off" aria-pressed="true">
+            <span class="cd-power-icon" aria-hidden="true">⏻</span>
+          </button>
+          <span>POWER</span>
+        </div>
+        <span class="cd-player-track-name">HERO TUNE <span id="hero-radio-status">READY</span></span>
       </div>
     </div>
 
@@ -54,7 +95,7 @@ import { siteConfig } from '../site.config';
         <div class="graphite-screen flex-1 px-5 py-3.5 flex items-center justify-between">
           <div class="flex items-center gap-2.5 font-mono text-[15px] text-[#F4F2ED]">
             <span class="text-[#FF5A00] font-bold">&gt;</span>
-            <span>speech to text page</span>
+            <span id="hero-type-text" class="min-w-[205px]" aria-label="speech to text page"></span>
             <span class="w-2 h-5 bg-[#FF5A00] animate-pulse" aria-hidden="true"></span>
           </div>
           <span class="font-mono text-[11px] text-[#A1A6AE] hidden sm:inline">LOCAL INDEX // 14MS</span>
@@ -67,10 +108,16 @@ import { siteConfig } from '../site.config';
 
     <div class="flex flex-col lg:flex-row items-stretch gap-5">
       <div class="hidden lg:flex flex-col items-center justify-between alu-plate px-3 py-4 w-20 shrink-0 hardware-hide-mobile">
-        <div class="speaker-grille-dots w-10 h-10" aria-hidden="true"></div>
-        <div class="h-24 w-3 rounded-full bg-[#1F2124] border border-[#111214] shadow-[inset_0_2px_4px_rgba(0,0,0,.7)] relative">
-          <span class="absolute w-6 h-5 left-1/2 -translate-x-1/2 top-7 rounded-[4px] bg-[#FF5A00] border border-[#9E3400]"></span>
-        </div>
+        <div class="speaker-grille-dots w-10 h-10 mb-5" aria-hidden="true"></div>
+        <input
+          id="gain-control"
+          class="gain-control"
+          type="range"
+          min="0"
+          max="100"
+          value="70"
+          aria-label="CD player volume"
+        />
         <span class="font-mono text-[11px]">GAIN</span>
       </div>
 
@@ -250,4 +297,129 @@ import { siteConfig } from '../site.config';
       <PixelButton href="/download" variant="primary" icon="download">{content.finalCta.buttonText} →</PixelButton>
     </div>
   </section>
+
+  <script>
+    const heroTypeText = document.getElementById('hero-type-text');
+    const heroPhrases = [
+      'speech to text page',
+      'the photo of the electricity bill',
+      'the PDF about pricing',
+      'my notes about corrective retrieval',
+      'vacation receipt from hotel',
+      'python error screenshot',
+    ];
+
+    if (heroTypeText) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        heroTypeText.textContent = heroPhrases[0];
+      } else {
+        let phraseIndex = 0;
+        let characterIndex = 0;
+        let isDeleting = false;
+
+        const animateHeroPhrase = () => {
+          const heroPhrase = heroPhrases[phraseIndex];
+          characterIndex += isDeleting ? -1 : 1;
+          heroTypeText.textContent = heroPhrase.slice(0, characterIndex);
+
+          if (!isDeleting && characterIndex === heroPhrase.length) {
+            isDeleting = true;
+            window.setTimeout(animateHeroPhrase, 1800);
+          } else if (isDeleting && characterIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % heroPhrases.length;
+            window.setTimeout(animateHeroPhrase, 450);
+          } else {
+            window.setTimeout(animateHeroPhrase, isDeleting ? 35 : 75);
+          }
+        };
+
+        window.setTimeout(animateHeroPhrase, 350);
+      }
+    }
+  </script>
+
+  <script>
+    const cdPlayer = document.getElementById('hero-cd-player');
+    const radioStatus = document.getElementById('hero-radio-status');
+    const timeDisplay = document.getElementById('cd-time');
+    const gainControl = document.getElementById('gain-control') as HTMLInputElement | null;
+    const powerButton = document.getElementById('cd-power');
+    const playButton = document.getElementById('cd-play');
+    const stopButton = document.getElementById('cd-stop');
+
+    if (cdPlayer && radioStatus && timeDisplay && gainControl && powerButton && playButton && stopButton) {
+      const tune = new Audio('/tunes/hero-tune.mp3');
+      tune.preload = 'metadata';
+      tune.loop = true;
+      tune.volume = Number(gainControl.value) / 100;
+      let isPowered = true;
+
+      const formatTime = (seconds: number) => {
+        if (!Number.isFinite(seconds)) return '00:00';
+        const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+        return `${minutes}:${remainingSeconds}`;
+      };
+
+      const updateTime = () => {
+        timeDisplay.textContent = formatTime(tune.currentTime);
+      };
+
+      const updatePlaybackState = () => {
+        const playing = !tune.paused;
+        cdPlayer.classList.toggle('is-playing', playing);
+        radioStatus.textContent = playing ? 'PLAYING' : 'READY';
+        playButton.setAttribute('aria-pressed', String(playing));
+      };
+
+      const setPowerState = () => {
+        cdPlayer.classList.toggle('is-powered', isPowered);
+        powerButton.setAttribute('aria-pressed', String(isPowered));
+        powerButton.setAttribute('aria-label', isPowered ? 'Turn player off' : 'Turn player on');
+        [playButton, stopButton].forEach((button) => {
+          (button as HTMLButtonElement).disabled = !isPowered;
+        });
+        gainControl.disabled = !isPowered;
+      };
+
+      const playTune = () => {
+        if (!isPowered) return;
+        void tune.play().catch(() => {
+          radioStatus.textContent = 'AUDIO ERROR';
+          cdPlayer.classList.remove('is-playing');
+        });
+      };
+
+      const stopTune = () => {
+        tune.pause();
+        tune.currentTime = 0;
+        updateTime();
+        updatePlaybackState();
+      };
+
+      playButton.addEventListener('click', playTune);
+      stopButton.addEventListener('click', stopTune);
+      powerButton.addEventListener('click', () => {
+        isPowered = !isPowered;
+        setPowerState();
+        if (!isPowered) stopTune();
+      });
+      gainControl.addEventListener('input', () => {
+        tune.volume = Number(gainControl.value) / 100;
+      });
+      tune.addEventListener('timeupdate', updateTime);
+      tune.addEventListener('loadedmetadata', updateTime);
+      tune.addEventListener('play', updatePlaybackState);
+      tune.addEventListener('pause', updatePlaybackState);
+      tune.addEventListener('ended', updatePlaybackState);
+      tune.addEventListener('error', () => {
+        radioStatus.textContent = 'AUDIO ERROR';
+        cdPlayer.classList.remove('is-playing');
+      });
+      setPowerState();
+    }
+  </script>
 </BaseLayout>

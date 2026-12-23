@@ -110,5 +110,28 @@ const allSchemas = [softwareAppSchema, breadcrumbSchema, ...jsonLd];
 
       <GroundFooter />
     </div>
+
+    <script>
+      let buttonClickSound: HTMLAudioElement | undefined;
+
+      document.addEventListener(
+        'click',
+        (event) => {
+          const target = event.target;
+          if (!(target instanceof Element) || !target.closest('button, a[href]')) return;
+
+          if (!buttonClickSound) {
+            buttonClickSound = new Audio('/button-click.mp3');
+            buttonClickSound.volume = 0.35;
+          }
+
+          buttonClickSound.currentTime = 0;
+          void buttonClickSound.play().catch((error: unknown) => {
+            console.error('Unable to play the button click sound.', error);
+          });
+        },
+        true,
+      );
+    </script>
   </body>
 </html>
