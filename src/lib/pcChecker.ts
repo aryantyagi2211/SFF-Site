@@ -1,59 +1,69 @@
 export type PcMode = 'Low' | 'Mid' | 'High';
+export type GpuBrand = 'nvidia' | 'amd' | 'intel' | 'integrated' | 'unknown';
 
-export interface PcHardwareInfo {
-  hardwareConcurrency?: number;
-  deviceMemory?: number;
-  userAgent?: string;
-  gpuRenderer?: string;
+export interface PcSpecs {
+  pcBrand: string;
+  ramGb: number;
+  gpuBrand: GpuBrand;
+  gpuModel: string;
+  vramGb: number | null;
+  freeSpaceGb: number;
 }
 
 export interface PcSuggestion {
-  mode: PcMode;
-  isWindows: boolean;
-  hasNvidia: boolean;
+  mode: PcMode | null;
+  pcBrand: string | null;
   gpuName: string | null;
-  ramNote: string;
   reason: string;
 }
 
-export function suggestPcMode(info: PcHardwareInfo): PcSuggestion {
-  const ua = (info.userAgent || '').toLowerCase();
-  const isWindows = ua.includes('windows');
-  const renderer = (info.gpuRenderer || '').trim();
-  const rendererLower = renderer.toLowerCase();
-  const hasNvidia = rendererLower.includes('nvidia') || rendererLower.includes('geforce') || rendererLower.includes('rtx') || rendererLower.includes('gtx');
-
-  const ram = typeof info.deviceMemory === 'number' && info.deviceMemory > 0 ? info.deviceMemory : null;
-  const cores = typeof info.hardwareConcurrency === 'number' && info.hardwareConcurrency > 0 ? info.hardwareConcurrency : null;
-
+export function suggestPcMode(specs: PcSpecs): PcSuggestion {
   let mode: PcMode = 'Low';
-  let reason = 'Your browser did not report an NVIDIA graphics card, so Low mode is the safest guess.';
+  let reason: string;
 
-  if (hasNvidia) {
-    const highVramMatch = /rtx\s*(3080|3090|4070\s*ti|4080|4090|5070|5080|5090)|a4000|a5000|a6000/i.test(renderer);
-    if (highVramMatch) {
+  if (specs.gpuBrand === 'nvidia' && specs.vramGb !== null) {
+    if (specs.vramGb >= 12 && specs.ramGb >= 24) {
       mode = 'High';
-      reason = 'Your browser reported a high-end NVIDIA graphics card. High mode may work if it has 12 GB+ video memory and 24 GB+ RAM.';
-    } else {
+      reason = 'Your NVIDIA GPU, VRAM, and RAM meet the published High mode requirements.';
+    } else if (specs.vramGb >= 4 && specs.ramGb >= 12) {
       mode = 'Mid';
-      reason = 'Your browser reported an NVIDIA graphics card. Mid mode is a good fit if it has 4 GB+ video memory and 12 GB+ RAM.';
+      reason = 'Your NVIDIA GPU, VRAM, and RAM meet the published Mid mode requirements.';
+    } else {
+      reason = 'Your specs do not meet the published Mid or High requirements, so Low mode is the safest fit.';
     }
-  } else if (ram !== null && ram >= 8 && cores !== null && cores >= 4) {
-    mode = 'Low';
-    reason = 'No NVIDIA graphics card was detected, so Low mode is recommended for any 64-bit Windows PC.';
+  } else if (specs.gpuBrand === 'nvidia') {
+    reason = 'Without a VRAM value, Low mode is the safest fit. Check your GPU memory to see if Mid or High may work.';
+  } else if (specs.gpuBrand === 'unknown') {
+    reason = 'Without knowing your GPU, Low mode is the safest fit. Check your GPU details to see if a higher mode may work.';
+  } else {
+    reason = 'The published requirements currently list AMD, Intel, and integrated graphics for Low mode.';
   }
 
-  const ramNote =
-    ram !== null
-      ? `Browser reports ~${ram} GB RAM (browsers cap this at 8 GB).`
-      : 'Browser did not share RAM size.';
+  if (specs.freeSpaceGb < 6) {
+    return {
+      mode: null,
+      pcBrand: specs.pcBrand.trim() || null,
+      gpuName: getGpuName(specs),
+      reason: `Free up at least 6 GB of disk space before downloading any mode. You entered ${specs.freeSpaceGb} GB available.`,
+    };
+  }
+
+  if (specs.freeSpaceGb < 9 && mode !== 'Low') {
+    mode = 'Low';
+    reason = `Your specs may support a higher mode, but this needs at least 9 GB free. With ${specs.freeSpaceGb} GB available, Low mode is the fit.`;
+  }
 
   return {
     mode,
-    isWindows,
-    hasNvidia,
-    gpuName: renderer || null,
-    ramNote,
+    pcBrand: specs.pcBrand.trim() || null,
+    gpuName: getGpuName(specs),
     reason,
   };
+}
+
+function getGpuName(specs: PcSpecs): string | null {
+  const details = [specs.gpuBrand === 'integrated' ? 'Integrated graphics' : specs.gpuBrand === 'unknown' ? 'GPU not sure' : specs.gpuBrand.toUpperCase()];
+  if (specs.gpuModel.trim()) details.push(specs.gpuModel.trim());
+  if (specs.gpuBrand === 'nvidia' && specs.vramGb !== null) details.push(`${specs.vramGb} GB VRAM`);
+  return details.join(' · ');
 }

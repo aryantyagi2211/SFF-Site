@@ -40,37 +40,68 @@ describe('demoSearch', () => {
 });
 
 describe('suggestPcMode', () => {
-  it('suggests Low mode when no NVIDIA GPU is reported', () => {
+  it('suggests High when the entered NVIDIA VRAM, RAM, and free space meet High requirements', () => {
     const res = suggestPcMode({
-      hardwareConcurrency: 8,
-      deviceMemory: 8,
-      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-      gpuRenderer: 'ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11)',
-    });
-    expect(res.mode).toBe('Low');
-    expect(res.isWindows).toBe(true);
-    expect(res.hasNvidia).toBe(false);
-  });
-
-  it('suggests Mid mode for standard NVIDIA GPU', () => {
-    const res = suggestPcMode({
-      hardwareConcurrency: 12,
-      deviceMemory: 8,
-      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-      gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU Direct3D11)',
-    });
-    expect(res.mode).toBe('Mid');
-    expect(res.hasNvidia).toBe(true);
-  });
-
-  it('suggests High mode for high-end NVIDIA RTX GPU', () => {
-    const res = suggestPcMode({
-      hardwareConcurrency: 16,
-      deviceMemory: 8,
-      userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-      gpuRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 Direct3D11)',
+      pcBrand: 'Dell',
+      ramGb: 24,
+      gpuBrand: 'nvidia',
+      gpuModel: 'RTX 4090',
+      vramGb: 12,
+      freeSpaceGb: 9,
     });
     expect(res.mode).toBe('High');
+    expect(res.pcBrand).toBe('Dell');
+    expect(res.gpuName).toContain('RTX 4090');
+  });
+
+  it('suggests Mid when the entered NVIDIA VRAM, RAM, and free space meet Mid requirements', () => {
+    const res = suggestPcMode({
+      pcBrand: '',
+      ramGb: 12,
+      gpuBrand: 'nvidia',
+      gpuModel: '',
+      vramGb: 4,
+      freeSpaceGb: 9,
+    });
+    expect(res.mode).toBe('Mid');
+  });
+
+  it('limits a higher hardware recommendation to Low when only 6–8 GB is free', () => {
+    const res = suggestPcMode({
+      pcBrand: '',
+      ramGb: 24,
+      gpuBrand: 'nvidia',
+      gpuModel: '',
+      vramGb: 12,
+      freeSpaceGb: 8,
+    });
+    expect(res.mode).toBe('Low');
+    expect(res.reason).toContain('at least 9 GB free');
+  });
+
+  it('reports that no mode fits when less than 6 GB is free', () => {
+    const res = suggestPcMode({
+      pcBrand: '',
+      ramGb: 8,
+      gpuBrand: 'integrated',
+      gpuModel: '',
+      vramGb: null,
+      freeSpaceGb: 5.5,
+    });
+    expect(res.mode).toBeNull();
+    expect(res.reason).toContain('at least 6 GB');
+  });
+
+  it('recommends Low for unsupported GPU brands', () => {
+    const res = suggestPcMode({
+      pcBrand: '',
+      ramGb: 32,
+      gpuBrand: 'amd',
+      gpuModel: '',
+      vramGb: null,
+      freeSpaceGb: 10,
+    });
+    expect(res.mode).toBe('Low');
   });
 });
 

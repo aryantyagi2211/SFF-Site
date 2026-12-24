@@ -11,9 +11,6 @@ const gateModes: ModeGateInfo[] = content.modes.map((m) => ({
   gpu: m.bullets[1] || '',
   summary: m.bullets.slice(2).join(' · '),
 }));
-
-const vramNote =
-  'Note: A website cannot read your video memory (VRAM). Press Ctrl+Shift+Esc to open Task Manager, click Performance, and look at Memory (RAM) and GPU.';
 ---
 
 <BaseLayout title={content.seo.title} description={content.seo.description} levelId="devices">
@@ -23,7 +20,7 @@ const vramNote =
   </PixelPanel>
 
   <section class="mb-10">
-    <PcCheckerIsland client:visible modes={gateModes} vramNote={vramNote} />
+    <PcCheckerIsland client:visible modes={gateModes} />
   </section>
 
   <!-- Mode Full Bullet Details -->

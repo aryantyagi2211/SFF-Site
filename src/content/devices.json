@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Devices and requirements — Smart File Finder",
-    "description": "Smart File Finder checks your PC and picks the best mode. You can change it later. The app uses about 1 GB of memory when idle."
+    "description": "Enter your PC specs for a local Low, Mid, or High mode recommendation. You can change the mode later. The app uses about 1 GB of memory when idle."
   },
   "windowTitle": "Devices and requirements",
   "windowIcon": "devices",
   "heading": "Devices and requirements",
-  "intro": "Smart File Finder checks your PC and picks the best mode. You can change it later. The app uses about 1 GB of memory when idle.",
+  "intro": "Enter your RAM, graphics card, and available disk space to get a local mode recommendation. Nothing is sent anywhere. You can change the mode later. The app uses about 1 GB of memory when idle.",
   "railItems": [
     { "icon": "speed", "label": "PC Modes", "active": true },
     { "icon": "laptop_windows", "label": "Compatibility", "active": false },
